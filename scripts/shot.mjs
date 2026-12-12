@@ -46,10 +46,24 @@ for (const s of shots) {
   await send('Page.navigate', { url: base + (s.path ?? '/') });
   await sleep(s.wait ?? 3000);
   if (s.js) {
-    await run(s.js);
+    const value = await run(s.js);
+    if (value !== undefined) console.log(`js ${s.name}:`, typeof value === 'string' ? value : JSON.stringify(value));
     await sleep(800);
   }
-  const { result } = await send('Page.captureScreenshot', { format: 'png' });
+  // hover: [x, y] atau selector CSS — memicu :hover sungguhan lewat mouse event (JS tidak bisa memicu :hover).
+  if (s.hover) {
+    let [x, y] = Array.isArray(s.hover) ? s.hover : [0, 0];
+    if (!Array.isArray(s.hover)) {
+      const r = await run(`(() => { const b = document.querySelector(${JSON.stringify(s.hover)})?.getBoundingClientRect();
+        return b ? [b.x + b.width / 2, b.y + b.height / 2] : null; })()`);
+      if (r) [x, y] = r;
+    }
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    await sleep(400);
+  }
+  // clip: [x, y, w, h] — potong & perbesar 2x area kecil (mis. sidebar) untuk mengecek alignment piksel.
+  const clip = s.clip ? { x: s.clip[0], y: s.clip[1], width: s.clip[2], height: s.clip[3], scale: s.zoom ?? 2 } : undefined;
+  const { result } = await send('Page.captureScreenshot', { format: 'png', ...(clip ? { clip } : {}) });
   writeFileSync(`${out}/${s.name}.png`, Buffer.from(result.data, 'base64'));
   console.log('foto:', s.name);
 }

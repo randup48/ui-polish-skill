@@ -54,6 +54,28 @@ Angka di bawah hanya contoh default bila app belum punya sistem.
 - Satu sistem perataan per blok (rata kiri untuk tool/data; rata tengah untuk layar tunggal pendek atau app yang arahnya memang editorial/poster).
 - Ikon + teks sejajar tengah vertikal; angka di kolom rata kanan + `tabular-nums`; label form rata dengan tepi field.
 - Elemen sejenis (kartu, baris, chip) tinggi & padding sama; tombol sebaris dengan input punya tinggi sama.
+- **Daftar bertingkat & menu samping:** semua baris memakai **kolom yang sama** — kolom ikon (lebar sama, mis. 16px) lalu label di x yang sama.
+  Penanda warna/titik/avatar duduk *di dalam* kolom ikon (di tengahnya), bukan di sebelahnya, supaya tidak terlihat "melayang".
+  Anak menjorok dengan kelipatan tetap (mis. 16px). Kolom angka/jumlah sejajar di semua bagian (menu atas & daftar folder).
+- **Tepi kanan juga harus rapi, bukan cuma kiri.** Tentukan satu **kolom kanan** (lebar tetap, mis. 24px, dengan jarak tetap dari tepi baris,
+  mis. 5px) dan taruh SEMUA elemen ujung kanan di kolom itu: angka jumlah, tombol ⋯, tombol + di judul bagian, tombol keluar/pengaturan di bawah.
+  Pusat semuanya jatuh di garis vertikal yang sama. Angka di kolom ini lebar tetap + rata tengah/kanan + `tabular-nums`.
+  Elemen tambahan (panah buka/tutup, badge) diletakkan **sebelum** kolom kanan, jangan di dalamnya, supaya kolom kanan tetap lurus.
+- **Tombol yang muncul saat hover** (⋯, ×, ikon aksi di baris/kartu): menempati posisi yang sama persis dengan elemen yang digantikannya
+  (mis. angka), dengan jarak ke tepi kanan baris **sama dengan jarak atas-bawahnya** (baris 34px + tombol 24px → inset 5px). Tidak boleh
+  menempel ke tepi latar hover, dan latar hover tombol itu sendiri harus tetap di dalam latar hover baris.
+- **Ikon harus tepat di tengah tombolnya sendiri** (⋯, ×, +, ikon toolbar), terutama terlihat saat latar hover tombol itu muncul.
+  Penyebab paling sering: `padding` bawaan browser pada `<button>` (~6px kiri-kanan) — di tombol kecil (≤ 28px) ikon 16px jadi terdorong ke
+  kanan. Selalu `padding: 0` + `display: grid; place-items: center` untuk tombol ikon. Verifikasi dengan mengukur, bukan menebak:
+  jalankan `scripts/icon-center.js` sebagai `js` di `shot.mjs` → melaporkan tombol yang ikonnya meleset > 0.6px.
+- **Jangan ada slot kosong yang menggeser isi.** Placeholder (mis. tempat panah buka/tutup untuk item tanpa anak) diletakkan di ujung yang
+  tidak menggeser label — biasanya di kanan — atau dibuat absolut. Tombol yang muncul saat hover (⋯) dibuat absolut agar tidak memakan tempat.
+- **Dropdown/select:** jangan pakai panah bawaan browser (menempel di tepi & beda tiap OS). `appearance: none` + chevron sendiri berjarak
+  ~10px dari tepi kanan + `padding-right` cukup (≈32px) agar teks tidak menabrak panah. Awas `background:` shorthand menghapus gambar panah —
+  pakai `background-color`.
+- Verifikasi alignment dari screenshot yang di-zoom (`clip` di `shot.mjs`, perbesar 2x), bukan dari kode saja: tarik garis vertikal di
+  tepi ikon, tepi label, dan **pusat kolom kanan** — semua baris (termasuk judul bagian & area profil di bawah) harus jatuh di garis yang sama.
+  Cek juga dalam keadaan hover, karena tombol yang muncul saat hover sering melenceng.
 
 **Hierarki**
 - Tiap layar: **1** hal paling penting, 2–3 sekunder, sisanya redup.
@@ -61,6 +83,42 @@ Angka di bawah hanya contoh default bila app belum punya sistem.
 - Skala tipografi konsisten (contoh default 12 / 14 / 17 / 22 px; app baca bisa 16 / 18 / 24 / 32; dashboard padat bisa 11 / 13 / 15 / 20).
 - Satu aksi utama per layar/dialog; aksi lain sekunder; aksi berbahaya terpisah.
 - Urutan baca = urutan kerja: konteks → kontrol → konten → aksi lanjutan.
+
+**Lebar konten & kartu yang "penuh"**
+- Kartu/blok **tidak boleh menggantung**: kalau alurnya ke bawah (daftar, form, kartu pengaturan), kartu memenuhi lebar kolomnya;
+  kolom form dibatasi lebar baca (mis. 560–720px) lalu **diletakkan di tengah area konten**, bukan menempel di kiri dengan ruang kosong besar di kanan.
+- Kalau alurnya ke samping (grid kartu, baris kontrol), lebar penuh: kolom grid `repeat(auto-fill, minmax(min(<min>, 100%), 1fr))` sehingga
+  track mengisi lebar persis; baris kontrol (filter/urut) di HP mengisi satu baris penuh (mis. dua dropdown 50/50), tidak menggantung di kiri.
+- **Batas lebar di layar besar:** konten maks mis. 1440–1680px (`--content-max`) dan di tengah — jangan ikut memanjang di monitor 2K/4K.
+  Header/topbar memakai batas yang sama agar tepinya sejajar dengan isi: `padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2))`.
+- Tombol tanpa bingkai (ghost) di awal baris: geser sebesar padding-nya (margin negatif) agar **teksnya** sejajar dengan garis kiri konten.
+
+**Responsif & lintas browser (Chrome, Safari, Firefox, Edge; desktop, tablet, HP)**
+- Wajib dicek minimal di 390×844 (HP), 820×1180 (tablet), 1440×900 (laptop), 2560×1440 (monitor besar). Tanpa scroll horizontal di semua ukuran.
+- **Ukuran font per perangkat:** naikkan sedikit di tablet/HP (mis. isi 14 → 15px di ≤900px), judul halaman sedikit turun di HP (mis. 22 → 20px).
+  Pakai breakpoint atau `clamp()`; jangan biarkan teks 12px di HP.
+- **Input di layar sentuh minimal 16px** — Safari iOS otomatis zoom saat fokus ke input < 16px (`@media (max-width: 900px), (pointer: coarse)`).
+- **Safari:** pakai `100dvh` (dengan fallback `100vh` lewat `@supports`) untuk tinggi layar penuh — `100vh` di iOS ikut area di bawah address bar;
+  tambahkan awalan `-webkit-` untuk `mask-image`, `appearance`, `text-size-adjust`, `backdrop-filter`; set `-webkit-text-size-adjust: 100%`.
+  Kalau memakai `viewport-fit=cover`, beri jarak `env(safe-area-inset-*)` untuk notch/home bar.
+- Fitur CSS modern (`color-mix`, `:has`, `dvh`, `text-wrap: balance`) aman di Safari 16.4+/Chrome 111+; yang belum didukung harus
+  punya fallback yang tetap terbaca (progressive enhancement), bukan merusak layout.
+- Target sentuh ≥ 24px (ideal 40–44px di HP); elemen yang di desktop muncul saat hover harus terlihat/terjangkau di layar sentuh (`@media (hover: none)`).
+- Safari tidak bisa dites langsung di Windows: verifikasi lewat aturan di atas + emulasi ukuran di Chrome, dan sebutkan jujur di laporan
+  bahwa Safari asli belum dicoba (kecuali tersedia Mac/iPhone atau WebKit Playwright dan user setuju mengunduhnya).
+
+**State interaktif (hover / fokus / aktif / tekan)**
+- Hover harus **jelas terlihat** di latar tempat elemen itu berada. Kesalahan umum: hover pakai warna permukaan lain yang nyaris sama dengan
+  latar (mis. `--surface-2` di atas sidebar yang warnanya mirip) → hampir tak terlihat.
+- Untuk elemen transparan (item menu, baris daftar, tombol ikon, ghost button) pakai **lapisan tinta tipis** yang ikut tema, mis.
+  `--hover: color-mix(in srgb, var(--ink) 7–10%, transparent)` — terlihat di latar terang maupun gelap. Untuk tombol berlatar permukaan
+  pakai campuran permukaan + tinta (~10%). Satu token hover dipakai di seluruh app, bukan nilai beda-beda per komponen.
+- Bedakan 3 keadaan dengan jelas: **diam** < **hover** < **aktif/terpilih** (aktif boleh memakai permukaan + bayangan tipis atau warna aksen lembut).
+  Hover dan aktif tidak boleh tertukar atau sama persis.
+- Kontrol berbingkai (input, select) di-hover: bingkai sedikit menggelap (mis. ke `--ink-3`), fokus: bingkai aksen + ring tipis.
+- Transisi hover 120–180 ms; jangan animasikan ukuran/posisi.
+- **Cek hover dengan screenshot sungguhan** (`hover` di `shot.mjs` memicu `:hover` lewat mouse event), terang & gelap. Kalau perlu
+  menyipitkan mata untuk melihat bedanya, hover terlalu lemah.
 
 **Spacing**
 - Satu skala spasi per app (contoh 4 · 8 · 12 · 16 · 24 · 32 · 48); kepadatan mengikuti arah (padat untuk data, lega untuk baca/konsumen).
@@ -78,7 +136,7 @@ Angka di bawah hanya contoh default bila app belum punya sistem.
 
 1. **Langkah 0** (arah desain) → baca token/global CSS, layout utama, komponen berulang, halaman target.
 2. **Lihat tampilannya**, jangan cuma baca kode: browser automation bila ada; kalau tidak, `scripts/shot.mjs` (lihat *Alat*).
-   Ambil desktop 1440×900 (terang & gelap bila ada), HP 390×844, dialog/drawer utama. Screenshot di scratchpad, **bukan** di repo.
+   Ambil HP 390×844, tablet 820×1180, laptop 1440×900 (terang & gelap bila ada), monitor 2560×1440, plus dialog/drawer utama. Screenshot di scratchpad, **bukan** di repo.
 3. Kerjakan mode yang diminta (tanpa argumen: `audit`, lalu tawarkan perbaikan).
 4. Setelah mengubah: build, foto ulang, bandingkan sebelum/sesudah, laporkan jujur apa yang terverifikasi dan apa yang belum.
 5. Jangan commit kecuali diminta. Matikan proses yang kamu jalankan (Chrome headless, server sementara).
@@ -94,12 +152,15 @@ Angka di bawah hanya contoh default bila app belum punya sistem.
 ### audit — cek teknis (tidak memperbaiki)
 Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–16 Cukup · <12 Perlu rombak):
 - **Kesesuaian dengan arah desain:** token, font, kepadatan, bentuk, gerak konsisten dengan kartu arah desain; tidak ada gaya nyasar dari app lain.
-- **Tata letak & keterbacaan:** garis kiri bersama, satu fokus per layar, skala spasi & hukum kedekatan, ukuran/line-height/lebar baris.
-  Ukur dari CSS/computed style.
+- **Tata letak & keterbacaan:** garis kiri bersama, kolom ikon/label/angka sejajar di semua daftar, panah select berjarak dari tepi,
+  satu fokus per layar, skala spasi & hukum kedekatan, ukuran/line-height/lebar baris, **hover jelas terlihat** di terang & gelap.
+  Ukur dari CSS/computed style dan screenshot yang di-zoom.
 - **Aksesibilitas:** kontras (hitung), fokus keyboard terlihat (awas outline terpotong `overflow:hidden`), tombol hover juga muncul saat
   `:focus-within`, ikon-only ber-`aria-label`, label form, heading berurutan, tidak ada tombol di dalam link.
 - **Performa:** gambar lazy + rasio tetap, tanpa animasi properti layout, tanpa N+1 request, paging, bundle ramping.
-- **Tema & responsif:** semua warna lewat token, mode gelap lengkap (bila ada), tanpa scroll horizontal di 390px, target sentuh ≥24px (ideal 44px).
+- **Tema & responsif:** semua warna lewat token, mode gelap lengkap (bila ada), tanpa scroll horizontal di 390/820/1440/2560px,
+  font menyesuaikan tablet/HP, input ≥16px di layar sentuh, `dvh` & awalan `-webkit-` untuk Safari, batas lebar konten di layar besar,
+  kartu/kontrol tidak menggantung, target sentuh ≥24px (ideal 44px).
 - **Konsistensi:** pola sama untuk aksi sama, komponen dipakai ulang, tanpa gaya yatim.
 Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gagal WCAG AA) / **P2** (mengganggu) / **P3** (kosmetik), masing-masing
 `file:baris`, dampak, perbaikan konkret. Sedikit P3. Sebutkan yang sudah bagus.
@@ -151,7 +212,12 @@ Semua di `~/.claude/skills/ui-polish/scripts/` (Node ≥ 18, tanpa npm install).
   --user-data-dir="<scratchpad>/chrome-prof" --no-first-run about:blank &
 node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 ```
-- `json-shots`: `[{"name":"home-light","path":"/","w":1440,"h":900,"theme":"light","js":"<opsional, dijalankan sebelum foto>"}]`
+- `json-shots`: `[{"name":"home-light","path":"/","w":1440,"h":900,"theme":"light","js":"<opsional, dijalankan sebelum foto>","hover":".nav .item:nth-child(2)"}]`
+- `hover`: selector CSS atau `[x, y]` — memicu `:hover` sungguhan sebelum foto (untuk mengecek visibilitas hover).
+- `js` yang mengembalikan nilai akan dicetak (`js <nama>: ...`) — dipakai untuk pengukuran, mis. isi `scripts/icon-center.js`
+  (`"js": <isi file sebagai string JSON>`) untuk cek ikon di tengah tombol; gabungkan dengan `hover` agar tombol yang muncul saat hover ikut diukur.
+- `clip`: `[x, y, w, h]` (+ `zoom`, default 2) — foto hanya area itu dan diperbesar, untuk mengecek alignment per piksel (mis. sidebar `[0,60,240,260]`).
+- Hati-hati dengan `js` yang mengklik: klik bisa mengubah data user (mis. favorit). Kembalikan seperti semula atau hindari.
 - `theme` diset lewat `localStorage` key dari env `THEME_KEY` (default `theme`).
 - `js-login` (opsional): JS sekali jalan di halaman pertama untuk login ke app **lokal** user memakai akun demo dari `.env` project
   (dirakit dari `process.env`; jangan tulis password di chat/file).
