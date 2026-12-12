@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek dan rapikan UI web app milik user sesuai TUJUAN & TEMA masing-masing app (bukan satu gaya untuk semua) supaya navigasinya cepat, tata letaknya rapi (alignment, hierarki, spacing, keterbacaan) dan tampilannya punya karakter sendiri, tanpa overengineering. Mode - direction (tentukan/cek arah desain app), audit (cek teknis + skor), critique (review desain + skor), polish (perbaiki detail), distill (buang yang tidak perlu), quieter (redam yang terlalu ramai), speed (cek rasa cepat navigasi), all (semuanya berurutan). Pakai saat user minta audit/critique/polish/distill/quieter/rapikan UI, minta UI "lebih enak dilihat", "jangan monoton", "sesuai tema", "navigasi cepat", minta skeleton/loading, notifikasi/toast sukses, atau modal konfirmasi aksi berbahaya, saat mulai membangun UI app baru, atau saat selesai membangun layar baru dan ingin dicek.
+description: Cek dan rapikan UI web app milik user sesuai TUJUAN & TEMA masing-masing app (bukan satu gaya untuk semua) supaya navigasinya cepat, tata letaknya rapi (alignment, hierarki, spacing, keterbacaan) dan tampilannya punya karakter sendiri, tanpa overengineering. Mode - direction (tentukan/cek arah desain app), audit (cek teknis + skor), critique (review desain + skor), polish (perbaiki detail), distill (buang yang tidak perlu), quieter (redam yang terlalu ramai), speed (cek rasa cepat navigasi), all (semuanya berurutan). Pakai saat user minta audit/critique/polish/distill/quieter/rapikan UI, minta UI "lebih enak dilihat", "jangan monoton", "sesuai tema", "navigasi cepat", minta skeleton/loading, notifikasi/toast sukses, modal konfirmasi aksi berbahaya, atau urutan fokus/Tab/Enter di form, saat mulai membangun UI app baru, atau saat selesai membangun layar baru dan ingin dicek.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -169,6 +169,29 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 - Tata letak: lebar ~400–480px, tombol rata kanan ("Batal" lalu aksi). Di HP: lebar penuh dengan gutter 16px, tombol bertumpuk selebar modal
   (aksi di bawah, dekat jempol) — kecuali app sudah punya pola dialog sendiri, ikuti itu.
 
+**Urutan fokus & keyboard di form**
+Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password → (Tab / Enter "Go") → submit. Berlaku untuk semua form & dialog.
+- **Urutan Tab = urutan visual = urutan kerja**: field pertama → field berikutnya → tombol submit → baru aksi sekunder. Urutan DOM mengikuti
+  tampilan; jangan `tabindex` positif, jangan membalik urutan lewat CSS (`order`, `flex-direction: *-reverse`, posisi grid) tanpa membalik DOM-nya.
+- **Elemen sekunder tidak menyela field → submit.** Link "Lupa password?", "Daftar", "Ingat saya" diletakkan setelah submit di DOM (boleh
+  tetap tampil di dekat field). Tombol lihat-password boleh `tabindex="-1"` (tetap bisa diklik/ditap) supaya Tab dari password langsung ke submit.
+- **Fokus awal:** layar/dialog yang tugas utamanya mengisi form (login, tambah item) → `autofocus` di field pertama yang kosong. Jangan di halaman
+  yang isinya banyak (di HP itu memunculkan keyboard tiba-tiba).
+- **Enter:** pakai `<form>` + `<button type="submit">` (bukan `div` dengan onclick) supaya Enter berfungsi; tombol lain di dalam form `type="button"`.
+  Enter di field yang **bukan terakhir** → pindah ke field berikutnya bila field itu masih kosong; kalau semua sudah terisi (mis. autofill) →
+  submit. Enter di field terakhir → submit. Abaikan Enter saat `event.isComposing` (IME). Satu helper untuk semua form, bukan per halaman.
+- **Keyboard HP:** `enterkeyhint="next"` di field selain terakhir, `enterkeyhint="go"` / `"done"` / `"send"` / `"search"` di field terakhir
+  sesuai aksinya (atribut ini hanya mengubah label tombol — perilakunya tetap dari helper Enter di atas).
+  Tipe yang tepat supaya keyboard-nya benar: `type="email" | "tel" | "url" | "search"`, `inputmode="numeric" | "decimal"`.
+  Username/email: `autocapitalize="off"` `autocorrect="off"` `spellcheck="false"`.
+- **Autofill:** `autocomplete="username"`, `"current-password"`, `"new-password"`, `"one-time-code"`, `"email"`, `"name"` — supaya password manager &
+  saran keyboard HP mengisi field yang benar.
+- **Setelah submit gagal:** fokus ke field error pertama, pesan di field itu (`aria-invalid` + `aria-describedby`). Isian yang sudah diketik
+  tidak dihapus (kecuali password bila server menolak).
+- `textarea`: Enter = baris baru, jangan dibajak — kecuali input chat (Enter kirim, Shift+Enter baris baru).
+- Verifikasi: tekan Tab dari awal sampai akhir & Enter di tiap field (sungguhan di browser, atau `js` di `shot.mjs` yang memanggil `.focus()` lalu
+  mencetak `document.activeElement` per langkah). Di HP: cek label tombol Enter & bahwa keyboard tidak menutupi field yang sedang aktif.
+
 **Spacing**
 - Satu skala spasi per app (contoh 4 · 8 · 12 · 16 · 24 · 32 · 48); kepadatan mengikuti arah (padat untuk data, lega untuk baca/konsumen).
 - **Hukum kedekatan:** jarak dalam grup < jarak antar grup. Jarak di atas judul > di bawahnya.
@@ -204,7 +227,7 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
 - **Tata letak & keterbacaan:** garis kiri bersama, kolom ikon/label/angka sejajar di semua daftar, panah select berjarak dari tepi,
   satu fokus per layar, skala spasi & hukum kedekatan, ukuran/line-height/lebar baris, **hover jelas terlihat** di terang & gelap.
   Ukur dari CSS/computed style dan screenshot yang di-zoom.
-- **Aksesibilitas:** kontras (hitung), fokus keyboard terlihat (awas outline terpotong `overflow:hidden`), tombol hover juga muncul saat
+- **Aksesibilitas:** kontras (hitung), urutan Tab/Enter di form (field → field → submit, `enterkeyhint` di HP), fokus keyboard terlihat (awas outline terpotong `overflow:hidden`), tombol hover juga muncul saat
   `:focus-within`, ikon-only ber-`aria-label`, label form, heading berurutan, tidak ada tombol di dalam link.
 - **Performa:** gambar lazy + rasio tetap, tanpa animasi properti layout, tanpa N+1 request, paging, bundle ramping.
 - **Tema & responsif:** semua warna lewat token, mode gelap lengkap (bila ada), tanpa scroll horizontal di 390/820/1440/2560px,
