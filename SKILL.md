@@ -38,7 +38,8 @@ Skill ini punya dua lapis:
    command palette, badge shortcut, bar warna di satu sisi kotak.
 7. **Emoji boleh kalau sesuai tujuan app** (app santai/pribadi/hiburan/komunitas ya; finansial/trading/admin tidak) — diputuskan di kartu
    arah desain, dipakai konsisten. Detail di `konten.md`.
-8. **Mode gelap memakai latar shade gelap dari warna aksen app**, bukan hitam/abu netral. Detail di `tema-gelap.md`.
+8. **Mode gelap memakai latar shade gelap dari hue aksen app dengan chroma sangat rendah** (hampir netral, rona tipis) — bukan hitam/abu
+   mati, tapi juga bukan latar berwarna yang membuat aksen tenggelam. Detail di `tema-gelap.md`.
 
 ### Jangan overengineer UI (semua mode)
 Perbaikan paling sering justru **mengurangi**. Sebelum mengubah, tanya: "apakah ini menyelesaikan masalah nyata yang dilihat user?"

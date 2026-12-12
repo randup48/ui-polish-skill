@@ -49,8 +49,8 @@ App        : Laci — simpan & temukan lagi link sebagai galeri kartu preview
 Pengguna   : user sendiri · di laptop, sering, sekilas
 Rasa       : tenang, rapi, personal
 Kepadatan  : sedang
-Warna      : netral hangat #f7f6f3 + aksen oranye logo untuk aksi utama & status aktif; gelap = shade gelap oranye
-             (mis. oklch(0.18 0.02 60) ≈ #180f09 — sekarang masih #161514 netral, perlu disesuaikan)
+Warna      : netral hangat #f7f6f3 + aksen oranye logo untuk aksi utama & status aktif; gelap = hitam kecokelatan
+             oklch(0.17 0.006 39) = #120f0d (chroma sangat rendah supaya oranye tetap menonjol)
 Tipografi  : Plus Jakarta Sans · 12/14/17/22 · 400/500/600/700
 Bentuk     : radius 10–14 · garis tipis + bayangan halus saat hover · gerak 150–200 ms
 Terang/gelap: keduanya, ikut pilihan user
