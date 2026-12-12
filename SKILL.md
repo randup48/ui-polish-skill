@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek dan rapikan UI web app milik user sesuai TUJUAN & TEMA masing-masing app (bukan satu gaya untuk semua) supaya navigasinya cepat, tata letaknya rapi (alignment, hierarki, spacing, keterbacaan) dan tampilannya punya karakter sendiri, tanpa overengineering. Mode - direction (tentukan/cek arah desain app), audit (cek teknis + skor), critique (review desain + skor), polish (perbaiki detail), distill (buang yang tidak perlu), quieter (redam yang terlalu ramai), speed (cek rasa cepat navigasi), all (semuanya berurutan). Pakai saat user minta audit/critique/polish/distill/quieter/rapikan UI, minta UI "lebih enak dilihat", "jangan monoton", "sesuai tema", "navigasi cepat", saat mulai membangun UI app baru, atau saat selesai membangun layar baru dan ingin dicek.
+description: Cek dan rapikan UI web app milik user sesuai TUJUAN & TEMA masing-masing app (bukan satu gaya untuk semua) supaya navigasinya cepat, tata letaknya rapi (alignment, hierarki, spacing, keterbacaan) dan tampilannya punya karakter sendiri, tanpa overengineering. Mode - direction (tentukan/cek arah desain app), audit (cek teknis + skor), critique (review desain + skor), polish (perbaiki detail), distill (buang yang tidak perlu), quieter (redam yang terlalu ramai), speed (cek rasa cepat navigasi), all (semuanya berurutan). Pakai saat user minta audit/critique/polish/distill/quieter/rapikan UI, minta UI "lebih enak dilihat", "jangan monoton", "sesuai tema", "navigasi cepat", minta skeleton/loading, notifikasi/toast sukses, atau modal konfirmasi aksi berbahaya, saat mulai membangun UI app baru, atau saat selesai membangun layar baru dan ingin dicek.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -123,6 +123,52 @@ Angka di bawah hanya contoh default bila app belum punya sistem.
 - **Cek hover dengan screenshot sungguhan** (`hover` di `shot.mjs` memicu `:hover` lewat mouse event), terang & gelap. Kalau perlu
   menyipitkan mata untuk melihat bedanya, hover terlalu lemah.
 
+**Umpan balik: skeleton, notifikasi, modal konfirmasi**
+Tiga pola wajib di semua app — bagian dari state yang lengkap, bukan "fitur tambahan". Pakai helper/komponen yang sudah ada di project
+(atau library UI-nya) dulu; kalau belum ada, buat **satu** helper bersama untuk seluruh app (mis. `<Skeleton>`, `toast()`, `confirmDialog()`),
+bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
+
+*Skeleton (loading)*
+- Data yang dimuat > ~300 ms → skeleton **seukuran & sebentuk konten asli** (baris, kartu, thumbnail dengan rasio sama, avatar bulat),
+  supaya tidak ada layout shift saat data masuk. Bukan spinner layar penuh, bukan teks "Loading…" di tengah layar kosong.
+- Tampilkan setelah jeda ~200 ms (koneksi cepat tidak berkedip). Jumlah blok ≈ isi satu layar, bukan 1 atau 50.
+- Hanya area yang dimuat yang jadi skeleton — header, navigasi, filter, tombol tetap tampil & bisa dipakai.
+- Muat ulang / ganti filter / halaman berikut: **pertahankan data lama** (boleh diredupkan) + indikator kecil, jangan kembali ke skeleton.
+  Infinite scroll: 2–3 baris skeleton di bawah daftar.
+- Warna dari token, mis. `color-mix(in srgb, var(--ink) 7%, transparent)`, radius sama dengan elemen aslinya, terlihat di terang & gelap.
+  Gerak: shimmer/pulse pelan (1.2–1.6 s); `prefers-reduced-motion` → blok statis.
+- Aksesibilitas: kontainer `aria-busy="true"` selama memuat, blok skeleton `aria-hidden="true"`.
+- Tombol submit yang sedang diproses: loading **di tombol itu sendiri** (disabled + spinner kecil / "Menyimpan…"), lebar tombol tidak berubah,
+  klik dobel dicegah.
+
+*Notifikasi interaksi (toast)*
+- Setiap aksi yang mengubah data atau berjalan di latar memberi umpan balik: submit form, simpan, hapus, salin, impor/ekspor, kirim.
+  Pengecualian: perubahan kecil yang hasilnya sudah terlihat langsung di tempat (centang, toggle, bintang) — tidak perlu toast.
+- Teks satu kalimat, spesifik, kata kerja + objek: "Link disimpan", "3 file dihapus", "Disalin ke clipboard". Bukan "Berhasil!" / "Sukses".
+- Jenis & durasi: **sukses/info** hilang sendiri 3–4 s; **error** bertahan sampai ditutup (atau ≥ 6 s), sebut masalah + cara memperbaiki,
+  sediakan "Coba lagi" bila relevan. Error validasi tetap ditampilkan **di field-nya**, bukan di toast.
+- Aksi yang bisa dipulihkan (hapus ke sampah, arsip, pindah) → tombol **"Urungkan"** di toast (5–8 s) sebagai ganti modal konfirmasi.
+- Satu posisi konsisten di seluruh app (desktop: bawah-kanan atau bawah-tengah; HP: bawah-tengah, di atas bottom nav + `env(safe-area-inset-bottom)`).
+  Maks 3 menumpuk; jangan menutupi aksi utama. Hover/fokus menjeda timer.
+- Ikon status kecil (centang / tanda seru, SVG, bukan emoji) + warna dari token success/danger; teks tetap lulus kontras.
+- Aksesibilitas: region `role="status"` (`aria-live="polite"`) untuk sukses/info, `role="alert"` untuk error; tombol tutup ber-`aria-label`.
+  Jangan pindahkan fokus ke toast.
+- Gerak masuk/keluar 150–200 ms (fade + geser ~8px); `prefers-reduced-motion` → fade saja.
+
+*Modal konfirmasi (aksi berbahaya)*
+- Berbahaya = **tidak bisa dibatalkan atau berdampak luas**: hapus permanen, kosongkan/reset, timpa data, cabut akses, hapus akun,
+  kirim/publikasi ke luar. Aksi yang bisa dipulihkan → langsung jalankan + toast "Urungkan", **tanpa** modal. Jangan pasang modal untuk aksi
+  biasa — terlalu sering dikonfirmasi membuat user menekan "Ya" tanpa membaca.
+- Isi: judul berupa pertanyaan dengan objeknya ("Hapus folder 'Kerja'?"), 1–2 kalimat konsekuensi (apa yang hilang, berapa item,
+  "tidak bisa dibatalkan"). Tombol aksi memakai kata kerja spesifik ("Hapus folder", "Reset data"), bukan "Ya"/"OK"; "Batal" sebagai sekunder.
+- Tombol berbahaya berwarna danger (token, lulus kontras); **fokus awal di "Batal"**; Enter tidak langsung menjalankan aksi berbahaya.
+  Sangat berat (hapus akun/workspace, ribuan item) → minta ketik nama objek untuk mengaktifkan tombol.
+- Perilaku: `<dialog>` native atau komponen dialog yang sudah ada — **jangan `window.confirm()`**. Esc / klik backdrop = batal; fokus terkurung
+  di modal dan kembali ke tombol pemicu saat ditutup; scroll halaman terkunci; `role="alertdialog"` + `aria-labelledby` + `aria-describedby`.
+- Saat diproses: tombol aksi loading + disabled, modal tetap terbuka sampai selesai. Gagal → pesan error di dalam modal; berhasil → tutup + toast.
+- Tata letak: lebar ~400–480px, tombol rata kanan ("Batal" lalu aksi). Di HP: lebar penuh dengan gutter 16px, tombol bertumpuk selebar modal
+  (aksi di bawah, dekat jempol) — kecuali app sudah punya pola dialog sendiri, ikuti itu.
+
 **Spacing**
 - Satu skala spasi per app (contoh 4 · 8 · 12 · 16 · 24 · 32 · 48); kepadatan mengikuti arah (padat untuk data, lega untuk baca/konsumen).
 - **Hukum kedekatan:** jarak dalam grup < jarak antar grup. Jarak di atas judul > di bawahnya.
@@ -164,7 +210,9 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
 - **Tema & responsif:** semua warna lewat token, mode gelap lengkap (bila ada), tanpa scroll horizontal di 390/820/1440/2560px,
   font menyesuaikan tablet/HP, input ≥16px di layar sentuh, `dvh` & awalan `-webkit-` untuk Safari, batas lebar konten di layar besar,
   kartu/kontrol tidak menggantung, target sentuh ≥24px (ideal 44px).
-- **Konsistensi:** pola sama untuk aksi sama, komponen dipakai ulang, tanpa gaya yatim.
+- **Konsistensi:** pola sama untuk aksi sama, komponen dipakai ulang, tanpa gaya yatim. Umpan balik lengkap: skeleton seukuran konten
+  (bukan spinner layar penuh), toast spesifik untuk tiap aksi yang mengubah data, modal konfirmasi (bukan `window.confirm`) hanya untuk aksi
+  berbahaya, "Urungkan" untuk yang bisa dipulihkan.
 Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gagal WCAG AA) / **P2** (mengganggu) / **P3** (kosmetik), masing-masing
 `file:baris`, dampak, perbaikan konkret. Sedikit P3. Sebutkan yang sudah bagus.
 
@@ -178,7 +226,7 @@ Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gaga
   (AskUserQuestion), kecuali masalahnya < 3.
 
 ### polish — perbaiki detail
-Urutan: (1) tugas rusak / state menyesatkan / jalur tak bisa diakses → (2) state hilang: loading, kosong, error, sukses, disabled →
+Urutan: (1) tugas rusak / state menyesatkan / jalur tak bisa diakses → (2) state hilang: loading (skeleton), kosong, error, sukses (toast), disabled, konfirmasi aksi berbahaya (modal) — lihat *Umpan balik* →
 (3) alur, hierarki, responsif, drift dari arah desain → (4) konsistensi visual & gerak → (5) bersih-bersih kode.
 Rapikan alignment, spasi, keterbacaan memakai nilai dari arah desain app. Level yang tepat: token > komponen bersama > lokal. Tanpa fitur baru.
 
