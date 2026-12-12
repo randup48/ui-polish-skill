@@ -63,7 +63,8 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - Copy singkat & aktif, sesuai nada app (formal untuk finansial/kerja, santai untuk app pribadi/hiburan); error menyebut masalah + cara memperbaiki.
 
 ## Responsif & lintas browser (Chrome, Safari, Firefox, Edge; desktop, tablet, HP)
-- Wajib dicek minimal di 390×844 (HP), 820×1180 (tablet), 1440×900 (laptop), 2560×1440 (monitor besar). Tanpa scroll horizontal di semua ukuran.
+- Wajib dicek minimal di 320×568 (HP kecil), 390×844 (HP), 820×1180 (tablet), 1440×900 (laptop), 2560×1440 (monitor besar).
+  Tanpa scroll horizontal & tanpa tumpang tindih di semua ukuran (lihat *Lapisan & tumpang tindih*, cek dengan `scripts/overlap.js`).
 - **Ukuran font per perangkat:** naikkan sedikit di tablet/HP (mis. isi 14 → 15px di ≤900px), judul halaman sedikit turun di HP (mis. 22 → 20px).
   Pakai breakpoint atau `clamp()`; jangan biarkan teks 12px di HP.
 - **Input di layar sentuh minimal 16px** — Safari iOS otomatis zoom saat fokus ke input < 16px (`@media (max-width: 900px), (pointer: coarse)`).
@@ -75,3 +76,57 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - Target sentuh ≥ 24px (ideal 40–44px di HP); elemen yang di desktop muncul saat hover harus terlihat/terjangkau di layar sentuh (`@media (hover: none)`).
 - Safari tidak bisa dites langsung di Windows: verifikasi lewat aturan di atas + emulasi ukuran di Chrome, dan sebutkan jujur di laporan
   bahwa Safari asli belum dicoba (kecuali tersedia Mac/iPhone atau WebKit Playwright dan user setuju mengunduhnya).
+
+## Lapisan & tumpang tindih
+Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di semua ukuran layar, terang & gelap, dan saat hover/fokus/menu terbuka.
+
+**Skala lapisan (z-index)** — satu skala token untuk seluruh app, jangan angka acak (`9999`) per komponen:
+```css
+:root {
+  --z-raised: 1;     /* kartu terangkat, tombol hover di dalam baris */
+  --z-sticky: 10;    /* header tabel, header/topbar, sidebar lengket, bottom nav */
+  --z-dropdown: 20;  /* menu, select kustom, popover, tooltip di halaman */
+  --z-drawer: 30;    /* drawer/sheet + backdrop-nya */
+  --z-modal: 40;     /* dialog + backdrop */
+  --z-toast: 50;     /* toast selalu di atas modal (sukses/gagal setelah konfirmasi tetap terlihat) */
+}
+```
+- Dropdown/tooltip yang dibuka **dari dalam** modal/drawer mengikuti lapisan induknya (render di dalam dialog, atau portal dengan z di atas modal).
+- `<dialog>` native dengan `showModal()` otomatis di *top layer* — tidak perlu z-index, tapi toast harus tetap terlihat: render toast di dalam
+  dialog yang terbuka atau pakai `popover` (juga top layer).
+- Awas *stacking context* baru (`transform`, `filter`, `opacity < 1`, `will-change`, `isolation`) di induk: z-index anak tidak bisa keluar
+  dari induknya — penyebab umum "menu tertutup elemen di bawahnya".
+
+**Elemen lengket & tetap (sticky/fixed) tidak menutupi konten**
+- Bottom nav / bar aksi tetap di HP → beri ruang di bawah konten: `padding-bottom: calc(<tinggi bar> + env(safe-area-inset-bottom))`.
+  Baris/tombol terakhir harus bisa di-scroll sampai terlihat penuh.
+- Header lengket → `scroll-padding-top: <tinggi header>` di `html` (atau `scroll-margin-top` di target) supaya lompat ke anchor, fokus Tab,
+  dan `scrollIntoView` tidak berhenti di bawah header.
+- Tombol mengambang (FAB, tombol "ke atas") tidak menutupi aksi di baris terakhir atau toast — beri jarak dan geser saat toast muncul.
+- Banner (offline, cookie, info) mendorong konten turun, bukan menimpanya.
+
+**Dropdown, popover, tooltip**
+- Tidak terpotong `overflow: hidden/auto` induknya (kartu, tabel yang bisa di-scroll, sidebar): render lewat portal/`popover`/top layer, atau
+  pastikan induk tidak memotong.
+- Tidak keluar layar: kalau ruang di bawah/kanan kurang, **balik** ke atas/kiri (collision/flip) dan geser agar tetap ≥ 8px dari tepi.
+  Tinggi maksimal = ruang yang tersedia, sisanya scroll di dalam menu. Di HP, menu panjang → sheet dari bawah.
+- Tooltip tidak menutupi elemen yang sedang ditunjuk atau field yang sedang diketik.
+
+**Modal & drawer di layar kecil**
+- Tinggi maks `calc(100dvh - 32px)`; kepala & tombol aksi tetap terlihat, **isi** yang di-scroll (`overflow: auto` di badan modal).
+- Saat keyboard HP muncul, field aktif & tombol aksi tetap terjangkau (`dvh`, `scrollIntoView({ block: 'nearest' })` saat fokus).
+- Scroll halaman di belakang terkunci; tidak ada dua lapis scroll yang ikut bergerak bersamaan (`overscroll-behavior: contain`).
+
+**Di dalam komponen**
+- Ikon di dalam input (cari, kalender, lihat-password, tombol hapus isi) → `padding-left/right` input = lebar ikon + jarak, teks panjang tidak
+  menabrak ikon. Badge/penghitung di atas ikon tidak menutupi ikon lain.
+- Elemen absolut (badge, tombol ⋯, label melayang) punya ruang yang disisihkan di induknya; konten panjang tidak lewat di bawahnya.
+- Flex/grid: anak yang berisi teks diberi `min-width: 0` (bisa menyusut + ellipsis); tombol/ikon diberi `flex-shrink: 0` (tidak gepeng).
+- Grid kartu & baris tombol pakai `gap`, bukan margin negatif; tombol sebaris boleh `flex-wrap: wrap` di HP alih-alih saling menimpa.
+- Gambar & media: `max-width: 100%` + rasio tetap (`aspect-ratio`), tidak melebar keluar kartu.
+
+**Verifikasi**
+- Jalankan `scripts/overlap.js` (lewat `js` di `shot.mjs`) di **setiap** ukuran: 320, 390, 820, 1440, 2560 — juga dengan menu/dialog terbuka.
+  Script menandai: elemen yang melebihi lebar layar (penyebab scroll horizontal), elemen interaktif atau teks yang tertutup elemen lain,
+  teks yang terpotong tanpa ellipsis, konten yang tertutup header/bottom nav lengket, dan z-index ≥ 1000 (angka acak).
+- Tetap lihat screenshot — script menemukan kandidat, mata yang memutuskan (ada tumpukan yang memang disengaja, mis. avatar bertumpuk).

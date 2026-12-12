@@ -25,6 +25,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/contrast.mjs` — hitung kontras WCAG
 - `scripts/shot.mjs` — screenshot lewat Chrome headless (CDP), tanpa dependency
 - `scripts/icon-center.js` — cek ikon tepat di tengah tombol
+- `scripts/overlap.js` — cek tumpang tindih, elemen keluar layar, teks terpotong, z-index acak
 - `scripts/tab-order.js` — cek urutan Tab, tombol submit, dan `enterkeyhint` di form
 
 Ide perintah diadaptasi dari [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0), ditulis ulang.

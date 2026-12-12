@@ -55,7 +55,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | File | Isi | Baca saat |
 |---|---|---|
 | [arah-desain.md](reference/arah-desain.md) | kartu arah desain, titik awal per jenis app | Langkah 0, mode `direction` |
-| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari | layout, daftar/menu, ukuran layar |
+| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP) | layout, daftar/menu, ukuran layar, menu/dialog |
 | [interaksi.md](reference/interaksi.md) | hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi | loading, aksi, dialog, pindah halaman |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi | layar apa pun yang punya input |
 | [konten.md](reference/konten.md) | format angka/Rupiah/tanggal `id-ID`, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem | data, tabel, teks, sebelum menyatakan selesai |
@@ -64,7 +64,8 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
 state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · format `id-ID` lewat satu helper ·
-latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · konten ekstrem tidak merusak layout.
+latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
+(jalankan `scripts/overlap.js` di tiap ukuran) · konten ekstrem tidak merusak layout.
 
 ## Cara kerja umum
 
@@ -95,7 +96,8 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
   (awas outline terpotong `overflow:hidden`), tombol hover juga muncul saat `:focus-within`, ikon-only ber-`aria-label`, label form terlihat,
   heading berurutan, tidak ada tombol di dalam link.
 - **Performa:** gambar lazy + rasio tetap, tanpa animasi properti layout, tanpa N+1 request, paging/virtualisasi, bundle ramping.
-- **Tema & responsif:** semua warna lewat token, mode gelap lengkap dengan latar berona aksen (bukan hitam/abu netral), tanpa scroll horizontal
+- **Tema & responsif:** tanpa tumpang tindih (`scripts/overlap.js` bersih di 320/390/820/1440/2560 + dengan menu/dialog terbuka, skala
+  z-index token, konten tidak tertutup header/bottom nav), semua warna lewat token, mode gelap lengkap dengan latar berona aksen (bukan hitam/abu netral), tanpa scroll horizontal
   di 320/390/820/1440/2560px, font menyesuaikan tablet/HP, input ≥16px di layar sentuh, `dvh` & awalan `-webkit-` untuk Safari, batas lebar
   konten di layar besar, kartu/kontrol tidak menggantung, tabel di HP jadi kartu/scroll di kontainer, target sentuh ≥24px (ideal 44px).
 - **Konsistensi & umpan balik:** pola sama untuk aksi sama, komponen dipakai ulang, tanpa gaya yatim, satu set ikon, satu istilah per konsep,
@@ -157,6 +159,9 @@ node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 - `hover`: selector CSS atau `[x, y]` — memicu `:hover` sungguhan sebelum foto (untuk mengecek visibilitas hover).
 - `js` yang mengembalikan nilai akan dicetak (`js <nama>: ...`) — dipakai untuk pengukuran, mis. isi `scripts/icon-center.js`
   (`"js": <isi file sebagai string JSON>`) untuk cek ikon di tengah tombol; gabungkan dengan `hover` agar tombol yang muncul saat hover ikut diukur.
+- `scripts/overlap.js` sebagai `js` → menandai elemen yang melebihi lebar layar (penyebab scroll horizontal), teks/tombol yang tertutup elemen
+  lain (di atas & di dasar halaman, mis. oleh bottom nav), ikon yang menabrak teks di input, teks terpotong tanpa ellipsis, dan z-index ≥ 1000.
+  Jalankan di tiap ukuran layar (satu shot per ukuran) dan dengan menu/dialog terbuka.
 - `scripts/tab-order.js` sebagai `js` → mencetak urutan Tab, lalu menandai `tabindex` positif, urutan yang melompat mundur di dalam form/dialog,
   link/tombol yang menyela field terakhir → submit, `<button>` tanpa `type` yang ikut jadi submit, dan `enterkeyhint` yang salah/tidak ada.
   Buka dulu dialog/form yang mau dicek (lewat `js` sebelumnya atau `path`).
