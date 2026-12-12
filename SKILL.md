@@ -73,6 +73,9 @@ Angka di bawah hanya contoh default bila app belum punya sistem.
 - **Dropdown/select:** jangan pakai panah bawaan browser (menempel di tepi & beda tiap OS). `appearance: none` + chevron sendiri berjarak
   ~10px dari tepi kanan + `padding-right` cukup (≈32px) agar teks tidak menabrak panah. Awas `background:` shorthand menghapus gambar panah —
   pakai `background-color`.
+- **Hierarki di `<select>`** (pilih folder/kategori bertingkat): spasi biasa di `<option>` diciutkan browser, jadi indentasi hilang dan
+  anak terlihat sama dengan induk. Pakai spasi tak-putus (U+00A0) + penanda cabang, mis. `└ Angular`, `   └ Signals`, dibuat di satu
+  helper yang dipakai semua dropdown. Di daftar/pohon biasa: indentasi tetap + garis pemandu vertikal di bawah penanda induk.
 - Verifikasi alignment dari screenshot yang di-zoom (`clip` di `shot.mjs`, perbesar 2x), bukan dari kode saja: tarik garis vertikal di
   tepi ikon, tepi label, dan **pusat kolom kanan** — semua baris (termasuk judul bagian & area profil di bawah) harus jatuh di garis yang sama.
   Cek juga dalam keadaan hover, karena tombol yang muncul saat hover sering melenceng.
