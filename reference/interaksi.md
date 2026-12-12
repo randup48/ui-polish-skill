@@ -52,6 +52,11 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 - Berbahaya = **tidak bisa dibatalkan atau berdampak luas**: hapus permanen, kosongkan/reset, timpa data, cabut akses, hapus akun,
   kirim/publikasi ke luar. Aksi yang bisa dipulihkan → langsung jalankan + toast "Urungkan", **tanpa** modal. Jangan pasang modal untuk aksi
   biasa — terlalu sering dikonfirmasi membuat user menekan "Ya" tanpa membaca.
+- **Satu item vs banyak item:** hapus/aksi merusak untuk **satu** item yang bisa diurungkan → toast "Urungkan", tanpa modal.
+  Aksi yang sama untuk **banyak item sekaligus** (hasil pilih banyak / "pilih semua", ≥ 2 item) = **dampak luas → modal**, walaupun
+  versi satu-itemnya cukup toast: toast beberapa detik gampang terlewat, padahal yang hilang banyak. Judul & tombol menyebut jumlahnya
+  ("Hapus 30 link?", tombol "Hapus 30 link"); setelah dikonfirmasi langsung jalankan + toast hasil ("30 link dihapus"), tanpa "Urungkan"
+  lagi (jangan bilang "tidak bisa dikembalikan" lalu tetap memberi Urungkan — pilih salah satu).
 - Isi: judul berupa pertanyaan dengan objeknya ("Hapus folder 'Kerja'?"), 1–2 kalimat konsekuensi (apa yang hilang, berapa item,
   "tidak bisa dibatalkan"). Tombol aksi memakai kata kerja spesifik ("Hapus folder", "Reset data"), bukan "Ya"/"OK"; "Batal" sebagai sekunder.
 - Tombol berbahaya berwarna danger (token, lulus kontras); **fokus awal di "Batal"**; Enter tidak langsung menjalankan aksi berbahaya.
