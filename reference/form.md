@@ -1,0 +1,43 @@
+# Form: fokus, keyboard & validasi
+
+## Urutan fokus & keyboard di form
+Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password → (Tab / Enter "Go") → submit. Berlaku untuk semua form & dialog.
+- **Urutan Tab = urutan visual = urutan kerja**: field pertama → field berikutnya → tombol submit → baru aksi sekunder. Urutan DOM mengikuti
+  tampilan; jangan `tabindex` positif, jangan membalik urutan lewat CSS (`order`, `flex-direction: *-reverse`, posisi grid) tanpa membalik DOM-nya.
+- **Elemen sekunder tidak menyela field → submit.** Link "Lupa password?" dan "Daftar" diletakkan setelah submit di DOM (boleh
+  tetap tampil di dekat field). Checkbox yang merupakan isian ("Ingat saya") boleh sebelum submit. Tombol lihat-password boleh `tabindex="-1"` (tetap bisa diklik/ditap) supaya Tab dari password langsung ke submit.
+- **Fokus awal:** layar/dialog yang tugas utamanya mengisi form (login, tambah item) → `autofocus` di field pertama yang kosong. Jangan di halaman
+  yang isinya banyak (di HP itu memunculkan keyboard tiba-tiba).
+- **Enter:** pakai `<form>` + `<button type="submit">` (bukan `div` dengan onclick) supaya Enter berfungsi; tombol lain di dalam form `type="button"`.
+  Enter di field yang **bukan terakhir** → pindah ke field berikutnya bila field itu masih kosong; kalau semua sudah terisi (mis. autofill) →
+  submit. Enter di field terakhir → submit. Abaikan Enter saat `event.isComposing` (IME). Satu helper untuk semua form, bukan per halaman.
+- **Keyboard HP:** `enterkeyhint="next"` di field selain terakhir, `enterkeyhint="go"` / `"done"` / `"send"` / `"search"` di field terakhir
+  sesuai aksinya (atribut ini hanya mengubah label tombol — perilakunya tetap dari helper Enter di atas).
+  Tipe yang tepat supaya keyboard-nya benar: `type="email" | "tel" | "url" | "search"`, `inputmode="numeric" | "decimal"`.
+  Username/email: `autocapitalize="off"` `autocorrect="off"` `spellcheck="false"`.
+- **Autofill:** `autocomplete="username"`, `"current-password"`, `"new-password"`, `"one-time-code"`, `"email"`, `"name"` — supaya password manager &
+  saran keyboard HP mengisi field yang benar.
+- **Setelah submit gagal:** fokus ke field error pertama, pesan di field itu (`aria-invalid` + `aria-describedby`). Isian yang sudah diketik
+  tidak dihapus (kecuali password bila server menolak).
+- `textarea`: Enter = baris baru, jangan dibajak — kecuali input chat (Enter kirim, Shift+Enter baris baru).
+- Verifikasi: tekan Tab dari awal sampai akhir & Enter di tiap field (sungguhan di browser, atau `js` di `shot.mjs` yang memanggil `.focus()` lalu
+  mencetak `document.activeElement` per langkah). Di HP: cek label tombol Enter & bahwa keyboard tidak menutupi field yang sedang aktif.
+
+## Validasi form
+- **Kapan:** saat field ditinggal (blur) dan saat submit. Selagi mengetik hanya untuk **menghapus** error yang sudah diperbaiki — jangan memunculkan
+  error baru saat user belum selesai mengetik. Pengecualian live: kekuatan password, penghitung karakter.
+- **Pesan:** di bawah field, warna danger + ikon, spesifik + cara memperbaiki ("Email perlu tanda @, mis. nama@contoh.com"), bukan
+  "Input tidak valid". `aria-invalid="true"` + `aria-describedby` ke pesan. Pada form pendek boleh menyisihkan tinggi satu baris supaya tidak melompat.
+- **Tombol submit tidak di-disable** hanya karena form belum valid — biarkan diklik, tampilkan semua error, fokus ke yang pertama.
+  Disable hanya selama diproses.
+- **Wajib vs opsional:** tandai yang **lebih sedikit**. Hampir semua wajib → tulis "(opsional)" di yang opsional; kalau pakai `*`, jelaskan sekali
+  di atas form. Atribut `required` tetap dipasang.
+- **Batasan ditunjukkan sebelum dilanggar:** hint di bawah label ("Min. 8 karakter"), penghitung karakter saat mendekati `maxlength`.
+- **Label selalu terlihat** — placeholder bukan pengganti label (placeholder untuk contoh format). Label di atas field (HP/form sempit) atau
+  di kiri (form lebar desktop) — satu pola per app.
+- **Terima format wajar, normalisasi di kode:** trim spasi, "0812-3456-789" / "+62 812…", angka bertitik ribuan, email huruf besar. Jangan salahkan user.
+- **Error dari server** (mis. email sudah terdaftar) ditempel ke field terkait; error umum (jaringan) di atas tombol submit atau toast error —
+  isian tidak hilang.
+- Form panjang (> ~6 field) → ringkasan error di atas form berisi link ke tiap field.
+- Pesan kustom → `novalidate` di `<form>` supaya bubble bawaan browser tidak tumpang tindih; `type`, `required`, `autocomplete` tetap dipasang
+  (dipakai keyboard HP & autofill).
