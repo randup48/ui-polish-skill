@@ -81,7 +81,9 @@ const issues = (name, v) => {
 const summary = [];
 for (const theme of themes) {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
-  await run(`localStorage.setItem(${JSON.stringify(THEME_KEY)}, ${JSON.stringify(theme)})`);
+  // THEME_KEY + key lain yang namanya mengandung theme/mode/scheme dan isinya light/dark (mis. "laci.theme")
+  await run(`(() => { const v = ${JSON.stringify(theme)}; localStorage.setItem(${JSON.stringify(THEME_KEY)}, v);
+    Object.keys(localStorage).filter((k) => /theme|mode|scheme/i.test(k) && /^(light|dark)$/.test(localStorage.getItem(k))).forEach((k) => localStorage.setItem(k, v)); })()`);
   for (const [w, h] of sizes) {
     const touch = w <= 820;
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
@@ -94,7 +96,10 @@ for (const theme of themes) {
     for (const [n, js] of Object.entries(checks)) found.push(...issues(n, await run(js)).map((i) => `[${n}] ${i}`));
     const { result } = await send('Page.captureScreenshot', { format: 'png' });
     writeFileSync(join(out, `${name}.png`), Buffer.from(result.data, 'base64'));
-    summary.push({ name, found });
+    const prev = summary.find((s) => s.size === `${w}x${h}` && s.theme !== theme);
+    if (prev && prev.shot === result.data)
+      found.push(`[tema] screenshot ${theme} sama persis dengan ${prev.theme} — tema tidak berganti; set env THEME_KEY ke key localStorage tema app`);
+    summary.push({ name, found, size: `${w}x${h}`, theme, shot: result.data });
     console.log(`\n${name}: ${found.length ? `${found.length} temuan` : 'bersih'}`);
     found.forEach((f) => console.log('  - ' + f));
   }
@@ -102,7 +107,7 @@ for (const theme of themes) {
 
 ws.close();
 await fetch(`http://127.0.0.1:${PORT}/json/close/${target.id}`).catch(() => {});
-if (chrome) { chrome.kill(); await sleep(800); try { rmSync(profile, { recursive: true, force: true }); } catch {} }
+if (chrome) { chrome.kill(); await sleep(800); try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch {} }
 const total = summary.reduce((n, s) => n + s.found.length, 0);
 console.log(`\nRingkasan: ${summary.length} kombinasi ukuran×tema, ${total} temuan. Screenshot: ${out}`);
 console.log('Catatan: hasil script = kandidat; pastikan dengan melihat screenshot. Urutan Tab & hover tetap dicek juga secara manual.');

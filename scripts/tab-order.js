@@ -36,7 +36,9 @@
 
   const scopes = [...document.querySelectorAll('form, dialog[open], [role="dialog"], [role="alertdialog"]')].filter(shown);
   for (const scope of scopes) {
-    const label = scope.tagName === 'FORM' ? `form ${scope.id || scope.getAttribute('aria-label') || scope.className || ''}`.trim() : 'dialog';
+    const heading = (scope.querySelector('h1, h2, h3, legend') ?? scope.closest('section, article, dialog')?.querySelector('h1, h2, h3'))?.textContent.trim();
+    const title = scope.id || scope.getAttribute('aria-label') || heading || '';
+    const label = `${scope.tagName === 'FORM' ? 'form' : 'dialog'}${title ? ` "${title.slice(0, 30)}"` : ''}`;
     const items = tabOrder(scope);
     // urutan visual: elemen berikutnya tidak boleh jelas di atas, atau di kiri pada baris yang sama
     for (let i = 1; i < items.length; i++) {
@@ -50,7 +52,11 @@
     const fields = items.filter(isField);
     // tombol submit utama: yang eksplisit type="submit", kalau tidak ada → submit implisit terakhir
     const submit = items.find((el) => isSubmit(el) && el.getAttribute('type')) ?? items.filter(isSubmit).pop();
-    if (fields.length && !submit) warn.push(`${label}: tidak ada tombol submit (Enter tidak bekerja)`);
+    const disabledSubmit = scope.querySelector('button[type="submit"]:disabled, input[type="submit"]:disabled, button:not([type]):disabled');
+    if (fields.length && !submit)
+      warn.push(disabledSubmit
+        ? `${label}: tombol submit ${desc(disabledSubmit)} di-disable sebelum form diisi — biarkan aktif, tampilkan error saat submit (disable hanya saat diproses)`
+        : `${label}: tidak ada tombol submit (Enter tidak bekerja)`);
     if (fields.length && submit) {
       const first = items.indexOf(fields[0]);
       const last = items.indexOf(fields[fields.length - 1]);

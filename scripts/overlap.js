@@ -18,8 +18,12 @@
     const s = cs(el);
     if (s.visibility === 'hidden' || s.display === 'none' || Number(s.opacity) === 0) return false;
     const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0;
+    return r.width > 1 && r.height > 1; // ≤ 1px = sr-only / visually-hidden
   };
+  // induk fixed/sticky terdekat (drawer, header, bottom nav)
+  const pinned = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) { const q = cs(p).position; if (q === 'fixed' || q === 'sticky') return p; } return null; };
+  // link/tombol transparan tanpa teks yang menutupi seluruh kartu (pola "seluruh kartu bisa diklik") — disengaja
+  const hitArea = (el) => el.matches('a, button') && !el.textContent.trim() && cs(el).backgroundColor.replace(/\s/g, '').match(/^(transparent|rgba\(0,0,0,0\))$/) && cs(el).backgroundImage === 'none';
   // induk yang memotong/menggulir horizontal → elemen di dalamnya boleh melebihi layar
   const clippedX = (el) => {
     for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
@@ -27,6 +31,18 @@
       if (o !== 'visible') return true;
     }
     return false;
+  };
+  // bagian elemen yang benar-benar terlihat: dipotong oleh induk yang overflow-nya bukan visible (mis. judul ber-ellipsis)
+  const visibleRect = (el) => {
+    const r = el.getBoundingClientRect();
+    let l = r.left, t = r.top, rt = r.right, b = r.bottom;
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = cs(p);
+      if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+      const q = p.getBoundingClientRect();
+      l = Math.max(l, q.left); t = Math.max(t, q.top); rt = Math.min(rt, q.right); b = Math.min(b, q.bottom);
+    }
+    return { left: l, top: t, right: rt, bottom: b, width: rt - l, height: b - t };
   };
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
 
@@ -38,7 +54,8 @@
   const scrollX = document.documentElement.scrollWidth > W + 1;
   for (const el of vis) {
     const r = el.getBoundingClientRect();
-    if ((r.right > W + 1 || r.left < -1) && !clippedX(el) && cs(el).position !== 'fixed') {
+    const offCanvas = (r.right <= 0 || r.left >= W) && pinned(el);
+    if ((r.right > W + 1 || r.left < -1) && !clippedX(el) && cs(el).position !== 'fixed' && !offCanvas) {
       if (![...wide].some((w) => w.contains(el))) wide.add(el);
     }
   }
@@ -47,12 +64,13 @@
   // 2. tertutup elemen lain — cek titik tengah & 2 titik di dalam tepi; hanya di dalam dialog bila ada dialog terbuka
   const modal = [...document.querySelectorAll('dialog[open], [aria-modal="true"]')].filter(shown).pop();
   const INTER = 'a[href], button, input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])';
-  const covered = (label) => {
+  const covered = (label, scrolled = false) => {
     const out = [];
     const scope = modal ? [...modal.querySelectorAll('*')] : vis;
     for (const el of scope) {
       if (!shown(el) || !(el.matches(INTER) || ownText(el))) continue;
-      const r = el.getBoundingClientRect();
+      const r = visibleRect(el);
+      if (r.width < 4 || r.height < 4) continue; // terpotong habis oleh induknya
       if (r.bottom <= 0 || r.top >= H || r.right <= 0 || r.left >= W) continue; // di luar viewport
       const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 3, r.top + r.height / 2], [r.right - 3, r.top + r.height / 2]];
       for (const [x, y] of pts) {
@@ -60,8 +78,12 @@
         const top = document.elementFromPoint(x, y);
         if (!top || top === el || el.contains(top) || top.contains(el)) continue;
         if (el.labels && [...el.labels].some((l) => l.contains(top))) continue;
-        const pos = cs(top).position;
-        out.push(`${label}: ${desc(el)} tertutup ${desc(top)}${pos === 'fixed' || pos === 'sticky' ? ` (${pos})` : ''}`);
+        if (hitArea(top) && top.parentElement?.contains(el)) continue;
+        const pin = pinned(top);
+        const pos = pin ? cs(pin).position : '';
+        // setelah di-scroll, konten yang lewat di bawah header lengket di atas itu wajar; yang dicari: tertutup bar di bagian bawah
+        if (scrolled && pin && pin.getBoundingClientRect().top < H / 2) continue;
+        out.push(`${label}: ${desc(el)} tertutup ${desc(top)}${pos ? ` (${pos})` : ''}`);
         break;
       }
     }
@@ -72,7 +94,7 @@
   if (!modal && document.documentElement.scrollHeight > H + 1) {
     window.scrollTo(0, document.documentElement.scrollHeight);
     await sleep(400);
-    tutup.push(...covered('dasar halaman'));
+    tutup.push(...covered('dasar halaman', true));
     window.scrollTo(sx, sy);
   }
 

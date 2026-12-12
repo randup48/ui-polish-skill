@@ -130,3 +130,6 @@ Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di
   Script menandai: elemen yang melebihi lebar layar (penyebab scroll horizontal), elemen interaktif atau teks yang tertutup elemen lain,
   teks yang terpotong tanpa ellipsis, konten yang tertutup header/bottom nav lengket, dan z-index ≥ 1000 (angka acak).
 - Tetap lihat screenshot — script menemukan kandidat, mata yang memutuskan (ada tumpukan yang memang disengaja, mis. avatar bertumpuk).
+- Yang sengaja **diabaikan** script (pola wajar): link/tombol transparan tanpa teks yang menutupi seluruh kartu (kartu bisa diklik),
+  teks `sr-only`, drawer off-canvas yang sedang tertutup, bagian teks yang sudah dipotong induknya (ellipsis), dan konten yang lewat di bawah
+  header lengket setelah di-scroll. Kalau app punya pola lain yang disengaja, catat di laporan, jangan "diperbaiki".
