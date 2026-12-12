@@ -22,7 +22,8 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi, upload
 - `reference/konten.md` — format `id-ID`, bahasa, ikon & emoji, tabel data, tes konten ekstrem
 - `reference/tema-gelap.md` — mode gelap dengan latar turunan warna aksen
-- `scripts/cek.mjs` — cek satu halaman di semua ukuran × tema sekaligus (menjalankan ketiga script di bawah + screenshot)
+- `scripts/cek.mjs` — cek satu halaman di semua ukuran × tema sekaligus (menjalankan script cek di bawah + screenshot)
+- `scripts/a11y.js` — cek kontras, target klik, ukuran font/input, dan fokus keyboard
 - `scripts/contrast.mjs` — hitung kontras WCAG
 - `scripts/shot.mjs` — screenshot lewat Chrome headless (CDP), tanpa dependency
 - `scripts/icon-center.js` — cek ikon tepat di tengah tombol

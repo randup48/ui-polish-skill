@@ -58,7 +58,7 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 ## Keterbacaan
 - Ukuran isi & `line-height` sesuai jenis konten (UI 14–15px/1.45–1.5; bacaan panjang 16–18px/1.6–1.7; data padat 13px/1.4).
 - Lebar baris teks panjang 60–75 karakter; form & dialog jangan selebar layar.
-- Kontras teks ≥4.5:1 (teks besar ≥3:1) — hitung pakai `scripts/contrast.mjs`. Di latar berwarna pakai warna gelap dari hue itu, bukan abu-abu.
+- Kontras teks ≥4.5:1 (teks besar ≥3:1) — dipindai otomatis oleh `scripts/a11y.js` (lewat `cek.mjs`); pasangan warna tertentu dihitung pakai `scripts/contrast.mjs`. Di latar berwarna pakai warna gelap dari hue itu, bukan abu-abu.
 - Teks terpotong: satu baris + ellipsis + teks lengkap di `title`; potong info paling tidak penting dulu.
 - Copy singkat & aktif, sesuai nada app (formal untuk finansial/kerja, santai untuk app pribadi/hiburan); error menyebut masalah + cara memperbaiki.
 

@@ -1,5 +1,5 @@
 // Cek otomatis satu halaman di semua ukuran layar & tema, sekali jalan. Tanpa dependency (Node ≥ 18 + Chrome).
-// Menjalankan overlap.js, tab-order.js, icon-center.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
+// Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
 //
 // node scripts/cek.mjs <url-lengkap-halaman> [opsi]      mis. http://localhost:4200/links
 //   (satu URL lengkap — di Git Bash argumen "/path" terpisah diubah jadi path Windows)
@@ -30,7 +30,7 @@ if (!url || !/^https?:\/\//.test(url)) {
   process.exit(1);
 }
 const here = dirname(fileURLToPath(import.meta.url));
-const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
+const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center', 'a11y'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
 const PORT = Number(process.env.CDP_PORT ?? 9333);
 const THEME_KEY = process.env.THEME_KEY ?? 'theme';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -87,10 +87,12 @@ for (const theme of themes) {
   for (const [w, h] of sizes) {
     const touch = w <= 820;
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
-    await send('Emulation.setTouchEmulationEnabled', { enabled: touch, maxTouchPoints: touch ? 5 : 0 });
+    await send('Emulation.setTouchEmulationEnabled', { enabled: touch, maxTouchPoints: touch ? 5 : 1 }); // 0 ditolak → touch tidak pernah mati
     await send('Page.navigate', { url });
     await sleep(wait);
     if (beforeJs) { await run(beforeJs); await sleep(600); }
+    // satu tekan Tab sungguhan → mode keyboard, supaya focus() dari a11y.js memicu :focus-visible seperti pengguna keyboard
+    for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     const name = `${w}x${h}-${theme}`;
     const found = [];
     for (const [n, js] of Object.entries(checks)) found.push(...issues(n, await run(js)).map((i) => `[${n}] ${i}`));

@@ -94,7 +94,7 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
 - **Tata letak & keterbacaan:** garis kiri bersama, kolom ikon/label/angka sejajar di semua daftar, panah select berjarak dari tepi,
   satu fokus per layar, skala spasi & hukum kedekatan, ukuran/line-height/lebar baris, **hover jelas terlihat** di terang & gelap.
   Ukur dari CSS/computed style dan screenshot yang di-zoom.
-- **Aksesibilitas & form:** kontras (hitung), urutan Tab/Enter di form (field → field → submit, `enterkeyhint` di HP — jalankan
+- **Aksesibilitas & form:** kontras, target klik, ukuran font/input, fokus terlihat (otomatis lewat `scripts/a11y.js`), urutan Tab/Enter di form (field → field → submit, `enterkeyhint` di HP — jalankan
   `scripts/tab-order.js`), validasi saat blur dengan pesan spesifik di field, submit tidak di-disable diam-diam, fokus keyboard terlihat
   (awas outline terpotong `overflow:hidden`), tombol hover juga muncul saat `:focus-within`, ikon-only ber-`aria-label`, label form terlihat,
   heading berurutan, tidak ada tombol di dalam link.
@@ -153,7 +153,8 @@ Semua di `~/.claude/skills/ui-polish/scripts/` (Node ≥ 18, tanpa npm install).
 **Kontras** — `node scripts/contrast.mjs "#6e6861" "#f7f6f3" ["#fg" "#bg" ...]` → rasio + lulus/gagal AA tiap pasangan.
 
 **Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--out <dir>]`
-- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- Sebelum cek, menekan Tab sekali (mode keyboard) supaya cek fokus melihat `:focus-visible` seperti pengguna keyboard.
 - Menyalakan Chrome headless sendiri (profil sementara) bila port 9333 belum terbuka, dan mematikannya lagi. Tema lewat `localStorage[THEME_KEY]`
   + `prefers-color-scheme`; ukuran ≤ 820px memakai emulasi sentuh.
 - Berikan **satu URL lengkap** (`http://localhost:4200/links`) — di Git Bash, argumen `/path` terpisah diubah jadi path Windows.
@@ -172,6 +173,9 @@ node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 - `scripts/overlap.js` sebagai `js` → menandai elemen yang melebihi lebar layar (penyebab scroll horizontal), teks/tombol yang tertutup elemen
   lain (di atas & di dasar halaman, mis. oleh bottom nav), ikon yang menabrak teks di input, teks terpotong tanpa ellipsis, dan z-index ≥ 1000.
   Jalankan di tiap ukuran layar (satu shot per ukuran) dan dengan menu/dialog terbuka.
+- `scripts/a11y.js` sebagai `js` → kontras teks terhadap latar sebenarnya (latar bertumpuk dihitung; gambar/gradient dilewati), target klik < 24px
+  (label & kotak pembungkus input ikut dihitung, tautan dalam kalimat dikecualikan), font < 11px (< 13px di layar sentuh), input < 16px di layar
+  sentuh, dan fokus keyboard yang tidak terlihat (termasuk `:focus-within` di pembungkus). Lewat `shot.mjs`, tekan Tab dulu agar cek fokus akurat.
 - `scripts/tab-order.js` sebagai `js` → mencetak urutan Tab, lalu menandai `tabindex` positif, urutan yang melompat mundur di dalam form/dialog,
   link/tombol yang menyela field terakhir → submit, `<button>` tanpa `type` yang ikut jadi submit, dan `enterkeyhint` yang salah/tidak ada.
   Buka dulu dialog/form yang mau dicek (lewat `js` sebelumnya atau `path`).
