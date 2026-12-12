@@ -41,3 +41,12 @@ Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password �
 - Form panjang (> ~6 field) → ringkasan error di atas form berisi link ke tiap field.
 - Pesan kustom → `novalidate` di `<form>` supaya bubble bawaan browser tidak tumpang tindih; `type`, `required`, `autocomplete` tetap dipasang
   (dipakai keyboard HP & autofill).
+
+## Upload & drag-drop
+- Area unggah jelas: tombol "Pilih file" (selalu ada, untuk keyboard & HP) + area drop dengan teks yang menyebut tipe & batas ukuran
+  ("PNG/JPG, maks 5 MB"). Saat file diseret di atasnya: bingkai aksen + latar tinta tipis; di luar area tidak berubah.
+- `accept` di `<input type="file">` sesuai tipe; validasi tipe & ukuran **sebelum** mengunggah, pesan per file ("foto.heic: format belum didukung").
+- Progres per file (bar + persen / ukuran), bisa dibatalkan; banyak file → daftar dengan status masing-masing (menunggu / mengunggah / selesai / gagal + "Coba lagi").
+- Pratinjau untuk gambar (thumbnail rasio tetap), nama file panjang di-ellipsis + `title`.
+- Selesai → toast ("3 file diunggah"); gagal sebagian → yang berhasil tetap tersimpan, yang gagal tetap di daftar dengan alasannya.
+- Jangan biarkan file yang di-drop di luar area membuka file itu di tab (cegah `dragover`/`drop` default di `window` selama halaman punya area unggah).

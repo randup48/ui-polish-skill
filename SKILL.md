@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek dan rapikan UI web app milik user sesuai TUJUAN & TEMA masing-masing app (bukan satu gaya untuk semua) supaya navigasinya cepat, tata letaknya rapi (alignment, hierarki, spacing, keterbacaan) dan tampilannya punya karakter sendiri, tanpa overengineering. Mode - direction (tentukan/cek arah desain app), audit (cek teknis + skor), critique (review desain + skor), polish (perbaiki detail), distill (buang yang tidak perlu), quieter (redam yang terlalu ramai), speed (cek rasa cepat navigasi), all (semuanya berurutan). Pakai saat user minta audit/critique/polish/distill/quieter/rapikan UI, minta UI "lebih enak dilihat", "jangan monoton", "sesuai tema", "navigasi cepat", minta skeleton/loading, notifikasi/toast sukses, modal konfirmasi aksi berbahaya, urutan fokus/Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel data, ikon/emoji, atau mode gelap, saat mulai membangun UI app baru, atau saat selesai membangun layar baru dan ingin dicek.
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -56,22 +56,25 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 |---|---|---|
 | [arah-desain.md](reference/arah-desain.md) | kartu arah desain, titik awal per jenis app | Langkah 0, mode `direction` |
 | [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP) | layout, daftar/menu, ukuran layar, menu/dialog |
-| [interaksi.md](reference/interaksi.md) | hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi | loading, aksi, dialog, pindah halaman |
-| [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi | layar apa pun yang punya input |
-| [konten.md](reference/konten.md) | format angka/Rupiah/tanggal `id-ID`, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem | data, tabel, teks, sebelum menyatakan selesai |
+| [interaksi.md](reference/interaksi.md) | hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak & animasi, pencarian & filter | loading, aksi, dialog, pindah halaman, animasi, cari/filter |
+| [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
+| [konten.md](reference/konten.md) | format angka/Rupiah/tanggal `id-ID`, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [tema-gelap.md](reference/tema-gelap.md) | mode gelap: latar = shade gelap dari hue aksen, palet OKLCH, status, verifikasi kontras | app yang punya mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
 state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · format `id-ID` lewat satu helper ·
 latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
-(jalankan `scripts/overlap.js` di tiap ukuran) · konten ekstrem tidak merusak layout.
+(`scripts/cek.mjs`) · animasi hanya `opacity`/`transform` + hormati reduced-motion · filter aktif terlihat & tersimpan di URL ·
+konten ekstrem tidak merusak layout.
 
 ## Cara kerja umum
 
 1. **Langkah 0** (arah desain) → baca token/global CSS, layout utama, komponen berulang, halaman target, lalu file `reference/` yang relevan.
-2. **Lihat tampilannya**, jangan cuma baca kode: browser automation bila ada; kalau tidak, `scripts/shot.mjs` (lihat *Alat*).
-   Ambil HP 390×844, tablet 820×1180, laptop 1440×900 (terang & gelap bila ada), monitor 2560×1440, plus dialog/drawer utama. Screenshot di scratchpad, **bukan** di repo.
+2. **Lihat tampilannya**, jangan cuma baca kode. Mulai dengan `node scripts/cek.mjs <url-halaman>` (lihat *Alat*): sekali jalan mengecek
+   320/390/820/1440/2560px × terang/gelap (tumpang tindih, scroll horizontal, urutan Tab, ikon di tengah) + menyimpan screenshot; ulangi dengan
+   `--before` untuk dialog/drawer/menu utama. Lalu **lihat screenshot-nya** dan pakai `shot.mjs` (hover, clip/zoom) atau browser automation untuk
+   detail. Screenshot di scratchpad, **bukan** di repo.
 3. Kerjakan mode yang diminta (tanpa argumen: `audit`, lalu tawarkan perbaikan).
 4. Setelah mengubah: build, foto ulang, bandingkan sebelum/sesudah, laporkan jujur apa yang terverifikasi dan apa yang belum.
 5. Jangan commit kecuali diminta. Matikan proses yang kamu jalankan (Chrome headless, server sementara).
@@ -148,6 +151,13 @@ Langkah 0 → `audit` → `critique` → tanya prioritas user → `distill`/`qui
 Semua di `~/.claude/skills/ui-polish/scripts/` (Node ≥ 18, tanpa npm install). Hasil ke scratchpad, jangan ke repo.
 
 **Kontras** — `node scripts/contrast.mjs "#6e6861" "#f7f6f3" ["#fg" "#bg" ...]` → rasio + lulus/gagal AA tiap pasangan.
+
+**Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--out <dir>]`
+- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- Menyalakan Chrome headless sendiri (profil sementara) bila port 9333 belum terbuka, dan mematikannya lagi. Tema lewat `localStorage[THEME_KEY]`
+  + `prefers-color-scheme`; ukuran ≤ 820px memakai emulasi sentuh.
+- Berikan **satu URL lengkap** (`http://localhost:4200/links`) — di Git Bash, argumen `/path` terpisah diubah jadi path Windows.
+- Hasilnya kandidat: pastikan dengan melihat screenshot. Hover & alignment piksel tetap lewat `shot.mjs`.
 
 **Screenshot** — jalankan Chrome headless dulu, lalu skrip:
 ```bash

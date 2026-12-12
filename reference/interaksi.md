@@ -97,3 +97,29 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
   Desktop: sidebar atau top nav — satu pola untuk satu kelompok tujuan, jangan dua sekaligus.
 - **Kerangka tidak melompat:** lebar/posisi sidebar & header tetap antar halaman; `scrollbar-gutter: stable` supaya layout tidak bergeser
   saat scrollbar muncul.
+
+## Gerak & animasi
+Gerak untuk **menjelaskan** perubahan (dari mana muncul, ke mana pergi, apa yang berubah), bukan hiasan. Nilainya mengikuti arah desain app.
+- **Durasi:** umpan balik kecil (hover, tekan, toggle) 100–150 ms · muncul/hilang (dropdown, toast, tooltip) 150–200 ms ·
+  panel besar (modal, drawer, sheet) 200–280 ms. Tool/data di batas bawah, app konsumen boleh di batas atas. Tidak ada yang > 400 ms.
+- **Easing:** masuk = `ease-out` (cepat lalu melambat), keluar = `ease-in` dan lebih singkat (~70% durasi masuk). Satu set token
+  (`--dur-1/2/3`, `--ease-out`, `--ease-in`) dipakai seluruh app; jangan `linear` kecuali progres/putaran.
+- **Yang dianimasikan hanya `opacity` & `transform`** (+ warna untuk hover). Jangan animasikan `width/height/top/left/margin` (bikin patah & menggeser
+  layout); untuk buka-tutup tinggi pakai `grid-template-rows: 0fr → 1fr` atau `interpolate-size` dengan fallback langsung tampil.
+- **Arah konsisten:** dropdown tumbuh dari pemicunya (`transform-origin` di sisi pemicu), drawer dari sisinya, toast dari tepi tempat ia tinggal,
+  sheet HP dari bawah. Geser maks ~8–16px untuk elemen kecil.
+- **Jangan menghalangi:** UI bisa dipakai selama animasi; klik kedua tidak menunggu animasi pertama selesai. Daftar yang dimuat tidak dianimasikan
+  satu per satu (stagger) kecuali arah desain ekspresif — dan tetap < 300 ms total.
+- **Tanpa gerak otomatis yang berulang** (pulse/bounce terus-menerus, carousel jalan sendiri) kecuali penanda status yang memang hidup (sedang merekam, live).
+- **`prefers-reduced-motion: reduce`:** ganti geser/skala dengan fade singkat atau langsung; matikan parallax, shimmer, auto-play.
+
+## Pencarian & filter
+- **Kotak cari:** label/placeholder menyebut apa yang dicari ("Cari judul atau URL"), tombol hapus isi (×) saat ada teks, Esc mengosongkan,
+  debounce ~250 ms, hasil diperbarui di tempat (data lama tetap tampil sampai hasil baru datang).
+- **Filter aktif selalu terlihat:** chip per filter dengan × untuk melepas satu, plus "Hapus semua filter" bila > 1. Filter yang tersembunyi di menu
+  tetap ditandai (mis. "Filter (2)").
+- **Jumlah hasil** ditampilkan ("24 link") dan ikut berubah; kata kunci di hasil boleh disorot (`<mark>`, warna dari token, bukan kuning default
+  kalau tidak cocok tema).
+- **State di URL** (`?q=…&tag=…&sort=…`): bisa dibagikan, di-refresh, dan tombol Back mengembalikan filter sebelumnya.
+- Hasil kosong → lihat *State halaman* (sebut kata kunci + "Hapus filter"). Ganti filter tidak mengembalikan halaman ke skeleton penuh.
+- HP: filter banyak → tombol "Filter" membuka sheet dengan tombol "Terapkan" + jumlah hasil; urut & cari tetap langsung terlihat.

@@ -1,0 +1,108 @@
+// Cek otomatis satu halaman di semua ukuran layar & tema, sekali jalan. Tanpa dependency (Node ≥ 18 + Chrome).
+// Menjalankan overlap.js, tab-order.js, icon-center.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
+//
+// node scripts/cek.mjs <url-lengkap-halaman> [opsi]      mis. http://localhost:4200/links
+//   (satu URL lengkap — di Git Bash argumen "/path" terpisah diubah jadi path Windows)
+//   --out <folder>        folder screenshot (default: <tmp>/ui-polish-cek)
+//   --theme light,dark    tema yang dicek (default: light,dark). Diset lewat localStorage[THEME_KEY] + prefers-color-scheme.
+//   --sizes 390x844,...   ukuran (default: 320x568,390x844,820x1180,1440x900,2560x1440)
+//   --login '<js>'        JS sekali jalan di halaman pertama untuk login (akun demo dari .env, dirakit dari process.env)
+//   --before '<js>'       JS sebelum cek di tiap ukuran, mis. membuka menu/dialog yang mau ikut dicek
+//   --wait <ms>           tunggu setelah halaman dimuat (default 2500)
+// Chrome dijalankan sendiri (headless, profil sementara) bila port CDP 9333 belum terbuka, dan dimatikan lagi di akhir.
+import { readFileSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args.splice(i, 2)[1] : def; };
+const out = opt('out', join(tmpdir(), 'ui-polish-cek'));
+const themes = opt('theme', 'light,dark').split(',').filter(Boolean);
+const sizes = opt('sizes', '320x568,390x844,820x1180,1440x900,2560x1440').split(',').map((s) => s.split('x').map(Number));
+const loginJs = opt('login');
+const beforeJs = opt('before');
+const wait = Number(opt('wait', 2500));
+const [url] = args;
+if (!url || !/^https?:\/\//.test(url)) {
+  console.error('Pakai: node scripts/cek.mjs <url-lengkap, mis. http://localhost:4200/links> [--theme light,dark] [--sizes 390x844,...] [--login js] [--before js] [--out dir]');
+  process.exit(1);
+}
+const here = dirname(fileURLToPath(import.meta.url));
+const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
+const PORT = Number(process.env.CDP_PORT ?? 9333);
+const THEME_KEY = process.env.THEME_KEY ?? 'theme';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+mkdirSync(out, { recursive: true });
+
+// --- Chrome ---
+let chrome, profile;
+const up = async () => { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); return true; } catch { return false; } };
+if (!(await up())) {
+  const candidates = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
+  const bin = candidates.find((p) => existsSync(p));
+  if (!bin) { console.error('Chrome tidak ditemukan — set env CHROME ke path chrome.'); process.exit(1); }
+  profile = join(tmpdir(), `ui-polish-chrome-${process.pid}`);
+  chrome = spawn(bin, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+  for (let i = 0; i < 40 && !(await up()); i++) await sleep(250);
+}
+
+// --- CDP ---
+const target = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json();
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener('open', r));
+let seq = 0;
+const pending = new Map();
+ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
+const send = (method, params = {}) => new Promise((r) => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+const run = async (expression) => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  return r.result?.exceptionDetails ? `ERROR: ${r.result.exceptionDetails.exception?.description ?? r.result.exceptionDetails.text}` : r.result?.result?.value;
+};
+
+await send('Page.enable');
+await send('Runtime.enable');
+await send('Page.navigate', { url });
+await sleep(wait);
+if (loginJs) { console.log('login:', await run(loginJs)); await sleep(1500); }
+
+// hasil tiap script → daftar temuan (kosong = bersih)
+const issues = (name, v) => {
+  if (v === undefined || v === null) return [];
+  if (typeof v === 'string') return /^ERROR/.test(v) ? [v] : /tidak ada|semua ikon/.test(v) ? [] : [v];
+  if (Array.isArray(v)) return v;
+  if (name === 'tab-order') return v.peringatan.filter((p) => !/tidak ada masalah/.test(p));
+  return Object.entries(v).filter(([k, x]) => Array.isArray(x) && x.length).flatMap(([k, x]) => x.map((i) => `${k}: ${i}`))
+    .concat(/SCROLL HORIZONTAL/.test(v.layar ?? '') ? [`scroll horizontal (${v.layar})`] : []);
+};
+
+const summary = [];
+for (const theme of themes) {
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
+  await run(`localStorage.setItem(${JSON.stringify(THEME_KEY)}, ${JSON.stringify(theme)})`);
+  for (const [w, h] of sizes) {
+    const touch = w <= 820;
+    await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
+    await send('Emulation.setTouchEmulationEnabled', { enabled: touch, maxTouchPoints: touch ? 5 : 0 });
+    await send('Page.navigate', { url });
+    await sleep(wait);
+    if (beforeJs) { await run(beforeJs); await sleep(600); }
+    const name = `${w}x${h}-${theme}`;
+    const found = [];
+    for (const [n, js] of Object.entries(checks)) found.push(...issues(n, await run(js)).map((i) => `[${n}] ${i}`));
+    const { result } = await send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(join(out, `${name}.png`), Buffer.from(result.data, 'base64'));
+    summary.push({ name, found });
+    console.log(`\n${name}: ${found.length ? `${found.length} temuan` : 'bersih'}`);
+    found.forEach((f) => console.log('  - ' + f));
+  }
+}
+
+ws.close();
+await fetch(`http://127.0.0.1:${PORT}/json/close/${target.id}`).catch(() => {});
+if (chrome) { chrome.kill(); await sleep(800); try { rmSync(profile, { recursive: true, force: true }); } catch {} }
+const total = summary.reduce((n, s) => n + s.found.length, 0);
+console.log(`\nRingkasan: ${summary.length} kombinasi ukuran×tema, ${total} temuan. Screenshot: ${out}`);
+console.log('Catatan: hasil script = kandidat; pastikan dengan melihat screenshot. Urutan Tab & hover tetap dicek juga secara manual.');

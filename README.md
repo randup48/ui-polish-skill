@@ -18,10 +18,11 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `SKILL.md` — aturan inti, mode, alat, dan indeks ke file detail
 - `reference/arah-desain.md` — kartu arah desain + titik awal per jenis app
 - `reference/tata-letak.md` — alignment, hierarki, lebar konten, spacing, keterbacaan, responsif
-- `reference/interaksi.md` — hover/fokus, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi
-- `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi
+- `reference/interaksi.md` — hover/fokus, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak, cari & filter
+- `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi, upload
 - `reference/konten.md` — format `id-ID`, bahasa, ikon & emoji, tabel data, tes konten ekstrem
 - `reference/tema-gelap.md` — mode gelap dengan latar turunan warna aksen
+- `scripts/cek.mjs` — cek satu halaman di semua ukuran × tema sekaligus (menjalankan ketiga script di bawah + screenshot)
 - `scripts/contrast.mjs` — hitung kontras WCAG
 - `scripts/shot.mjs` — screenshot lewat Chrome headless (CDP), tanpa dependency
 - `scripts/icon-center.js` — cek ikon tepat di tengah tombol

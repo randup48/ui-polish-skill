@@ -60,3 +60,8 @@ Sebelum menyatakan layar selesai, simulasikan (lewat `js` di `shot.mjs` atau dat
 - **Lebar & zoom:** 320px (HP kecil) dan zoom browser 200% tetap bisa dipakai.
 - **Lambat & gagal:** throttle jaringan (CDP `Network.emulateNetworkConditions` atau DevTools "Slow 3G") → skeleton, error, dan "Coba lagi"
   muncul benar; mode offline.
+
+## Grafik & visualisasi data
+Untuk grafik, chart, sparkline, KPI tile, atau dashboard: pakai skill **`dataviz`** (warna kategori, sumbu, tooltip, aksesibilitas grafik) —
+jangan menulis aturan grafik sendiri di sini. Dari skill ini cukup pastikan: warna grafik diambil dari token app (termasuk versi mode gelap),
+angka di tooltip/label memakai helper format `id-ID`, dan grafik ikut aturan responsif & tumpang tindih.
