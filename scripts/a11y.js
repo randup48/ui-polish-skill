@@ -65,7 +65,7 @@
   };
 
   const vis = [...document.body.querySelectorAll('*')].filter((el) => !['SCRIPT', 'STYLE', 'svg', 'path', 'BR', 'OPTION'].includes(el.tagName) && shown(el));
-  const out = { kontras: [], targetKecil: [], fontKecil: [], input16: [], fokusTakTerlihat: [], saran: [] };
+  const out = { kontras: [], targetKecil: [], fontKecil: [], fontTipis: [], input16: [], fokusTakTerlihat: [], saran: [] };
 
   // 1. kontras (dikelompokkan per pasangan warna)
   const pairs = new Map();
@@ -129,6 +129,20 @@
   }
   for (const [size, e] of [...fonts].sort((a, b) => a[0] - b[0]))
     out.fontKecil.push(`${size}px (min ${minFont}px${coarse ? ' di HP' : ''}) — ${e.n}× mis. ${e.ex}`);
+
+  // 3b. font tipis di teks kecil: < 16px dengan weight < 400
+  const thin = new Map();
+  for (const el of vis) {
+    if (!ownText(el)) continue;
+    const s = cs(el);
+    const size = parseFloat(s.fontSize), weight = Number(s.fontWeight);
+    if (size >= 16 || weight >= 400) continue;
+    const k = `${size}px/${weight}`;
+    const e = thin.get(k) ?? { n: 0, ex: desc(el) };
+    e.n++;
+    thin.set(k, e);
+  }
+  for (const [k, e] of thin) out.fontTipis.push(`${k} (teks < 16px minimal weight 400) — ${e.n}× mis. ${e.ex}`);
 
   // 4. input < 16px di layar sentuh → Safari iOS zoom saat fokus
   if (coarse)

@@ -14,7 +14,7 @@ Warna      : netral <hangat/dingin/netral> + aksen <warna & dipakai untuk apa> +
 Tipografi  : <font> · skala <mis. 12/14/17/22> · berat dipakai <mis. 400/600>
 Bentuk     : radius <kecil 4–6 / sedang 8–12 / besar 14–20> · garis vs bayangan
 Gerak      : <minimal / halus / ekspresif-fungsional> · durasi <ms>
-Terang/gelap: <default apa dan kenapa (situasi pakai)> · latar gelap = shade gelap dari hue aksen (lihat tema-gelap.md)
+Terang/gelap: <default apa dan kenapa (situasi pakai)> · latar gelap = shade gelap dari hue aksen (lihat warna.md)
 Emoji      : <tidak / ya untuk apa — kategori, reaksi, empty state> (sesuai tujuan app)
 Sumber variasi: <apa yang membuat layar tidak monoton: foto konten, warna kategori, grafik, tipografi besar, dll.>
 Hindari    : <hal yang tidak cocok untuk app ini>
@@ -38,7 +38,7 @@ Hindari    : <hal yang tidak cocok untuk app ini>
 1. Tentukan jenis terdekat (bisa gabungan, mis. "tool pribadi + galeri").
 2. Turunkan ke kartu: pilih nilai konkret (warna hex, font, skala, radius, durasi) — jangan biarkan "tergantung".
 3. Cek situasi pakai untuk terang/gelap: trading malam / media → gelap; bacaan & kerja siang → terang; sediakan keduanya bila app dipakai lama.
-   Palet gelap diturunkan dari hue aksen ([tema-gelap.md](tema-gelap.md)) — itu juga yang membuat versi gelap tiap app tetap berbeda.
+   Palet gelap diturunkan dari hue aksen ([warna.md](warna.md)) — itu juga yang membuat versi gelap tiap app tetap berbeda.
    Emoji: putuskan dari jenis app (santai/hiburan/komunitas boleh; finansial/trading/admin tidak).
 4. Pastikan **berbeda** dari app user lain bila tujuannya beda: aksen, font, atau bentuk minimal satu harus berbeda jelas.
 5. Aturan tetap (aksesibilitas, kecepatan, tanpa overengineering, tata letak) tetap berlaku untuk semua jenis.

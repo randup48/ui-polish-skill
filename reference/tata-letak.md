@@ -5,6 +5,13 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 
 ## Alignment
 - Konten satu kolom berbagi **garis kiri yang sama** (judul, teks, input, tombol, grid) — diukur dari tepi konten.
+- **Sesedikit mungkin garis alignment** per layar: elemen baru menempel ke garis yang sudah ada (tepi konten, kolom isi, kolom kanan),
+  bukan membuat x baru. Makin sedikit garis vertikal yang berbeda, makin tenang layarnya.
+- **Tanda kutip menggantung:** kutipan/blockquote → tanda kutip pembuka di luar garis teks (`hanging-punctuation: first` + fallback
+  `text-indent: -0.45em`), huruf pertama tetap di garis kiri.
+- **Radius konsentris:** radius dalam = radius luar − jarak di antaranya (kartu 16 + padding 8 → isi 8), bukan radius sama di dua lapis.
+- **Sorotan menjorok keluar:** latar sorotan (`<mark>`, hasil cari, teks terpilih) melebar sedikit dari teksnya tanpa menggesernya
+  (`padding: 0 .15em; margin: 0 -.15em; box-decoration-break: clone`) dan cukup kontras untuk menonjol.
 - Satu sistem perataan per blok (rata kiri untuk tool/data; rata tengah untuk layar tunggal pendek atau app yang arahnya memang editorial/poster).
 - Ikon + teks sejajar tengah vertikal; angka di kolom rata kanan + `tabular-nums`; label form rata dengan tepi field.
 - Elemen sejenis (kartu, baris, chip) tinggi & padding sama; tombol sebaris dengan input punya tinggi sama.
@@ -53,7 +60,7 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - Kalau alurnya ke samping (grid kartu, baris kontrol), lebar penuh: kolom grid `repeat(auto-fill, minmax(min(<min>, 100%), 1fr))` sehingga
   track mengisi lebar persis; baris kontrol (filter/urut) di HP mengisi satu baris penuh (mis. dua dropdown 50/50), tidak menggantung di kiri.
 - **Layar satu isi** (login/PIN, error, konfirmasi, kosong total) tidak ikut tata letak halaman utama (kolom/sidebar): satu blok sempit
-  (mis. 400–480px) di **tengah horizontal dan vertikal** layar (`min-height: 100dvh` + `place-items/align-self: center`), bukan menempel di atas
+  (mis. 400–480px) di **tengah horizontal dan vertikal** layar (`min-height: 100svh` + `place-items/align-self: center`), bukan menempel di atas
   dengan setengah layar kosong di bawah.
 - **Batas lebar di layar besar:** konten maks mis. 1440–1680px (`--content-max`) dan di tengah — jangan ikut memanjang di monitor 2K/4K.
   Header/topbar memakai batas yang sama agar tepinya sejajar dengan isi: `padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2))`.
@@ -72,6 +79,8 @@ Angka di sini hanya contoh default bila app belum punya sistem.
   (biasanya putih). Kontras kurang → gelapkan **isian**-nya lewat token terpisah (`--accent-fill`, `--danger-fill`), jangan ganti warna
   teksnya per tombol/per mode. Aksen lain (logo, item aktif, fokus) tetap `--accent`. Mengubah warna teks/isian tombol = mengubah tampilan
   brand → **tanya user dulu** dengan opsi + angka kontrasnya.
+- **Tanpa font tipis di teks kecil:** < 16px minimal weight 400 (100–300 hanya untuk judul besar).
+- **Teks tombol satu baris** (`white-space: nowrap`); label kepanjangan → pendekkan copy, jangan dibungkus dua baris.
 - Teks terpotong: satu baris + ellipsis + teks lengkap di `title`; potong info paling tidak penting dulu.
 - Copy singkat & aktif, sesuai nada app (formal untuk finansial/kerja, santai untuk app pribadi/hiburan); error menyebut masalah + cara memperbaiki.
 
@@ -81,8 +90,10 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - **Ukuran font per perangkat:** naikkan sedikit di tablet/HP (mis. isi 14 → 15px di ≤900px), judul halaman sedikit turun di HP (mis. 22 → 20px).
   Pakai breakpoint atau `clamp()`; jangan biarkan teks 12px di HP.
 - **Input di layar sentuh minimal 16px** — Safari iOS otomatis zoom saat fokus ke input < 16px (`@media (max-width: 900px), (pointer: coarse)`).
-- **Safari:** pakai `100dvh` (dengan fallback `100vh` lewat `@supports`) untuk tinggi layar penuh — `100vh` di iOS ikut area di bawah address bar;
-  tambahkan awalan `-webkit-` untuk `mask-image`, `appearance`, `text-size-adjust`, `backdrop-filter`; set `-webkit-text-size-adjust: 100%`.
+- **Viewport dinamis HP:** tinggi penuh halaman/hero → `100svh` (tidak melompat saat address bar muncul/hilang); yang harus pas dengan area
+  terlihat saat ini (modal, sheet, layar dengan keyboard) → `100dvh`; fallback `100vh` lewat `@supports` — jangan `100vh` polos di iOS.
+  Layout yang harus menyusut saat keyboard muncul: `interactive-widget=resizes-content` di meta viewport.
+- **Safari:** tambahkan awalan `-webkit-` untuk `mask-image`, `appearance`, `text-size-adjust`, `backdrop-filter`; set `-webkit-text-size-adjust: 100%`.
   Kalau memakai `viewport-fit=cover`, beri jarak `env(safe-area-inset-*)` untuk notch/home bar.
 - Fitur CSS modern (`color-mix`, `:has`, `dvh`, `text-wrap: balance`) aman di Safari 16.4+/Chrome 111+; yang belum didukung harus
   punya fallback yang tetap terbaca (progressive enhancement), bukan merusak layout.
@@ -137,6 +148,8 @@ Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di
 - Flex/grid: anak yang berisi teks diberi `min-width: 0` (bisa menyusut + ellipsis); tombol/ikon diberi `flex-shrink: 0` (tidak gepeng).
 - Grid kartu & baris tombol pakai `gap`, bukan margin negatif; tombol sebaris boleh `flex-wrap: wrap` di HP alih-alih saling menimpa.
 - Gambar & media: `max-width: 100%` + rasio tetap (`aspect-ratio`), tidak melebar keluar kartu.
+- **Tepi ber-mask:** kontainer yang di-scroll (chip horizontal, daftar di panel) memudar di tepi yang masih ada isinya
+  (`mask-image` + `-webkit-mask-image` gradient), hanya saat memang overflow — bukan potongan keras.
 
 **Verifikasi**
 - Jalankan `scripts/overlap.js` (lewat `js` di `shot.mjs`) di **setiap** ukuran: 320, 390, 820, 1440, 2560 — juga dengan menu/dialog terbuka.

@@ -17,7 +17,9 @@ Skill ini punya dua lapis:
 
 ## Langkah 0 — Kenali app & arah desainnya (wajib sebelum mode apa pun)
 
-1. Cari arah desain yang sudah tercatat: `DESIGN.md`, `docs/design*.md`, `docs/ui*.md`, atau bagian desain di README/CLAUDE.md project.
+1. **Pakai design system user dulu:** token/komponen di repo (file token/tema, `design-system/`, `DESIGN.md`, `docs/design*.md`) atau Design System
+   di claude.ai (Artifact `list` dengan type "Design System", pakai yang default). Kalau ada, itu sumber kebenaran — pakai token & komponennya,
+   jangan membuat nilai baru; kartu arah desain hanya melengkapi yang tidak dicakup.
 2. Kalau belum ada, **simpulkan dari kode**: tujuan app (README, nama, fitur), token CSS/tema yang ada, font, warna aksen, kepadatan layout.
    Tulis ringkas dalam format *Kartu arah desain* (lihat [reference/arah-desain.md](reference/arah-desain.md)).
 3. Kalau tujuan app tidak jelas, atau app masih baru tanpa gaya → **tanya user** (AskUserQuestion): app ini untuk siapa, dipakai dalam situasi apa,
@@ -39,7 +41,7 @@ Skill ini punya dua lapis:
 7. **Emoji boleh kalau sesuai tujuan app** (app santai/pribadi/hiburan/komunitas ya; finansial/trading/admin tidak) — diputuskan di kartu
    arah desain, dipakai konsisten. Detail di `konten.md`.
 8. **Mode gelap memakai latar shade gelap dari hue aksen app dengan chroma sangat rendah** (hampir netral, rona tipis) — bukan hitam/abu
-   mati, tapi juga bukan latar berwarna yang membuat aksen tenggelam. Detail di `tema-gelap.md`.
+   mati, tapi juga bukan latar berwarna yang membuat aksen tenggelam. Detail di `warna.md`.
 
 ### Jangan overengineer UI (semua mode)
 Perbaikan paling sering justru **mengurangi**. Sebelum mengubah, tanya: "apakah ini menyelesaikan masalah nyata yang dilihat user?"
@@ -59,15 +61,15 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP) | layout, daftar/menu, ukuran layar, menu/dialog |
 | [interaksi.md](reference/interaksi.md) | hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak & animasi, pencarian & filter | loading, aksi, dialog, pindah halaman, animasi, cari/filter |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
-| [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
-| [tema-gelap.md](reference/tema-gelap.md) | mode gelap: latar = shade gelap dari hue aksen, palet OKLCH, status, verifikasi kontras | app yang punya mode gelap |
+| [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
+| [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
 state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · angka/tanggal lewat satu helper locale ·
 latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
 (`scripts/cek.mjs`) · animasi hanya `opacity`/`transform` + hormati reduced-motion · filter aktif terlihat & tersimpan di URL ·
-konten ekstrem tidak merusak layout.
+konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image`.
 
 ## Cara kerja umum
 

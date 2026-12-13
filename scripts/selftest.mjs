@@ -15,7 +15,7 @@ const SIZES = ['390x844', '1366x768'];
 // Harapan per halaman: "bersih" = tanpa temuan sama sekali; selain itu daftar jenis temuan yang WAJIB muncul per ukuran.
 const EXPECT = {
   ok: { bersih: true },
-  'align-salah': { '*': ['[align] kiri', '[align] kananBergerigi', '[align] garisDasar', '[align] tengahVertikal', '[a11y] targetKecil'] },
+  'align-salah': { '*': ['[align] kiri', '[align] kananBergerigi', '[align] garisDasar', '[align] tengahVertikal', '[a11y] targetKecil', '[a11y] fontTipis', '[overlap] tombolDuaBaris'] },
   menggantung: { '390x844': ['[align] menggantung: isi layar'], '1366x768': ['[align] menggantung: isi layar', '[align] menggantung: main'] },
 };
 

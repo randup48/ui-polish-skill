@@ -1,4 +1,4 @@
-# Konten: format, bahasa, ikon & emoji, tabel, tes konten ekstrem
+# Konten: format, bahasa, meta, ikon & emoji, tabel, tes konten ekstrem
 
 ## Format angka, tanggal, mata uang & bahasa
 
@@ -17,16 +17,25 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
 
 - Angka ringkas & waktu relatif selalu punya nilai lengkap di `title` / `<time datetime="…">`.
 - Zona waktu: tampilkan waktu lokal user; data yang terikat zona tertentu (jam bursa, jadwal) sebut zonanya ("09.00 WIB").
-- Di tabel/kolom angka: `tabular-nums`, rata kanan, jumlah desimal sama dalam satu kolom.
+- Di tabel/kolom angka: `tabular-nums`, rata kanan, jumlah desimal sama dalam satu kolom. Kode/ID/token: `font-variant-numeric: slashed-zero`.
 - **Bahasa:** satu bahasa UI per app. Istilah teknis yang lazim (login, link, upload) boleh asal konsisten — **satu istilah untuk satu konsep**
   di seluruh app (jangan "Hapus" di satu tempat, "Delete" di tempat lain; "Folder" vs "Map"). App besar → daftar istilah singkat di kartu arah desain.
+- **Urgensi ditulis, bukan cuma merah:** status/tenggat/error menyebut tingkatnya dengan kata ("Jatuh tempo besok", "Gagal", "Peringatan")
+  + ikon; warna hanya penguat.
 - **Microcopy:** tombol = kata kerja ("Simpan perubahan"); kapitalisasi kalimat biasa, bukan Title Case semua; tanpa titik di label/tombol;
   sapaan konsisten (kamu / Anda) sesuai nada app.
+
+## Meta & pratinjau link
+- Tiap halaman: `<html lang>`, `<title>` unik, `meta description`, favicon (SVG + PNG 32px) + `apple-touch-icon` 180px, `theme-color`
+  (terang & gelap lewat `media`).
+- Pratinjau saat link dibagikan: `og:title`, `og:description`, `og:image` (1200×630, URL absolut, teks terbaca di thumbnail kecil, warna & font
+  app — bukan screenshot mentah), `og:url`, `twitter:card=summary_large_image`. App privat/login cukup satu kartu brand umum.
+- Verifikasi di `<head>` hasil build; `og:image` bisa diakses (200) dan ukurannya benar.
 
 ## Ikon & emoji
 
 - **Satu set ikon per app** (Lucide, Tabler, Phosphor, atau ikon sendiri) — jangan campur set. Ukuran dari skala (16 di baris/tombol kecil,
-  20 di toolbar/nav), ketebalan garis sama (mis. 1.5 atau 2), warna `currentColor`, jarak ikon–teks tetap (6–8px).
+  20 di toolbar/nav), ketebalan garis sama dan **sesuai berat teks di sebelahnya** (teks 400 → stroke ~1.5px di 16px, teks 600–700 → ~2px), warna `currentColor`, jarak ikon–teks tetap (6–8px).
 - Ikon tanpa teks hanya untuk aksi yang umum dikenali (hapus, edit, tutup, cari, menu); selain itu ikon + label atau label saja.
   Ikon-only wajib `aria-label` + tooltip.
 - **Emoji boleh kalau sesuai tujuan app** — putuskan di kartu arah desain (baris *Emoji*).

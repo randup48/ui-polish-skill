@@ -125,6 +125,15 @@
     return clipX || clipY;
   }).map((el) => `${desc(el)} (${el.scrollWidth}x${el.scrollHeight} > ${el.clientWidth}x${el.clientHeight})`);
 
+  // 3b. teks tombol membungkus ke baris kedua
+  const BTN = 'button, [role="button"], a.btn, a.button, input[type="submit"], input[type="button"]';
+  const duaBaris = vis.filter((el) => el.matches(BTN) && el.textContent.trim()).filter((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const tops = new Set([...range.getClientRects()].filter((q) => q.width > 1 && q.height > 1).map((q) => Math.round(q.top)));
+    return [...tops].sort((a, b) => a - b).some((t, i, arr) => i > 0 && t - arr[i - 1] > parseFloat(cs(el).fontSize) * 0.6);
+  }).map((el) => `${desc(el)} (teks tombol 2+ baris — white-space: nowrap atau pendekkan label)`);
+
   // 4. z-index acak
   const zBesar = vis.filter((el) => Number(cs(el).zIndex) >= 1000).map((el) => `${desc(el)} z-index ${cs(el).zIndex}`);
 
@@ -134,7 +143,8 @@
     tertutup: [...new Set(tutup)],
     terpotongTanpaEllipsis: potong,
     zIndexBesar: zBesar,
+    tombolDuaBaris: duaBaris,
   };
-  const ada = lebar.length + tutup.length + potong.length + zBesar.length;
+  const ada = lebar.length + tutup.length + potong.length + zBesar.length + duaBaris.length;
   return ada ? hasil : `${hasil.layar}: tidak ada tumpang tindih / elemen keluar layar`;
 })()

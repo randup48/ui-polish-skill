@@ -1,4 +1,17 @@
-# Mode gelap
+# Warna: palet OKLCH, gradient, border, bayangan & mode gelap
+
+## Palet
+- **Semua warna di OKLCH** (`oklch(L C H)`): L = terang, C = kepekatan, H = hue → skala rata & mudah diturunkan. Hex hanya sebagai fallback.
+- **Satu hue per keluarga warna:** semua shade satu keluarga (50…950, permukaan, border, teks) memakai **H yang sama** — hanya L & C yang berubah.
+  Netral diberi rona tipis dari hue aksen (C 0.003–0.01), bukan abu-abu dari keluarga lain. Jangan campur hex acak yang hue-nya bergeser.
+- **Border alfa:** garis & pemisah = tinta transparan (`color-mix(in oklch, var(--ink) 10–14%, transparent)`), bukan abu solid — ikut menyesuaikan
+  di atas kartu, gambar, dan mode gelap.
+- **Bayangan berona:** di atas latar berwarna, bayangan = shade gelap dari hue latar itu (mis. `oklch(0.3 0.06 H / 0.25)`), bukan hitam/abu.
+- **Gradient di OKLCH:** `linear-gradient(in oklch, …)` supaya tengahnya tidak keruh/abu; ambil arah hue terpendek.
+- **Gradient ber-easing:** scrim di atas gambar & tepi yang memudar memakai beberapa stop mengikuti kurva ease
+  (mis. alpha 1 · 0.8 · 0.6 · 0.35 · 0.13 · 0 di 0/20/40/60/80/100%), bukan 2 stop linear yang meninggalkan garis tegas.
+
+## Mode gelap
 
 Mode gelap bukan sekadar membalik warna. **Latarnya diturunkan dari warna aksen app**: shade sangat gelap dari hue aksen dengan
 chroma **sangat rendah** — hangat/dingin tipis, *hampir netral*, bukan hitam pekat dan bukan abu-abu mati. Rona hanya terasa samar
@@ -7,7 +20,7 @@ chroma **sangat rendah** — hangat/dingin tipis, *hampir netral*, bukan hitam p
 **Aksen harus tetap jadi yang paling berwarna di layar.** Latar yang terlalu berwarna (chroma ≥ 0.015) membuat aksen tenggelam dan
 seluruh layar terasa "oranye semua" — terbukti di Laci: chroma 0.018–0.022 terlalu oranye, 0.006–0.01 pas.
 
-## Menurunkan palet dari aksen
+### Menurunkan palet dari aksen
 
 Pakai OKLCH dengan **hue aksen**, chroma sangat rendah supaya latar "berona tipis", bukan "berwarna":
 
@@ -39,10 +52,11 @@ Alternatif tanpa OKLCH manual: `--bg: color-mix(in oklab, var(--accent) 3–5%, 
 (10%+ sudah terlalu berwarna).
 Token tetap satu sumber (hue / aksen); jangan menulis hex gelap berbeda-beda per komponen.
 
-## Aturan
+### Aturan
 
 - **Aksen netral/abu-abu?** Ambil hue dari logo/brand. Hanya app yang memang monokrom yang boleh latar gelap netral.
-- **Elevasi lewat terang permukaan + border tipis**, bukan bayangan (bayangan nyaris tak terlihat di latar gelap).
+- **Kedalaman:** makin tinggi elevasi makin terang (bg < surface < surface-2 < menu/dialog) + border alfa tipis; permukaan terangkat boleh
+  diberi sorot atas 1px (`inset 0 1px 0 oklch(1 0 0 / 0.05)`). Bayangan saja nyaris tak terlihat di latar gelap.
 - **Warna status** (sukses/peringatan/bahaya, naik/turun) disetel ulang untuk latar gelap: lebih terang & sedikit kurang saturasi, lulus kontras.
   Kalau hue aksen dekat dengan warna status (aksen merah + status bahaya, aksen hijau + "naik" di app trading), pakai chroma latar paling
   bawah dan beri penanda tambahan (ikon, tanda +/−) supaya status tidak tenggelam di latar.

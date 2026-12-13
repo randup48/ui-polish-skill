@@ -12,6 +12,8 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - Bedakan 3 keadaan dengan jelas: **diam** < **hover** < **aktif/terpilih** (aktif boleh memakai permukaan + bayangan tipis atau warna aksen lembut).
   Hover dan aktif tidak boleh tertukar atau sama persis.
 - Kontrol berbingkai (input, select) di-hover: bingkai sedikit menggelap (mis. ke `--ink-3`), fokus: bingkai aksen + ring tipis.
+- **Ring fokus tidak pernah dihapus:** `outline: none` hanya kalau ada pengganti yang sama jelasnya; gaya lewat `:focus-visible`
+  (ring 2px + offset 2px), terlihat di terang & gelap, tidak terpotong `overflow: hidden`.
 - Transisi hover 120–180 ms; jangan animasikan ukuran/posisi.
 - **Cek hover dengan screenshot sungguhan** (`hover` di `shot.mjs` memicu `:hover` lewat mouse event), terang & gelap. Kalau perlu
   menyipitkan mata untuk melihat bedanya, hover terlalu lemah.
@@ -110,6 +112,11 @@ Gerak untuk **menjelaskan** perubahan (dari mana muncul, ke mana pergi, apa yang
   sheet HP dari bawah. Geser maks ~8–16px untuk elemen kecil.
 - **Jangan menghalangi:** UI bisa dipakai selama animasi; klik kedua tidak menunggu animasi pertama selesai. Daftar yang dimuat tidak dianimasikan
   satu per satu (stagger) kecuali arah desain ekspresif — dan tetap < 300 ms total.
+- **Tidak turun di bawah 24 fps** (target 60): animasi sedikit elemen, hindari menganimasikan `filter: blur` besar, `box-shadow`, `backdrop-filter`
+  area luas. Uji dengan CPU throttle 4× (DevTools Performance / CDP `Emulation.setCPUThrottlingRate`); patah → kurangi elemen/efek.
+- **Fade sebagai grup:** elemen yang saling menumpuk (avatar bertumpuk, kartu + isinya) di-fade lewat `opacity` pembungkusnya, bukan tiap anak —
+  bagian yang bertumpuk tidak tembus pandang di tengah animasi.
+- **Ganti ikon dengan blur:** ikon yang berganti di tempat (salin → centang, play ↔ pause) → crossfade + `blur(2px)` + `scale(.9)` ~150 ms.
 - **Tanpa gerak otomatis yang berulang** (pulse/bounce terus-menerus, carousel jalan sendiri) kecuali penanda status yang memang hidup (sedang merekam, live).
 - **`prefers-reduced-motion: reduce`:** ganti geser/skala dengan fade singkat atau langsung; matikan parallax, shimmer, auto-play.
 
