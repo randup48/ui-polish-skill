@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI app user (web; juga pesan bot & CLI) sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, format pesan bot Telegram/output CLI, saat mulai membangun UI app baru, atau selesai membangun layar baru.
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -61,7 +61,6 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [tema-gelap.md](reference/tema-gelap.md) | mode gelap: latar = shade gelap dari hue aksen, palet OKLCH, status, verifikasi kontras | app yang punya mode gelap |
-| [non-web.md](reference/non-web.md) | pesan bot (Telegram/chat) & keluaran CLI: baris pertama = inti, templat per jenis pesan, warna/exit code | bot, CLI — bukan halaman web |
 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
