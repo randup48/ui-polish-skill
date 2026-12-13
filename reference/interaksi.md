@@ -21,12 +21,20 @@ Angka di sini hanya contoh default bila app belum punya sistem.
   pakai campuran permukaan + tinta (~10%). Satu token hover dipakai di seluruh app, bukan nilai beda-beda per komponen.
 - Bedakan 3 keadaan dengan jelas: **diam** < **hover** < **aktif/terpilih** (aktif boleh memakai permukaan + bayangan tipis atau warna aksen lembut).
   Hover dan aktif tidak boleh tertukar atau sama persis.
+- **Tombol berisi warna (utama, bahaya): hover & tekan = hue yang sama, lebih tua** — token sendiri (`--accent-fill-hover`, `--accent-fill-active`,
+  `--danger-fill-hover`, `--danger-fill-active`), mis. terakota `#B4532A` → `#9E4523` → `#8D3D1F`. **Jangan `color-mix(..., black)` / `filter:
+  brightness()`**: hasilnya kusam/cokelat (paling parah di oranye, terakota, kuning, hijau). Teks di atas tiap keadaan tetap lulus kontras.
+- **Setiap jenis tombol punya hover DAN tekan (`:active`)**, cek satu per satu — jangan cuma tombol utama:
+  utama · biasa (berbingkai) · tanpa bingkai (ghost) · bahaya berisi · bahaya tanpa isian (hover = latar bahaya lembut + bingkai bahaya tipis,
+  bukan abu netral) · tombol ikon · link/teks (garis bawah) · chip/tag. Tekan = satu tingkat di atas hover (token `--active`, `--active-surface`).
+  Transisi ikut `color` & `border-color`, bukan cuma `background`.
 - Kontrol berbingkai (input, select) di-hover: bingkai sedikit menggelap (mis. ke `--ink-3`), fokus: bingkai aksen + ring tipis.
 - **Ring fokus tidak pernah dihapus:** `outline: none` hanya kalau ada pengganti yang sama jelasnya; gaya lewat `:focus-visible`
   (ring 2px + offset 2px), terlihat di terang & gelap, tidak terpotong `overflow: hidden`.
 - Transisi hover 120–180 ms; jangan animasikan ukuran/posisi.
-- **Cek hover dengan screenshot sungguhan** (`hover` di `shot.mjs` memicu `:hover` lewat mouse event), terang & gelap. Kalau perlu
-  menyipitkan mata untuk melihat bedanya, hover terlalu lemah.
+- **Cek hover dengan screenshot sungguhan** (`hover` di `shot.mjs` memicu `:hover` lewat mouse event), terang & gelap, **untuk tiap jenis
+  tombol** (buka dulu dialog/baris aksi yang berisi tombol bahaya). Kalau perlu menyipitkan mata untuk melihat bedanya, hover terlalu lemah;
+  kalau warnanya terlihat "lain" (kusam, keabu-abuan) dari keadaan diam, hue-nya bergeser — pakai token hue yang sama.
 
 ## Umpan balik: skeleton, notifikasi, modal konfirmasi
 Tiga pola wajib di semua app — bagian dari state yang lengkap, bukan "fitur tambahan". Pakai helper/komponen yang sudah ada di project

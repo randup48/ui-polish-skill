@@ -159,3 +159,20 @@ Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di
 - Yang sengaja **diabaikan** script (pola wajar): link/tombol transparan tanpa teks yang menutupi seluruh kartu (kartu bisa diklik),
   teks `sr-only`, drawer off-canvas yang sedang tertutup, bagian teks yang sudah dipotong induknya (ellipsis), dan konten yang lewat di bawah
   header lengket setelah di-scroll. Kalau app punya pola lain yang disengaja, catat di laporan, jangan "diperbaiki".
+
+## Logo & lockup (simbol + nama app)
+- **Simbol digambar khusus untuk app**, bukan ikon dari set ikon UI (Lucide/Tabler/Material) — apalagi ikon itu dimasukkan ke kotak berwarna.
+  "Ikon stok di kotak gradien/warna + nama" adalah pola paling generik (terbaca "AI slop") dan ikonnya bertabrakan dengan ikon menu.
+  Bentuk diturunkan dari konsep app (Laci: laci padat + potongan pita bookmark), sederhana, terbaca di 16px.
+- **Di dalam app: simbol polos** (warna aksen, tanpa kotak). **Kotak berwarna hanya untuk favicon / ikon app / avatar sosmed.**
+- **Proporsi lockup horizontal** (ukur di browser, jangan kira-kira):
+  - tinggi simbol ≈ **1.2× tinggi huruf kapital/ascender** wordmark;
+  - jarak simbol → wordmark ≈ **1× tinggi huruf x**;
+  - pusat simbol = pusat area huruf (ascender sampai garis dasar), selisih ≤ 0.5px — ukur dengan canvas `measureText`
+    (`actualBoundingBoxAscent` untuk "l"/"x") + posisi garis dasar, lalu koreksi `translateY` hanya bila perlu;
+  - wordmark: satu font (berat 600, `line-height: 1`, `letter-spacing` sedikit rapat), tanpa slogan/efek; ruang kosong ≥ 1.5× tinggi x.
+- **Penempatan di sidebar:** pita kepala **setinggi topbar** dengan garis bawah di y yang sama (menyambung jadi satu kepala), simbol di
+  **garis kiri kolom ikon menu**, pusat simbol segaris dengan pusat kotak cari/tombol topbar. Login/auth: lockup yang sama, diperbesar
+  proporsional, di atas judul.
+- Wordmark-saja (tanpa simbol) sah untuk app yang sangat minimal; simbol tetap dibuat untuk favicon.
+- Sebelum memasang: buat **halaman perbandingan 2–3 opsi** (sidebar terang & gelap, favicon 16/32/64, login) dan biarkan user memilih.

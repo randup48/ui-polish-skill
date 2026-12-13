@@ -58,14 +58,15 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | File | Isi | Baca saat |
 |---|---|---|
 | [arah-desain.md](reference/arah-desain.md) | kartu arah desain, titik awal per jenis app | Langkah 0, mode `direction` |
-| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP) | layout, daftar/menu, ukuran layar, menu/dialog |
-| [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
+| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (simbol khusus, proporsi, penempatan) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
+| [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif (hover & tekan tiap jenis tombol, hue sama), skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
 | [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
-| [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
+| [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
+hover & tekan tiap jenis tombol di hue yang sama (tanpa campur hitam) · merah bahaya ≠ aksen · logo = simbol khusus tanpa kotak di dalam app ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
 state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · angka/tanggal lewat satu helper locale ·
 latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak

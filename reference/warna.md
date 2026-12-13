@@ -8,6 +8,9 @@
   di atas kartu, gambar, dan mode gelap.
 - **Bayangan berona:** di atas latar berwarna, bayangan = shade gelap dari hue latar itu (mis. `oklch(0.3 0.06 H / 0.25)`), bukan hitam/abu.
 - **Gradient di OKLCH:** `linear-gradient(in oklch, …)` supaya tengahnya tidak keruh/abu; ambil arah hue terpendek.
+- **Warna status tidak boleh mirip aksen.** Aksen merah/oranye/terakota/coral → geser merah bahaya ke **crimson/merah-ke-pink**
+  (mis. `#C62F3E`, gelap `#F0707A`) sehingga tombol hapus tidak terbaca sebagai tombol utama; aksen hijau → "sukses"/"naik" pakai hijau lain
+  atau tambah ikon. Berlaku di **mode terang dan gelap**, dan status selalu disertai ikon/label (bukan warna saja).
 - **Gradient ber-easing:** scrim di atas gambar & tepi yang memudar memakai beberapa stop mengikuti kurva ease
   (mis. alpha 1 · 0.8 · 0.6 · 0.35 · 0.13 · 0 di 0/20/40/60/80/100%), bukan 2 stop linear yang meninggalkan garis tegas.
 

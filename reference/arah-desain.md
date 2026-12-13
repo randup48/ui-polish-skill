@@ -41,6 +41,10 @@ Hindari    : <hal yang tidak cocok untuk app ini>
    Palet gelap diturunkan dari hue aksen ([warna.md](warna.md)) — itu juga yang membuat versi gelap tiap app tetap berbeda.
    Emoji: putuskan dari jenis app (santai/hiburan/komunitas boleh; finansial/trading/admin tidak).
 4. Pastikan **berbeda** dari app user lain bila tujuannya beda: aksen, font, atau bentuk minimal satu harus berbeda jelas.
+   **Hindari kombinasi default "AI slop"** kecuali ada alasan dari tujuan app: aksen indigo/ungu (atau gradien ungu-biru) + Inter + kartu putih
+   rounded generik + ikon stok di kotak warna sebagai logo. Turunkan aksen & font dari konsep app (Laci → laci kayu → terakota + sage, Geist),
+   lalu tunjukkan **2–3 arah palet di halaman perbandingan** (mock app asli: sidebar, tombol, kartu, item aktif, terang & gelap, kontras dicek)
+   sebelum memasang — jangan memilih sendiri.
 5. Aturan tetap (aksesibilitas, kecepatan, tanpa overengineering, tata letak) tetap berlaku untuk semua jenis.
 
 ## Contoh: Laci (pengelola link)
@@ -49,10 +53,13 @@ App        : Laci — simpan & temukan lagi link sebagai galeri kartu preview
 Pengguna   : user sendiri · di laptop, sering, sekilas
 Rasa       : tenang, rapi, personal
 Kepadatan  : sedang
-Warna      : netral hangat #f7f6f3 + aksen oranye logo untuk aksi utama & status aktif; gelap = hitam kecokelatan
-             oklch(0.17 0.006 39) = #120f0d (chroma sangat rendah supaya oranye tetap menonjol)
-Tipografi  : Plus Jakarta Sans · 12/14/17/22 · 400/500/600/700
-Bentuk     : radius 10–14 · garis tipis + bayangan halus saat hover · gerak 150–200 ms
+Warna      : latar #F7F7F4 + kartu putih + aksen terakota #B4532A (teks #A04824) + sage hangat #A4A98F untuk folder;
+             teks sekunder #656973 (AA); bahaya digeser ke crimson #C62F3E supaya tidak tertukar dengan aksen;
+             gelap = hangat hampir netral #13100F, aksen #E08A64, isian tombol tetap #B4532A + tulisan putih
+Tipografi  : Geist untuk semua teks (wordmark "laci" juga) · 13/14/17/22 · 400/500/600
+Bentuk     : radius kartu 12 · tombol/input 8 · kontrol 40px · garis #E8E8E3 + bayangan halus saat hover · gerak 150–220 ms
+Logo       : simbol laci padat dengan potongan pita bookmark (polos di app, kotak terakota hanya favicon) + wordmark "laci";
+             lockup simbol 1.2× tinggi ascender, jarak = tinggi huruf x, sejajar kolom ikon menu, setinggi topbar
 Terang/gelap: keduanya, ikut pilihan user
 Sumber variasi: gambar preview link, favicon, warna folder, tag
 Emoji      : tidak — app tenang & rapi, pakai ikon SVG
