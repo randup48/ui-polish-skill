@@ -4,6 +4,9 @@
 - **Semua warna di OKLCH** (`oklch(L C H)`): L = terang, C = kepekatan, H = hue → skala rata & mudah diturunkan. Hex hanya sebagai fallback.
 - **Satu hue per keluarga warna:** semua shade satu keluarga (50…950, permukaan, border, teks) memakai **H yang sama** — hanya L & C yang berubah.
   Netral diberi rona tipis dari hue aksen (C 0.003–0.01), bukan abu-abu dari keluarga lain. Jangan campur hex acak yang hue-nya bergeser.
+  **Hampir netral (C < ~0.015) → tulis token di `oklch(L C var(--hue))`, bukan hex:** hex 8-bit membulatkan hue ke mana-mana (selisih 1 per
+  kanal = geser belasan derajat; Laci: 39–60°), jadi hue yang diukur dari hex di chroma serendah itu tidak bisa dipercaya untuk audit maupun
+  perbaikan. Hex boleh di komentar sebagai nilai yang dirender.
 - **Border alfa:** garis & pemisah = tinta transparan (`color-mix(in oklch, var(--ink) 10–14%, transparent)`), bukan abu solid — ikut menyesuaikan
   di atas kartu, gambar, dan mode gelap.
 - **Bayangan berona:** di atas latar berwarna, bayangan = shade gelap dari hue latar itu (mis. `oklch(0.3 0.06 H / 0.25)`), bukan hitam/abu.
