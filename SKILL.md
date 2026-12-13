@@ -67,6 +67,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 hover & tekan tiap jenis tombol di hue yang sama (tanpa campur hitam) · merah bahaya ≠ aksen · logo = simbol khusus tanpa kotak di dalam app ·
+batas jumlah/kuota diberi tahu sebelum tercapai & aksi yang melanggar dinonaktifkan dengan alasan terlihat ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
 state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · angka/tanggal lewat satu helper locale ·
 latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak

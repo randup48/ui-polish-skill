@@ -30,6 +30,20 @@ Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password �
   "Input tidak valid". `aria-invalid="true"` + `aria-describedby` ke pesan. Pada form pendek boleh menyisihkan tinggi satu baris supaya tidak melompat.
 - **Tombol submit tidak di-disable** hanya karena form belum valid — biarkan diklik, tampilkan semua error, fokus ke yang pertama.
   Disable hanya selama diproses.
+- **Batas jumlah/kuota (beda dengan "belum valid"): beri tahu SEBELUM dilanggar, jangan menolak setelah submit.**
+  Semua batas backend (jumlah pilih untuk aksi massal, URL/file sekali unggah, tag/item per entri, kedalaman folder, kuota akun, panjang teks)
+  disalin ke satu konstanta frontend (`LIMITS`, dengan komentar sumbernya) lalu:
+  - **Mendekati batas** (≥ ~90%): tampilkan penghitung di dekat kontrolnya ("18/20 tag", "95/100 link", "950/1000").
+  - **Batas tercapai:** nonaktifkan **aksi yang akan melanggar** — kotak pilih kartu lain, tombol "Subfolder", input tag, "Tambah link",
+    tombol submit — dan tulis **alasannya terlihat** (teks di bar/menu/di bawah field, `title` + `aria-label` di tombol ikon). Jangan sembunyikan
+    aksinya; aksi lain tetap jalan.
+  - **Sudah lewat batas** (mis. tempel 103 URL padahal maks 100): pesan langsung saat itu juga ("103 link terdeteksi — maks 100. Hapus 3 baris
+    dulu.") + submit dinonaktifkan sampai beres. Ini pengecualian dari aturan "submit tidak di-disable" di atas, karena alasannya terlihat.
+  - "Pilih semua" yang melebihi batas → pilih sejumlah batas ("Pilih 200 pertama"), bukan semuanya lalu gagal.
+  - Aksi massal yang hasilnya melewati batas per item (mis. menambah tag ke link yang sudah punya 19 tag) → hitung dulu di frontend,
+    tampilkan "3 link akan melebihi 20 tag" dan nonaktifkan tombolnya.
+  - Pilihan di dropdown yang akan melanggar batas (lokasi folder yang terlalu dalam) → `disabled` + keterangan "(terlalu dalam)".
+  - Backend tetap memvalidasi (frontend bisa dilewati); pesan error backend jadi cadangan, bukan cara utama memberi tahu.
 - **Wajib vs opsional:** tandai yang **lebih sedikit**. Hampir semua wajib → tulis "(opsional)" di yang opsional; kalau pakai `*`, jelaskan sekali
   di atas form. Atribut `required` tetap dipasang.
 - **Batasan ditunjukkan sebelum dilanggar:** hint di bawah label ("Min. 8 karakter"), penghitung karakter saat mendekati `maxlength`.
