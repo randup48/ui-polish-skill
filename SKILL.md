@@ -72,12 +72,20 @@ konten ekstrem tidak merusak layout.
 ## Cara kerja umum
 
 1. **Langkah 0** (arah desain) → baca token/global CSS, layout utama, komponen berulang, halaman target, lalu file `reference/` yang relevan.
-2. **Lihat tampilannya**, jangan cuma baca kode. Mulai dengan `node scripts/cek.mjs <url-halaman>` (lihat *Alat*): sekali jalan mengecek
-   320/390/820/1440/2560px × terang/gelap (tumpang tindih, scroll horizontal, urutan Tab, ikon di tengah) + menyimpan screenshot; ulangi dengan
+2. **Lihat tampilannya**, jangan cuma baca kode. Mulai dengan `node scripts/cek.mjs --screens '<daftar layar>'` (lihat *Alat*) yang memuat
+   **semua layar** app — login/PIN (`logout: true`), halaman utama (`login`), state kosong, error (`before` memaksa fetch gagal), dialog utama —
+   bukan satu URL saja. Sekali jalan mengecek
+   320/390/820/1440/2560px × terang/gelap (tumpang tindih, scroll horizontal, urutan Tab, ikon di tengah, alignment) + menyimpan screenshot; ulangi dengan
    `--before` untuk dialog/drawer/menu utama. Lalu **lihat screenshot-nya** dan pakai `shot.mjs` (hover, clip/zoom) atau browser automation untuk
    detail. Screenshot di scratchpad, **bukan** di repo.
+   **Wajib, jangan dilewati:** foto diperbesar (`clip` + `zoom: 2`) minimal untuk kolom filter/sidebar, satu kartu/baris daftar, dan kepala halaman,
+   di HP **dan** desktop, **dengan data asli** bila ada (data contoh sering lebih pendek/rapi). **Semua layar ikut dicek di semua ukuran** —
+   termasuk login/PIN, error, kosong, dan state memuat — bukan hanya halaman utama (layar yang isinya sedikit sering ikut tata letak halaman
+   utama dan jadi menggantung di desktop). Tarik garis: tepi kiri tiap kontrol, tepi kanan
+   tiap baris, garis dasar teks sebaris, tengah tombol vs teks di sebelahnya. `align.js` bersih ≠ rapi — script hanya menangkap pola yang dikenalnya.
 3. Kerjakan mode yang diminta (tanpa argumen: `audit`, lalu tawarkan perbaikan).
-4. Setelah mengubah: build, foto ulang, bandingkan sebelum/sesudah, laporkan jujur apa yang terverifikasi dan apa yang belum.
+4. Setelah mengubah: build, foto ulang (termasuk foto diperbesar di langkah 2), bandingkan sebelum/sesudah, laporkan jujur apa yang terverifikasi
+   dan apa yang belum. Jangan menyatakan "rapi"/"selesai" untuk tata letak sebelum foto diperbesar dilihat.
 5. Jangan commit kecuali diminta. Matikan proses yang kamu jalankan (Chrome headless, server sementara).
 
 ## Mode
@@ -94,6 +102,7 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
 - **Kesesuaian dengan arah desain:** token, font, kepadatan, bentuk, gerak konsisten dengan kartu arah desain; tidak ada gaya nyasar dari app lain.
 - **Tata letak & keterbacaan:** garis kiri bersama, kolom ikon/label/angka sejajar di semua daftar, panah select berjarak dari tepi,
   satu fokus per layar, skala spasi & hukum kedekatan, ukuran/line-height/lebar baris, **hover jelas terlihat** di terang & gelap.
+  `align.js` (lewat `cek.mjs`) harus bersih + foto diperbesar sudah dilihat; tanpa itu skor dimensi ini maksimal 2.
   Ukur dari CSS/computed style dan screenshot yang di-zoom.
 - **Aksesibilitas & form:** kontras, target klik, ukuran font/input, fokus terlihat (otomatis lewat `scripts/a11y.js`), urutan Tab/Enter di form (field → field → submit, `enterkeyhint` di HP — jalankan
   `scripts/tab-order.js`), validasi saat blur dengan pesan spesifik di field, submit tidak di-disable diam-diam, fokus keyboard terlihat
@@ -154,12 +163,20 @@ Semua di `~/.claude/skills/ui-polish/scripts/` (Node ≥ 18, tanpa npm install).
 **Kontras** — `node scripts/contrast.mjs "#6e6861" "#f7f6f3" ["#fg" "#bg" ...]` → rasio + lulus/gagal AA tiap pasangan.
 
 **Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--out <dir>]`
-- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [--theme …] [--sizes …] [--out <dir>]`
+- `--screens`: `[{"name":"pin","url":"http://localhost:5173/","logout":true}, {"name":"utama","url":"…","login":"<js>"},
+  {"name":"kosong","url":"…?tampil=saved"}, {"name":"error","url":"…","before":"<js memaksa fetch gagal>"}]`. `logout` menghapus cookie +
+  storage origin itu; `login` dijalankan sekali dan sesinya dipakai layar berikutnya (urutkan: layar logout dulu); `before` dijalankan di tiap ukuran.
+  Screenshot diberi awalan nama layar; ringkasan akhir per layar. Rakit JSON berisi PIN/password dari `process.env` lalu kirim inline — jangan tulis ke file.
+- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js`, `align.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
 - Sebelum cek, menekan Tab sekali (mode keyboard) supaya cek fokus melihat `:focus-visible` seperti pengguna keyboard.
 - Menyalakan Chrome headless sendiri (profil sementara) bila port 9333 belum terbuka, dan mematikannya lagi. Tema lewat `localStorage[THEME_KEY]`
   + `prefers-color-scheme`; ukuran ≤ 820px memakai emulasi sentuh.
 - Berikan **satu URL lengkap** (`http://localhost:4200/links`) — di Git Bash, argumen `/path` terpisah diubah jadi path Windows.
-- Hasilnya kandidat: pastikan dengan melihat screenshot. Hover & alignment piksel tetap lewat `shot.mjs`.
+- Hasilnya kandidat: pastikan dengan melihat screenshot. Hover & alignment piksel tetap lewat `shot.mjs` (clip + zoom).
+- App yang memang hanya punya tema terang → `--theme light` (kalau tidak, tiap ukuran gelap ditandai "tema tidak berganti").
+- Untuk membuktikan cek menangkap bug yang sudah diperbaiki: jalankan ulang dengan `--before` yang menyuntik CSS lama (`<style>` dengan nilai
+  sebelum perbaikan) — temuan harus muncul, lalu hilang tanpa suntikan.
 
 **Screenshot** — jalankan Chrome headless dulu, lalu skrip:
 ```bash
@@ -180,11 +197,23 @@ node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 - `scripts/tab-order.js` sebagai `js` → mencetak urutan Tab, lalu menandai `tabindex` positif, urutan yang melompat mundur di dalam form/dialog,
   link/tombol yang menyela field terakhir → submit, `<button>` tanpa `type` yang ikut jadi submit, dan `enterkeyhint` yang salah/tidak ada.
   Buka dulu dialog/form yang mau dicek (lewat `js` sebelumnya atau `path`).
+- `scripts/align.js` sebagai `js` → **kiri**: elemen yang meleset 1–8px dari garis kiri yang dipakai saudara-saudaranya (diukur dari tinta yang
+  terlihat: bingkai/latar, input, atau glyph teks pertama — mis. checkbox dengan margin bawaan 4px; menyebut elemen di dalamnya yang meleset);
+  **kananBergerigi**: chip/tag/tombol `flex-wrap` yang barisnya berakhir di x berbeda-beda padahal kolomnya punya kontrol selebar penuh;
+  **garisDasar**: teks sebaris (angka + satuan, nomor + judul) yang tidak satu garis dasar; **tengahVertikal**: tombol absolut/fixed (Kunci, ⋯, ×)
+  yang tengahnya meleset > 2px dari teks/elemen di sebelahnya; **menggantung**: grid berkolom ≥ 2 yang isinya hanya mengisi kolom kiri
+  (mis. layar PIN/login/error yang ikut memakai tata letak dua kolom halaman utama), atau layar pendek yang isinya menempel di atas dengan
+  kosong besar di bawah (layar satu isi → tengah vertikal). Teks paragraf yang membungkus dan isi yang sengaja rata tengah tidak ditandai.
 - `clip`: `[x, y, w, h]` (+ `zoom`, default 2) — foto hanya area itu dan diperbesar, untuk mengecek alignment per piksel (mis. sidebar `[0,60,240,260]`).
 - Hati-hati dengan `js` yang mengklik: klik bisa mengubah data user (mis. favorit). Kembalikan seperti semula atau hindari.
 - `theme` diset lewat `localStorage` key dari env `THEME_KEY` (default `theme`).
 - `js-login` (opsional): JS sekali jalan di halaman pertama untuk login ke app **lokal** user memakai akun demo dari `.env` project
   (dirakit dari `process.env`; jangan tulis password di chat/file).
 - Selesai: matikan Chrome headless (proses dengan `remote-debugging-port=9333`) dan hapus folder profilnya.
+
+**Uji mandiri script cek** — `node scripts/selftest.mjs`. Menyajikan `scripts/fixtures/` lewat server bawaan Node (tanpa npm/npx) dan
+memastikan tiap cek menangkap kesalahan yang disengaja (`align-salah.html`, `menggantung.html`) dan bersih di pola wajar (`ok.html`).
+**Wajib dijalankan dan lulus setelah mengubah script cek apa pun.** Temuan baru dari app nyata (positif palsu atau kesalahan yang lolos) →
+tambahkan polanya ke fixture yang sesuai + harapannya di `EXPECT` di `selftest.mjs`, baru ubah script-nya.
 
 Hanya untuk app user sendiri di localhost / host test yang user sebutkan.

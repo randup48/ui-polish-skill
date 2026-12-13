@@ -30,7 +30,13 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - **Hierarki di `<select>`** (pilih folder/kategori bertingkat): spasi biasa di `<option>` diciutkan browser, jadi indentasi hilang dan
   anak terlihat sama dengan induk. Pakai spasi tak-putus (U+00A0) + penanda cabang, mis. `└ Angular`, `   └ Signals`, dibuat di satu
   helper yang dipakai semua dropdown. Di daftar/pohon biasa: indentasi tetap + garis pemandu vertikal di bawah penanda induk.
-- Verifikasi alignment dari screenshot yang di-zoom (`clip` di `shot.mjs`, perbesar 2x), bukan dari kode saja: tarik garis vertikal di
+- **Baris chip/tag yang membungkus** (`flex-wrap`) di kolom yang juga berisi kontrol selebar penuh (segmented, input, tombol lebar): tiap baris
+  harus berakhir di tepi kanan yang sama — `flex: 1 0 auto` pada item (baris melebar mengisi kolom) atau grid `repeat(auto-fill, minmax(…, 1fr))`.
+  Tepi kanan bergerigi di sebelah kontrol yang lurus terlihat berantakan.
+- **Checkbox/radio bawaan** punya margin ~3–4px dari browser → kotaknya menjorok dari garis kiri. Set `margin: 0` dan atur jarak ke label lewat `gap`.
+- **Tombol absolut di samping judul** (Kunci, tutup, ⋯): sejajarkan tengahnya dengan judul (`top: 50%; transform: translateY(-50%)` di dalam baris
+  judul), bukan menempel ke tepi atas. Pastikan `:active` yang memakai `transform: scale()` tidak menimpa `translateY` itu.
+- Verifikasi alignment dulu dengan `scripts/align.js` (otomatis di `cek.mjs`), lalu tetap dari screenshot yang di-zoom (`clip` di `shot.mjs`, perbesar 2x), bukan dari kode saja: tarik garis vertikal di
   tepi ikon, tepi label, dan **pusat kolom kanan** — semua baris (termasuk judul bagian & area profil di bawah) harus jatuh di garis yang sama.
   Cek juga dalam keadaan hover, karena tombol yang muncul saat hover sering melenceng.
 
@@ -46,6 +52,9 @@ Angka di sini hanya contoh default bila app belum punya sistem.
   kolom form dibatasi lebar baca (mis. 560–720px) lalu **diletakkan di tengah area konten**, bukan menempel di kiri dengan ruang kosong besar di kanan.
 - Kalau alurnya ke samping (grid kartu, baris kontrol), lebar penuh: kolom grid `repeat(auto-fill, minmax(min(<min>, 100%), 1fr))` sehingga
   track mengisi lebar persis; baris kontrol (filter/urut) di HP mengisi satu baris penuh (mis. dua dropdown 50/50), tidak menggantung di kiri.
+- **Layar satu isi** (login/PIN, error, konfirmasi, kosong total) tidak ikut tata letak halaman utama (kolom/sidebar): satu blok sempit
+  (mis. 400–480px) di **tengah horizontal dan vertikal** layar (`min-height: 100dvh` + `place-items/align-self: center`), bukan menempel di atas
+  dengan setengah layar kosong di bawah.
 - **Batas lebar di layar besar:** konten maks mis. 1440–1680px (`--content-max`) dan di tengah — jangan ikut memanjang di monitor 2K/4K.
   Header/topbar memakai batas yang sama agar tepinya sejajar dengan isi: `padding-inline: max(var(--gutter), calc((100% - var(--content-max)) / 2))`.
 - Tombol tanpa bingkai (ghost) di awal baris: geser sebesar padding-nya (margin negatif) agar **teksnya** sejajar dengan garis kiri konten.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji: pola wajar</title>
+<!-- Halaman berisi pola yang BENAR. Semua script cek harus bersih di sini (tanpa temuan). -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f1f1f; background: #fff; }
+  :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  .page { max-width: 960px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 24px; }
+  .head { position: relative; text-align: center; }
+  .head-row { position: relative; display: flex; justify-content: center; }
+  .head h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+  @media (min-width: 600px) { .head h1 { font-size: 32px; } }
+  .head-row .close { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+  .head p { margin: 8px auto 0; max-width: 40ch; color: #444; }
+  .btn { min-height: 44px; padding: 0 16px; font: inherit; color: #1f1f1f; background: #fff; border: 1px solid #555; border-radius: 6px; cursor: pointer; }
+  .btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .layout { display: grid; gap: 24px; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 260px 1fr; } }
+  .col { display: grid; gap: 12px; align-content: start; }
+  .label { font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .btn { flex: 1 0 auto; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #555; border-radius: 6px; }
+  .seg button { min-height: 44px; font: inherit; color: #1f1f1f; background: #fff; border: 0; cursor: pointer; }
+  .seg button + button { border-left: 1px solid #555; }
+  .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  .check input { margin: 0; width: 20px; height: 20px; }
+  nav { display: grid; }
+  nav a { display: flex; align-items: center; gap: 8px; min-height: 44px; color: #1f1f1f; }
+  nav svg { flex: none; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .item { display: grid; gap: 8px; padding: 16px 0; border-top: 1px solid #999; }
+  .line { display: flex; align-items: baseline; gap: 8px; }
+  .line h3 { margin: 0; font-size: 20px; flex: 1; min-width: 0; }
+  .line b { font-size: 20px; }
+  .line small { font-size: 14px; color: #444; }
+  .center { text-align: center; color: #444; }
+  form { display: grid; gap: 8px; max-width: 360px; }
+  form input { min-height: 44px; font: inherit; font-size: 16px; padding: 0 12px; border: 1px solid #555; border-radius: 6px; }
+  form .btn { justify-self: start; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <div class="head-row"><h1>Judul halaman</h1><button class="btn close" type="button">Tutup</button></div>
+    <p>Kalimat pengantar yang rata tengah dan boleh membungkus ke baris berikutnya.</p>
+  </header>
+  <div class="layout">
+    <aside class="col">
+      <span class="label">Area</span>
+      <div class="chips">
+        <button class="btn" type="button">Senopati</button><button class="btn" type="button">SCBD</button><button class="btn" type="button">Kemang</button>
+        <button class="btn" type="button">Kelapa Gading</button><button class="btn" type="button">PIK</button>
+      </div>
+      <span class="label">Mode</span>
+      <div class="seg"><button type="button">Satu</button><button type="button">Dua</button></div>
+      <label class="check"><input type="checkbox"> Yang buka saja</label>
+      <nav aria-label="Menu">
+        <a href="#a"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#1f1f1f"/></svg>Beranda</a>
+        <a href="#b"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#1f1f1f"/></svg>Folder</a>
+      </nav>
+    </aside>
+    <section class="col">
+      <p>Ini paragraf panjang yang membungkus beberapa baris di kolom sempit. Tepi kanannya memang bergerigi dan itu wajar untuk teks biasa.</p>
+      <ol class="list">
+        <li class="item"><div class="line"><h3>Kopi Satu</h3><b>88</b><small>skor</small></div><p style="margin:0">4,6 · 2 mnt jalan</p></li>
+        <li class="item"><div class="line"><h3>Kopi Dua</h3><b>80</b><small>skor</small></div><p style="margin:0">4,4 · 9 mnt jalan</p></li>
+      </ol>
+      <p class="center">Teks rata tengah yang disengaja.</p>
+      <form onsubmit="return false">
+        <label for="nama">Nama</label>
+        <input id="nama" autocomplete="name" enterkeyhint="go">
+        <button class="btn primary" type="submit">Kirim</button>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>
