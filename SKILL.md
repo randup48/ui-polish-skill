@@ -59,7 +59,8 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 |---|---|---|
 | [arah-desain.md](reference/arah-desain.md) | kartu arah desain, titik awal per jenis app | Langkah 0, mode `direction` |
 | [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP) | layout, daftar/menu, ukuran layar, menu/dialog |
-| [interaksi.md](reference/interaksi.md) | hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak & animasi, pencarian & filter | loading, aksi, dialog, pindah halaman, animasi, cari/filter |
+| [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
+| [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
@@ -152,7 +153,7 @@ Tanpa menambah elemen UI:
 - Optimistic update untuk aksi kecil (+ undo lewat toast), rollback kalau gagal; perbarui satu item di tempat, bukan reload daftar.
 - Backend: index sesuai filter + urutan, COUNT hanya saat perlu, `size+1` untuk `hasMore`, relasi dimuat per halaman sekaligus.
 - Pencarian debounce ~250 ms, state di URL, tombol Back berfungsi; shortcut tak terlihat boleh (tanpa badge).
-- Durasi transisi mengikuti arah app (tool 120–180 ms; konsumen boleh sampai ~250 ms), hormati `prefers-reduced-motion`.
+- Durasi & intensitas gerak mengikuti tingkat gerak app (`gerak.md`), hormati `prefers-reduced-motion`.
 - Gambar lazy + `decoding="async"`; prefetch hanya bila murah dan hampir pasti dibuka.
 
 ### all

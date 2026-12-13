@@ -3,6 +3,16 @@
 Prinsipnya berlaku di semua app; **angka** (ukuran, spasi, radius, warna) diambil dari kartu arah desain app (`arah-desain.md`).
 Angka di sini hanya contoh default bila app belum punya sistem.
 
+## Hukum UX (dipakai saat menimbang tata letak & alur)
+- **Fitts:** target yang sering/penting besar dan dekat (aksi utama dekat jempol/kursor, tepi & sudut layar mudah dicapai). **Area klik lebih
+  besar dari visualnya** (padding atau pseudo-elemen) — minimal 24px, ideal 44px di HP.
+- **Hick:** makin banyak pilihan makin lama memutuskan → kelompokkan, sembunyikan yang jarang (progressive disclosure), beri default yang disarankan.
+- **Miller:** pecah info jadi potongan kecil (5–9): nomor `0812-3456-7890`, menu berkelompok; jangan minta user mengingat sesuatu antar layar.
+- **Doherty:** respons < 400 ms agar user tetap mengalir — umpan balik instan, optimistic update, skeleton (lihat mode `speed`).
+- **Postel:** terima input dengan longgar (format nomor, spasi, huruf besar), keluarkan dengan rapi & konsisten.
+- **Jakob:** ikuti pola yang sudah dikenal dari app lain (logo → beranda, cari di atas, profil kanan atas, swipe/back standar) kecuali ada alasan kuat.
+- **Frekuensi pakai:** aksi paling sering = paling mudah dijangkau (posisi utama, shortcut); yang jarang → menu/pengaturan.
+
 ## State interaktif (hover / fokus / aktif / tekan)
 - Hover harus **jelas terlihat** di latar tempat elemen itu berada. Kesalahan umum: hover pakai warna permukaan lain yang nyaris sama dengan
   latar (mis. `--surface-2` di atas sidebar yang warnanya mirip) → hampir tak terlihat.
@@ -99,26 +109,6 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
   Desktop: sidebar atau top nav — satu pola untuk satu kelompok tujuan, jangan dua sekaligus.
 - **Kerangka tidak melompat:** lebar/posisi sidebar & header tetap antar halaman; `scrollbar-gutter: stable` supaya layout tidak bergeser
   saat scrollbar muncul.
-
-## Gerak & animasi
-Gerak untuk **menjelaskan** perubahan (dari mana muncul, ke mana pergi, apa yang berubah), bukan hiasan. Nilainya mengikuti arah desain app.
-- **Durasi:** umpan balik kecil (hover, tekan, toggle) 100–150 ms · muncul/hilang (dropdown, toast, tooltip) 150–200 ms ·
-  panel besar (modal, drawer, sheet) 200–280 ms. Tool/data di batas bawah, app konsumen boleh di batas atas. Tidak ada yang > 400 ms.
-- **Easing:** masuk = `ease-out` (cepat lalu melambat), keluar = `ease-in` dan lebih singkat (~70% durasi masuk). Satu set token
-  (`--dur-1/2/3`, `--ease-out`, `--ease-in`) dipakai seluruh app; jangan `linear` kecuali progres/putaran.
-- **Yang dianimasikan hanya `opacity` & `transform`** (+ warna untuk hover). Jangan animasikan `width/height/top/left/margin` (bikin patah & menggeser
-  layout); untuk buka-tutup tinggi pakai `grid-template-rows: 0fr → 1fr` atau `interpolate-size` dengan fallback langsung tampil.
-- **Arah konsisten:** dropdown tumbuh dari pemicunya (`transform-origin` di sisi pemicu), drawer dari sisinya, toast dari tepi tempat ia tinggal,
-  sheet HP dari bawah. Geser maks ~8–16px untuk elemen kecil.
-- **Jangan menghalangi:** UI bisa dipakai selama animasi; klik kedua tidak menunggu animasi pertama selesai. Daftar yang dimuat tidak dianimasikan
-  satu per satu (stagger) kecuali arah desain ekspresif — dan tetap < 300 ms total.
-- **Tidak turun di bawah 24 fps** (target 60): animasi sedikit elemen, hindari menganimasikan `filter: blur` besar, `box-shadow`, `backdrop-filter`
-  area luas. Uji dengan CPU throttle 4× (DevTools Performance / CDP `Emulation.setCPUThrottlingRate`); patah → kurangi elemen/efek.
-- **Fade sebagai grup:** elemen yang saling menumpuk (avatar bertumpuk, kartu + isinya) di-fade lewat `opacity` pembungkusnya, bukan tiap anak —
-  bagian yang bertumpuk tidak tembus pandang di tengah animasi.
-- **Ganti ikon dengan blur:** ikon yang berganti di tempat (salin → centang, play ↔ pause) → crossfade + `blur(2px)` + `scale(.9)` ~150 ms.
-- **Tanpa gerak otomatis yang berulang** (pulse/bounce terus-menerus, carousel jalan sendiri) kecuali penanda status yang memang hidup (sedang merekam, live).
-- **`prefers-reduced-motion: reduce`:** ganti geser/skala dengan fade singkat atau langsung; matikan parallax, shimmer, auto-play.
 
 ## Pencarian & filter
 - **Kotak cari:** label/placeholder menyebut apa yang dicari ("Cari judul atau URL"), tombol hapus isi (×) saat ada teks, Esc mengosongkan,
