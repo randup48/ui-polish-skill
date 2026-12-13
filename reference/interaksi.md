@@ -17,7 +17,7 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - Hover harus **jelas terlihat** di latar tempat elemen itu berada. Kesalahan umum: hover pakai warna permukaan lain yang nyaris sama dengan
   latar (mis. `--surface-2` di atas sidebar yang warnanya mirip) → hampir tak terlihat.
 - Untuk elemen transparan (item menu, baris daftar, tombol ikon, ghost button) pakai **lapisan tinta tipis** yang ikut tema, mis.
-  `--hover: color-mix(in srgb, var(--ink) 7–10%, transparent)` — terlihat di latar terang maupun gelap. Untuk tombol berlatar permukaan
+  `--hover: color-mix(in oklch, var(--ink) 7–10%, transparent)` — terlihat di latar terang maupun gelap. Untuk tombol berlatar permukaan
   pakai campuran permukaan + tinta (~10%). Satu token hover dipakai di seluruh app, bukan nilai beda-beda per komponen.
 - Bedakan 3 keadaan dengan jelas: **diam** < **hover** < **aktif/terpilih** (aktif boleh memakai permukaan + bayangan tipis atau warna aksen lembut).
   Hover dan aktif tidak boleh tertukar atau sama persis.
@@ -31,7 +31,7 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - Kontrol berbingkai (input, select) di-hover: bingkai sedikit menggelap (mis. ke `--ink-3`), fokus: bingkai aksen + ring tipis.
 - **Ring fokus tidak pernah dihapus:** `outline: none` hanya kalau ada pengganti yang sama jelasnya; gaya lewat `:focus-visible`
   (ring 2px + offset 2px), terlihat di terang & gelap, tidak terpotong `overflow: hidden`.
-- Transisi hover 120–180 ms; jangan animasikan ukuran/posisi.
+- Transisi hover/tekan mengikuti durasi di `gerak.md`; jangan animasikan ukuran/posisi.
 - **Cek hover dengan screenshot sungguhan** (`hover` di `shot.mjs` memicu `:hover` lewat mouse event), terang & gelap, **untuk tiap jenis
   tombol** (buka dulu dialog/baris aksi yang berisi tombol bahaya). Kalau perlu menyipitkan mata untuk melihat bedanya, hover terlalu lemah;
   kalau warnanya terlihat "lain" (kusam, keabu-abuan) dari keadaan diam, hue-nya bergeser — pakai token hue yang sama.
@@ -48,7 +48,7 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 - Hanya area yang dimuat yang jadi skeleton — header, navigasi, filter, tombol tetap tampil & bisa dipakai.
 - Muat ulang / ganti filter / halaman berikut: **pertahankan data lama** (boleh diredupkan) + indikator kecil, jangan kembali ke skeleton.
   Infinite scroll: 2–3 baris skeleton di bawah daftar.
-- Warna dari token, mis. `color-mix(in srgb, var(--ink) 7%, transparent)`, radius sama dengan elemen aslinya, terlihat di terang & gelap.
+- Warna dari token, mis. `color-mix(in oklch, var(--ink) 7%, transparent)`, radius sama dengan elemen aslinya, terlihat di terang & gelap.
   Gerak: shimmer/pulse pelan (1.2–1.6 s); `prefers-reduced-motion` → blok statis.
 - Aksesibilitas: kontainer `aria-busy="true"` selama memuat, blok skeleton `aria-hidden="true"`.
 - Tombol submit yang sedang diproses: loading **di tombol itu sendiri** (disabled + spinner kecil / "Menyimpan…"), lebar tombol tidak berubah,
@@ -66,7 +66,7 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 - Ikon status kecil (centang / tanda seru, SVG, bukan emoji) + warna dari token success/danger; teks tetap lulus kontras.
 - Aksesibilitas: region `role="status"` (`aria-live="polite"`) untuk sukses/info, `role="alert"` untuk error; tombol tutup ber-`aria-label`.
   Jangan pindahkan fokus ke toast.
-- Gerak masuk/keluar 150–200 ms (fade + geser ~8px); `prefers-reduced-motion` → fade saja.
+- Gerak masuk/keluar mengikuti pola toast di `gerak.md` (fade + geser 8–16px); `prefers-reduced-motion` → fade saja.
 
 ### Modal konfirmasi (aksi berbahaya)
 - Berbahaya = **tidak bisa dibatalkan atau berdampak luas**: hapus permanen, kosongkan/reset, timpa data, cabut akses, hapus akun,

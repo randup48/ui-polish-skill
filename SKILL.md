@@ -116,7 +116,7 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
 - **Performa:** gambar lazy + rasio tetap, tanpa animasi properti layout, tanpa N+1 request, paging/virtualisasi, bundle ramping.
 - **Tema & responsif:** tanpa tumpang tindih (`scripts/overlap.js` bersih di 320/390/820/1440/2560 + dengan menu/dialog terbuka, skala
   z-index token, konten tidak tertutup header/bottom nav), semua warna lewat token, mode gelap lengkap dengan latar berona aksen (bukan hitam/abu netral), tanpa scroll horizontal
-  di 320/390/820/1440/2560px, font menyesuaikan tablet/HP, input ≥16px di layar sentuh, `dvh` & awalan `-webkit-` untuk Safari, batas lebar
+  di 320/390/820/1440/2560px, font menyesuaikan tablet/HP, input ≥16px di layar sentuh, `svh`/`dvh` (bukan `100vh` polos) & awalan `-webkit-` untuk Safari, batas lebar
   konten di layar besar, kartu/kontrol tidak menggantung, tabel di HP jadi kartu/scroll di kontainer, target sentuh ≥24px (ideal 44px).
 - **Konsistensi & umpan balik:** pola sama untuk aksi sama, komponen dipakai ulang, tanpa gaya yatim, satu set ikon, satu istilah per konsep,
   angka/tanggal/uang lewat satu helper locale app (default `id-ID`). Umpan balik lengkap: skeleton seukuran konten, toast spesifik untuk aksi yang mengubah data,

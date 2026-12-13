@@ -42,6 +42,11 @@
   form { display: grid; gap: 8px; max-width: 360px; }
   form input { min-height: 44px; font: inherit; font-size: 16px; padding: 0 12px; border: 1px solid #555; border-radius: 6px; }
   form .btn { justify-self: start; }
+  .galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; margin-top: 16px; }
+  .kartu { position: relative; border: 1px solid #999; border-radius: 12px; overflow: hidden; }
+  .thumb { height: 60px; display: grid; place-items: center; font-size: 28px; font-weight: 700; background: #eee; }
+  .kartu .pilih { position: absolute; top: 4px; left: 8px; width: 40px; height: 40px; padding: 0; border: 1px solid #555; background: #fff; border-radius: 6px; }
+  .kartu p { margin: 0; padding: 10px 12px; }
 </style>
 </head>
 <body>
@@ -75,6 +80,10 @@
         <tr><td style="padding:8px 0"><a href="#a">Sumber pertama</a></td></tr>
         <tr><td style="padding:8px 0"><a href="#b">Sumber kedua</a></td></tr>
       </tbody></table>
+      <div class="galeri">
+        <article class="kartu"><div class="thumb"><span>1</span></div><button class="pilih" type="button" aria-label="Pilih satu"></button><p>Kartu satu</p></article>
+        <article class="kartu"><div class="thumb"><span>2</span></div><button class="pilih" type="button" aria-label="Pilih dua"></button><p>Kartu dua</p></article>
+      </div>
       <p class="center">Teks rata tengah yang disengaja.</p>
       <form onsubmit="return false">
         <label for="nama">Nama</label>

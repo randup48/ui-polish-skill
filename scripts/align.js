@@ -159,6 +159,13 @@
     let best = null;
     for (const o of scope.querySelectorAll('*')) {
       if (o === el || o.contains(el) || el.contains(o) || !shown(o) || !inFlow(o)) continue;
+      // tombol yang melayang DI ATAS wadah o (checkbox di pojok thumbnail) bukan "di sebelah" o → lewati
+      let under = false;
+      for (let p = o.parentElement; p && p !== scope; p = p.parentElement) {
+        const pr = p.getBoundingClientRect();
+        if (pr.left <= r.left && pr.right >= r.right && pr.top <= r.top && pr.bottom >= r.bottom) { under = true; break; }
+      }
+      if (under) continue;
       const hasText = [...o.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
       if (!hasText && !boxed(o)) continue;
       // teks di dalam blok selebar penuh (h1 rata tengah): pakai kotak teksnya, bukan kotak bloknya yang ikut menutupi tombol
@@ -184,6 +191,9 @@
     if (tracks.length < 2) continue;
     const kids = [...box.children].filter((k) => shown(k) && inFlow(k));
     if (!kids.length) continue;
+    // koleksi seragam (galeri kartu, daftar) yang isinya lebih sedikit dari jumlah kolom: rata kiri itu wajar, bukan tata letak salah
+    const sig = (k) => `${k.tagName}.${typeof k.className === 'string' ? k.className.trim() : ''}`;
+    if (kids.length >= 2 && kids.every((k) => sig(k) === sig(kids[0]))) continue;
     const cb = contentBox(box);
     const width = cb.right - cb.left;
     const used = Math.max(...kids.map((k) => k.getBoundingClientRect().right)) - cb.left;

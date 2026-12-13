@@ -18,10 +18,10 @@
 
 Mode gelap bukan sekadar membalik warna. **Latarnya diturunkan dari warna aksen app**: shade sangat gelap dari hue aksen dengan
 chroma **sangat rendah** — hangat/dingin tipis, *hampir netral*, bukan hitam pekat dan bukan abu-abu mati. Rona hanya terasa samar
-(Laci oranye → hitam kecokelatan, app aksen biru → hitam kebiruan), sehingga dua app tetap berbeda saat gelap.
+(Laci terakota → hitam kecokelatan, app aksen biru → hitam kebiruan), sehingga dua app tetap berbeda saat gelap.
 
 **Aksen harus tetap jadi yang paling berwarna di layar.** Latar yang terlalu berwarna (chroma ≥ 0.015) membuat aksen tenggelam dan
-seluruh layar terasa "oranye semua" — terbukti di Laci: chroma 0.018–0.022 terlalu oranye, 0.006–0.01 pas.
+seluruh layar terasa "oranye semua" — terbukti di Laci: chroma 0.018–0.022 membuat aksennya tenggelam, 0.006–0.01 pas.
 
 ### Menurunkan palet dari aksen
 
@@ -39,15 +39,15 @@ Pakai OKLCH dengan **hue aksen**, chroma sangat rendah supaya latar "berona tipi
 
 ```css
 :root[data-theme="dark"] {
-  --accent-h: 39;                         /* hue aksen app (contoh: oranye Laci #f0612e) — satu sumber */
+  --accent-h: 42;                         /* hue aksen app (contoh: terakota Laci #B4532A) — satu sumber */
   --bg:        #120f0d;                    /* fallback hex untuk browser lama */
   --bg:        oklch(0.17 0.006 var(--accent-h));   /* ≈ #120f0d */
   --surface:   oklch(0.215 0.008 var(--accent-h));  /* ≈ #1d1817 */
   --surface-2: oklch(0.25 0.009 var(--accent-h));   /* ≈ #26201e */
-  --line:      oklch(0.31 0.010 var(--accent-h));   /* ≈ #352f2d */
+  --line:      oklch(0.31 0.010 var(--accent-h));   /* ≈ #352f2c */
   --ink:       oklch(0.95 0.004 var(--accent-h));   /* ≈ #f1eeec — 16,5:1 di bg */
   --ink-2:     oklch(0.79 0.007 var(--accent-h));   /* ≈ #bfb9b7 — 9,9:1 di bg */
-  --ink-3:     oklch(0.67 0.009 var(--accent-h));   /* ≈ #9a9391 — 5,3:1 di surface-2 */
+  --ink-3:     oklch(0.67 0.009 var(--accent-h));   /* ≈ #9a9491 — 5,3:1 di surface-2 */
   color-scheme: dark;
 }
 ```
@@ -63,7 +63,7 @@ Token tetap satu sumber (hue / aksen); jangan menulis hex gelap berbeda-beda per
 - **Warna status** (sukses/peringatan/bahaya, naik/turun) disetel ulang untuk latar gelap: lebih terang & sedikit kurang saturasi, lulus kontras.
   Kalau hue aksen dekat dengan warna status (aksen merah + status bahaya, aksen hijau + "naik" di app trading), pakai chroma latar paling
   bawah dan beri penanda tambahan (ikon, tanda +/−) supaya status tidak tenggelam di latar.
-- **Hover** tetap lapisan tinta (`color-mix(in srgb, var(--ink) 8–12%, transparent)`) — otomatis ikut rona latar.
+- **Hover** tetap lapisan tinta (`color-mix(in oklch, var(--ink) 8–12%, transparent)`) — otomatis ikut rona latar.
 - **Skeleton** di gelap: tinta 7–10% di atas `--surface`, bukan abu-abu netral yang terlihat "kotor" di latar berona.
 - **Gambar & konten pengguna tidak diubah warnanya.** Logo/ilustrasi berlatar transparan yang gelap → beri latar terang kecil atau versi terang.
 - `color-scheme: dark` (scrollbar, input bawaan, autofill ikut gelap) + `<meta name="theme-color">` mengikuti `--bg` (bar browser di HP).

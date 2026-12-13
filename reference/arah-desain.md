@@ -24,7 +24,7 @@ Hindari    : <hal yang tidak cocok untuk app ini>
 
 | Jenis app | Rasa | Kepadatan | Warna | Tipografi | Bentuk & gerak | Sumber variasi |
 |---|---|---|---|---|---|---|
-| **Tool pribadi / produktivitas** (pengelola link, catatan, todo) | tenang, rapi, personal | sedang | netral berona + 1 aksen hangat | sans humanis, 14px isi | radius sedang, bayangan tipis, gerak halus 120–180 ms | konten pengguna (preview, warna folder) |
+| **Tool pribadi / produktivitas** (pengelola link, catatan, todo) | tenang, rapi, personal | sedang | netral berona + 1 aksen hangat | sans humanis, 14px isi | radius sedang, bayangan tipis, gerak halus | konten pengguna (preview, warna folder) |
 | **Dashboard data / trading / monitoring** (mis. bot saham) | presisi, terpercaya, cepat dibaca | padat | netral dingin; gelap berona aksen kalem (chroma rendah); hijau-merah HANYA untuk naik/turun & status | sans dengan angka tabular, 13px, angka besar untuk metrik kunci saja | radius kecil, garis tipis > bayangan, gerak minimal; update angka tanpa kedip berlebihan | grafik, perubahan nilai, status |
 | **Utilitas sistem / CLI-ish** (disk analyzer, VPN, transfer file) | jujur, teknis, tidak menggurui | sedang–padat | netral + aksen fungsional (status ok/peringatan/error) | sans + mono hanya untuk path/ukuran/kode | radius kecil–sedang, progress jelas, gerak hanya untuk progres | visualisasi ukuran/progres, ikon tipe file |
 | **Konten / bacaan / dokumentasi** | tenang, fokus, nyaman lama | lega | latar hangat lembut, teks gelap pekat, aksen untuk tautan | serif atau sans enak baca, 16–18px, line-height 1.6+, 65ch | radius kecil, nyaris tanpa bayangan, gerak minimal | tipografi (judul besar), gambar ilustratif dari konten |
