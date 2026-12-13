@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
+description: Cek & rapikan UI app user (web; juga pesan bot & CLI) sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, format pesan bot Telegram/output CLI, saat mulai membangun UI app baru, atau selesai membangun layar baru.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -59,12 +59,13 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP) | layout, daftar/menu, ukuran layar, menu/dialog |
 | [interaksi.md](reference/interaksi.md) | hover/fokus/aktif, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak & animasi, pencarian & filter | loading, aksi, dialog, pindah halaman, animasi, cari/filter |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
-| [konten.md](reference/konten.md) | format angka/Rupiah/tanggal `id-ID`, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
+| [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [tema-gelap.md](reference/tema-gelap.md) | mode gelap: latar = shade gelap dari hue aksen, palet OKLCH, status, verifikasi kontras | app yang punya mode gelap |
+| [non-web.md](reference/non-web.md) | pesan bot (Telegram/chat) & keluaran CLI: baris pertama = inti, templat per jenis pesan, warna/exit code | bot, CLI — bukan halaman web |
 
 **Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
-state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · format `id-ID` lewat satu helper ·
+state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · angka/tanggal lewat satu helper locale ·
 latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
 (`scripts/cek.mjs`) · animasi hanya `opacity`/`transform` + hormati reduced-motion · filter aktif terlihat & tersimpan di URL ·
 konten ekstrem tidak merusak layout.
@@ -114,7 +115,7 @@ Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–1
   di 320/390/820/1440/2560px, font menyesuaikan tablet/HP, input ≥16px di layar sentuh, `dvh` & awalan `-webkit-` untuk Safari, batas lebar
   konten di layar besar, kartu/kontrol tidak menggantung, tabel di HP jadi kartu/scroll di kontainer, target sentuh ≥24px (ideal 44px).
 - **Konsistensi & umpan balik:** pola sama untuk aksi sama, komponen dipakai ulang, tanpa gaya yatim, satu set ikon, satu istilah per konsep,
-  angka/tanggal/Rupiah lewat satu helper `id-ID`. Umpan balik lengkap: skeleton seukuran konten, toast spesifik untuk aksi yang mengubah data,
+  angka/tanggal/uang lewat satu helper locale app (default `id-ID`). Umpan balik lengkap: skeleton seukuran konten, toast spesifik untuk aksi yang mengubah data,
   modal konfirmasi (bukan `window.confirm`) hanya untuk aksi berbahaya + "Urungkan" untuk yang bisa dipulihkan, state kosong/gagal/offline,
   peringatan perubahan belum disimpan, navigasi aktif & tombol Back yang benar. Konten ekstrem tidak merusak layout.
 Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gagal WCAG AA) / **P2** (mengganggu) / **P3** (kosmetik), masing-masing
@@ -162,7 +163,7 @@ Semua di `~/.claude/skills/ui-polish/scripts/` (Node ≥ 18, tanpa npm install).
 
 **Kontras** — `node scripts/contrast.mjs "#6e6861" "#f7f6f3" ["#fg" "#bg" ...]` → rasio + lulus/gagal AA tiap pasangan.
 
-**Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--out <dir>]`
+**Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap | file.html> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--out <dir>]`
 atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [--theme …] [--sizes …] [--out <dir>]`
 - `--screens`: `[{"name":"pin","url":"http://localhost:5173/","logout":true}, {"name":"utama","url":"…","login":"<js>"},
   {"name":"kosong","url":"…?tampil=saved"}, {"name":"error","url":"…","before":"<js memaksa fetch gagal>"}]`. `logout` menghapus cookie +
@@ -173,12 +174,13 @@ atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [-
 - Menyalakan Chrome headless sendiri (profil sementara) bila port 9333 belum terbuka, dan mematikannya lagi. Tema lewat `localStorage[THEME_KEY]`
   + `prefers-color-scheme`; ukuran ≤ 820px memakai emulasi sentuh.
 - Berikan **satu URL lengkap** (`http://localhost:4200/links`) — di Git Bash, argumen `/path` terpisah diubah jadi path Windows.
+  File HTML statis tanpa server (laporan hasil script, dll.) → beri path file-nya; dibuka sebagai `file://` (juga di `url` `--screens`).
 - Hasilnya kandidat: pastikan dengan melihat screenshot. Hover & alignment piksel tetap lewat `shot.mjs` (clip + zoom).
 - App yang memang hanya punya tema terang → `--theme light` (kalau tidak, tiap ukuran gelap ditandai "tema tidak berganti").
 - Untuk membuktikan cek menangkap bug yang sudah diperbaiki: jalankan ulang dengan `--before` yang menyuntik CSS lama (`<style>` dengan nilai
   sebelum perbaikan) — temuan harus muncul, lalu hilang tanpa suntikan.
 
-**Screenshot** — jalankan Chrome headless dulu, lalu skrip:
+**Screenshot** — jalankan Chrome headless dulu (path Chrome sesuai OS; contoh Windows di bawah — `cek.mjs` mencari Chrome sendiri / env `CHROME`), lalu skrip:
 ```bash
 "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --remote-debugging-port=9333 \
   --user-data-dir="<scratchpad>/chrome-prof" --no-first-run about:blank &

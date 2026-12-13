@@ -2,6 +2,7 @@
 // Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
 //
 // node scripts/cek.mjs <url-lengkap-halaman> [opsi]          mis. http://localhost:4200/links
+// node scripts/cek.mjs <file.html> [opsi]                    file HTML statis (laporan, halaman tanpa server) → dibuka sebagai file://
 // node scripts/cek.mjs --screens <file.json | json> [opsi]   beberapa layar sekaligus (login, utama, kosong, error, dialog …)
 //   (satu URL lengkap — di Git Bash argumen "/path" terpisah diubah jadi path Windows)
 //   --screens             [{ "name": "pin", "url": "http://…", "logout": true },
@@ -21,8 +22,8 @@
 import { readFileSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args.splice(i, 2)[1] : def; };
@@ -33,8 +34,10 @@ const loginJs = opt('login');
 const beforeJs = opt('before');
 const screensArg = opt('screens');
 const wait = Number(opt('wait', 2500));
-const [url] = args;
-const isUrl = (u) => /^https?:\/\//.test(u ?? '');
+// URL http(s)/file, atau path file HTML yang ada → file://
+const asUrl = (u) => (/^(https?|file):\/\//.test(u ?? '') ? u : u && existsSync(u) ? pathToFileURL(resolve(u)).href : null);
+const url = asUrl(args[0]);
+const isUrl = (u) => !!asUrl(u);
 let screens;
 if (screensArg) {
   try { screens = JSON.parse(existsSync(screensArg) ? readFileSync(screensArg, 'utf8') : screensArg); }
@@ -43,10 +46,11 @@ if (screensArg) {
     console.error('--screens harus berupa array [{ "name": "...", "url": "http://..." }, ...]');
     process.exit(1);
   }
-} else if (isUrl(url)) {
+  screens = screens.map((x) => ({ ...x, url: asUrl(x.url) }));
+} else if (url) {
   screens = [{ name: '', url, login: loginJs, before: beforeJs }];
 } else {
-  console.error('Pakai: node scripts/cek.mjs <url-lengkap, mis. http://localhost:4200/links> [--theme light,dark] [--sizes 390x844,...] [--login js] [--before js] [--out dir]\n' +
+  console.error('Pakai: node scripts/cek.mjs <url-lengkap, mis. http://localhost:4200/links | file.html> [--theme light,dark] [--sizes 390x844,...] [--login js] [--before js] [--out dir]\n' +
     '  atau: node scripts/cek.mjs --screens layar.json [--theme ...] [--sizes ...] [--out dir]');
   process.exit(1);
 }

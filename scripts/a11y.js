@@ -92,6 +92,7 @@
   const INTER = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="checkbox"], [role="tab"]';
   const inter = vis.filter((el) => el.matches(INTER));
   const small40 = [];
+  const smallT = [];
   for (const el of inter) {
     const r = el.getBoundingClientRect();
     // tautan di dalam kalimat dikecualikan (WCAG 2.5.8)
@@ -100,8 +101,18 @@
     const lr = label && shown(label) ? label.getBoundingClientRect() : null;
     const box = fieldBox(el)?.getBoundingClientRect();
     const w = Math.max(r.width, lr?.width ?? 0, box?.width ?? 0), h = Math.max(r.height, lr?.height ?? 0, box?.height ?? 0);
-    if (Math.min(w, h) < 24) out.targetKecil.push(`${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}px (min 24px)`);
+    if (Math.min(w, h) < 24) smallT.push({ el, r });
     else if (coarse && Math.min(w, h) < 40) small40.push(desc(el));
+  }
+  // pengecualian jarak (WCAG 2.5.8): target < 24px boleh kalau lingkaran 24px di tengahnya tidak menyentuh target lain
+  // dan tidak beririsan dengan lingkaran target kecil lain (mis. link di baris tabel/daftar yang berjarak cukup)
+  const dist = (x, y, q) => Math.hypot(Math.max(q.left - x, 0, x - q.right), Math.max(q.top - y, 0, y - q.bottom));
+  const mid = (q) => [q.left + q.width / 2, q.top + q.height / 2];
+  for (const { el, r } of smallT) {
+    const [x, y] = mid(r);
+    const crowded = inter.some((o) => o !== el && !o.contains(el) && !el.contains(o) && dist(x, y, o.getBoundingClientRect()) < 12)
+      || smallT.some((o) => o.el !== el && Math.hypot(x - mid(o.r)[0], y - mid(o.r)[1]) < 24);
+    if (crowded) out.targetKecil.push(`${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}px (min 24px, atau beri jarak dari target lain)`);
   }
   if (small40.length) out.saran.push(`${small40.length} target sentuh < 40px di layar sentuh (ideal 40–44px), mis. ${small40.slice(0, 3).join(', ')}`);
 
