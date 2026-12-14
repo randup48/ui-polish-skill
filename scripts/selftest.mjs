@@ -1,11 +1,9 @@
 // Uji mandiri script cek: memastikan tiap cek MENANGKAP kesalahan yang sengaja dibuat dan TIDAK menandai pola yang wajar.
 // Jalankan setelah mengubah script cek apa pun:  node scripts/selftest.mjs
-// Menyajikan scripts/fixtures/ lewat server bawaan Node (tanpa npm/npx), lalu menjalankan cek.mjs --screens pada tiap halaman uji.
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+// Membuka scripts/fixtures/ sebagai file:// (tanpa server/npm), lalu menjalankan cek.mjs --screens pada tiap halaman uji.
 import { spawn } from 'node:child_process';
-import { join, dirname, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -19,18 +17,8 @@ const EXPECT = {
   menggantung: { '390x844': ['[align] menggantung: isi layar'], '1366x768': ['[align] menggantung: isi layar', '[align] menggantung: main'] },
 };
 
-const server = createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
-  if (path.includes('..')) { res.writeHead(403).end(); return; }
-  try {
-    const body = await readFile(join(root, path || 'ok.html'));
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(body);
-  } catch { res.writeHead(404).end('tidak ada'); }
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}`;
-
-const screens = Object.keys(EXPECT).map((name) => ({ name, url: `${base}/${name}.html` }));
+// Fixture dibuka sebagai file:// (statis, tanpa server) — juga lolos di Chrome yang URL http lokalnya diblokir kebijakan organisasi.
+const screens = Object.keys(EXPECT).map((name) => ({ name, url: pathToFileURL(join(root, `${name}.html`)).href }));
 const output = await new Promise((resolve) => {
   let buf = '';
   const p = spawn(process.execPath, [join(here, 'cek.mjs'), '--screens', JSON.stringify(screens), '--theme', 'light',
@@ -39,7 +27,6 @@ const output = await new Promise((resolve) => {
   p.stderr.on('data', (d) => { buf += d; });
   p.on('close', () => resolve(buf));
 });
-server.close();
 
 // potong keluaran per "<layar>-<ukuran>-light:" → daftar baris temuan
 const found = {};
