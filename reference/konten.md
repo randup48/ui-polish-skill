@@ -31,6 +31,10 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
 - Pratinjau saat link dibagikan: `og:title`, `og:description`, `og:image` (1200×630, URL absolut, teks terbaca di thumbnail kecil, warna & font
   app — bukan screenshot mentah), `og:url`, `twitter:card=summary_large_image`. App privat/login cukup satu kartu brand umum.
 - Verifikasi di `<head>` hasil build; `og:image` bisa diakses (200) dan ukurannya benar.
+- **Aksen/brand diganti → aset di luar CSS ikut diganti.** Warna aksen tidak hanya tinggal di token: cek juga `favicon.svg`/`.ico`,
+  `apple-touch-icon.png`, ikon PWA di `manifest` (`theme_color`, `background_color`, `icons`), `<meta name="theme-color">`, `og:image`,
+  dan logo/ilustrasi SVG berwarna. Cari nilai lama di seluruh repo (`rg -i '<hex lama>'`, termasuk `public/`) sampai kosong; aset PNG
+  dibuat ulang dari SVG-nya. (Walk & Eats: aksen pindah ke hijau, favicon tertinggal terakota sampai ketahuan berminggu-minggu kemudian.)
 
 ## Ikon & emoji
 
