@@ -13,7 +13,7 @@ Tidak memasang/menjalankan apa pun dari Impeccable.
 Skill ini punya dua lapis:
 - **Aturan tetap** — berlaku untuk SEMUA app: fungsi dulu, tanpa overengineering, cepat, rapi, terbaca, aksesibel.
 - **Arah desain per app** — warna, font, kepadatan, bentuk, gerak, dan "rasa" ditentukan oleh **tujuan app itu**.
-  Jangan pernah menyeragamkan semua app user ke satu gaya (mis. gaya Laci). Dua app dengan tujuan berbeda harus terasa berbeda.
+  Jangan pernah menyeragamkan semua app user ke satu gaya (mis. gaya app yang terakhir dikerjakan). Dua app dengan tujuan berbeda harus terasa berbeda.
 
 ## Langkah 0 — Kenali app & arah desainnya (wajib sebelum mode apa pun)
 
@@ -178,16 +178,18 @@ atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [-
 - Sebelum cek, menekan Tab sekali (mode keyboard) supaya cek fokus melihat `:focus-visible` seperti pengguna keyboard.
 - Menyalakan Chrome headless sendiri (profil sementara) bila port 9333 belum terbuka, dan mematikannya lagi. Tema lewat `localStorage[THEME_KEY]`
   + `prefers-color-scheme`; ukuran ≤ 820px memakai emulasi sentuh.
-- Berikan **satu URL lengkap** (`http://localhost:4200/links`) — di Git Bash, argumen `/path` terpisah diubah jadi path Windows.
+- Berikan **satu URL lengkap** (`http://localhost:3000/halaman`) — di Git Bash (Windows), argumen `/path` terpisah diubah jadi path Windows.
   File HTML statis tanpa server (laporan hasil script, dll.) → beri path file-nya; dibuka sebagai `file://` (juga di `url` `--screens`).
 - Hasilnya kandidat: pastikan dengan melihat screenshot. Hover & alignment piksel tetap lewat `shot.mjs` (clip + zoom).
 - App yang memang hanya punya tema terang → `--theme light` (kalau tidak, tiap ukuran gelap ditandai "tema tidak berganti").
 - Untuk membuktikan cek menangkap bug yang sudah diperbaiki: jalankan ulang dengan `--before` yang menyuntik CSS lama (`<style>` dengan nilai
   sebelum perbaikan) — temuan harus muncul, lalu hilang tanpa suntikan.
 
-**Screenshot** — jalankan Chrome headless dulu (path Chrome sesuai OS; contoh Windows di bawah — `cek.mjs` mencari Chrome sendiri / env `CHROME`), lalu skrip:
+**Screenshot** — jalankan Chrome headless dulu (`cek.mjs` mencari Chrome sendiri / env `CHROME`), lalu skrip.
+`$CHROME` = path Chrome sesuai OS — macOS `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`,
+Linux `google-chrome`/`chromium`, Windows (Git Bash) `/c/Program Files/Google/Chrome/Application/chrome.exe`:
 ```bash
-"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --remote-debugging-port=9333 \
+"$CHROME" --headless=new --remote-debugging-port=9333 \
   --user-data-dir="<scratchpad>/chrome-prof" --no-first-run about:blank &
 node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 ```

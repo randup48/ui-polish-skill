@@ -34,7 +34,7 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
 - **Aksen/brand diganti → aset di luar CSS ikut diganti.** Warna aksen tidak hanya tinggal di token: cek juga `favicon.svg`/`.ico`,
   `apple-touch-icon.png`, ikon PWA di `manifest` (`theme_color`, `background_color`, `icons`), `<meta name="theme-color">`, `og:image`,
   dan logo/ilustrasi SVG berwarna. Cari nilai lama di seluruh repo (`rg -i '<hex lama>'`, termasuk `public/`) sampai kosong; aset PNG
-  dibuat ulang dari SVG-nya. (Walk & Eats: aksen pindah ke hijau, favicon tertinggal terakota sampai ketahuan berminggu-minggu kemudian.)
+  dibuat ulang dari SVG-nya. (Pola yang sering terjadi: aksen sudah pindah, favicon/ikon Home Screen masih warna lama berminggu-minggu tanpa ketahuan.)
 
 ## Ikon & emoji
 

@@ -108,7 +108,7 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 - Kalau app sudah punya autosave/draf → tidak perlu peringatan. Jangan menambah autosave tanpa tanya.
 
 ## Navigasi
-- **Lokasi jelas:** item navigasi aktif terlihat (lihat state aktif) + `aria-current="page"`; `<title>` unik per halaman ("Folder Kerja · Laci").
+- **Lokasi jelas:** item navigasi aktif terlihat (lihat state aktif) + `aria-current="page"`; `<title>` unik per halaman ("Folder Kerja · Nama App").
 - **Jalan pulang:** halaman dalam (detail, sub-pengaturan) punya tombol kembali atau breadcrumb pendek (≤ 3 level). Di HP tombol kembali kiri atas.
 - **Tombol Back browser** mengembalikan keadaan sebelumnya: filter, tab, halaman paging, modal/drawer yang terikat URL. Posisi scroll
   dipulihkan saat kembali ke daftar (simpan `scrollTop` per rute bila router tidak melakukannya).

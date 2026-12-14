@@ -163,7 +163,7 @@ Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di
 ## Logo & lockup (simbol + nama app)
 - **Simbol digambar khusus untuk app**, bukan ikon dari set ikon UI (Lucide/Tabler/Material) — apalagi ikon itu dimasukkan ke kotak berwarna.
   "Ikon stok di kotak gradien/warna + nama" adalah pola paling generik (terbaca "AI slop") dan ikonnya bertabrakan dengan ikon menu.
-  Bentuk diturunkan dari konsep app (Laci: laci padat + potongan pita bookmark), sederhana, terbaca di 16px.
+  Bentuk diturunkan dari konsep app (mis. pengelola link: kotak penyimpan + potongan pita bookmark), sederhana, terbaca di 16px.
 - **Di dalam app: simbol polos** (warna aksen, tanpa kotak). **Kotak berwarna hanya untuk favicon / ikon app / avatar sosmed.**
 - **Proporsi lockup horizontal** (ukur di browser, jangan kira-kira):
   - tinggi simbol ≈ **1.2× tinggi huruf kapital/ascender** wordmark;

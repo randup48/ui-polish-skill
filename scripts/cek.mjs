@@ -1,7 +1,7 @@
 // Cek otomatis halaman/layar di semua ukuran layar & tema, sekali jalan. Tanpa dependency (Node ≥ 18 + Chrome).
 // Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
 //
-// node scripts/cek.mjs <url-lengkap-halaman> [opsi]          mis. http://localhost:4200/links
+// node scripts/cek.mjs <url-lengkap-halaman> [opsi]          mis. http://localhost:3000/halaman
 // node scripts/cek.mjs <file.html> [opsi]                    file HTML statis (laporan, halaman tanpa server) → dibuka sebagai file://
 // node scripts/cek.mjs --screens <file.json | json> [opsi]   beberapa layar sekaligus (login, utama, kosong, error, dialog …)
 //   (satu URL lengkap — di Git Bash argumen "/path" terpisah diubah jadi path Windows)
@@ -50,7 +50,7 @@ if (screensArg) {
 } else if (url) {
   screens = [{ name: '', url, login: loginJs, before: beforeJs }];
 } else {
-  console.error('Pakai: node scripts/cek.mjs <url-lengkap, mis. http://localhost:4200/links | file.html> [--theme light,dark] [--sizes 390x844,...] [--login js] [--before js] [--out dir]\n' +
+  console.error('Pakai: node scripts/cek.mjs <url-lengkap, mis. http://localhost:3000/halaman | file.html> [--theme light,dark] [--sizes 390x844,...] [--login js] [--before js] [--out dir]\n' +
     '  atau: node scripts/cek.mjs --screens layar.json [--theme ...] [--sizes ...] [--out dir]');
   process.exit(1);
 }
@@ -114,7 +114,7 @@ for (const screen of screens) {
 
   for (const theme of themes) {
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
-    // THEME_KEY + key lain yang namanya mengandung theme/mode/scheme dan isinya light/dark (mis. "laci.theme")
+    // THEME_KEY + key lain yang namanya mengandung theme/mode/scheme dan isinya light/dark (mis. "namaapp.theme")
     await run(`(() => { const v = ${JSON.stringify(theme)}; localStorage.setItem(${JSON.stringify(THEME_KEY)}, v);
       Object.keys(localStorage).filter((k) => /theme|mode|scheme/i.test(k) && /^(light|dark)$/.test(localStorage.getItem(k))).forEach((k) => localStorage.setItem(k, v)); })()`);
     for (const [w, h] of sizes) {

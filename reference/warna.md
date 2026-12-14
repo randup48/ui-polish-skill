@@ -5,7 +5,7 @@
 - **Satu hue per keluarga warna:** semua shade satu keluarga (50…950, permukaan, border, teks) memakai **H yang sama** — hanya L & C yang berubah.
   Netral diberi rona tipis dari hue aksen (C 0.003–0.01), bukan abu-abu dari keluarga lain. Jangan campur hex acak yang hue-nya bergeser.
   **Hampir netral (C < ~0.015) → tulis token di `oklch(L C var(--hue))`, bukan hex:** hex 8-bit membulatkan hue ke mana-mana (selisih 1 per
-  kanal = geser belasan derajat; Laci: 39–60°), jadi hue yang diukur dari hex di chroma serendah itu tidak bisa dipercaya untuk audit maupun
+  kanal = geser belasan derajat, bisa sampai 20°+), jadi hue yang diukur dari hex di chroma serendah itu tidak bisa dipercaya untuk audit maupun
   perbaikan. Hex boleh di komentar sebagai nilai yang dirender.
 - **Border alfa:** garis & pemisah = tinta transparan (`color-mix(in oklch, var(--ink) 10–14%, transparent)`), bukan abu solid — ikut menyesuaikan
   di atas kartu, gambar, dan mode gelap.
@@ -21,10 +21,10 @@
 
 Mode gelap bukan sekadar membalik warna. **Latarnya diturunkan dari warna aksen app**: shade sangat gelap dari hue aksen dengan
 chroma **sangat rendah** — hangat/dingin tipis, *hampir netral*, bukan hitam pekat dan bukan abu-abu mati. Rona hanya terasa samar
-(Laci terakota → hitam kecokelatan, app aksen biru → hitam kebiruan), sehingga dua app tetap berbeda saat gelap.
+(aksen terakota → hitam kecokelatan, app aksen biru → hitam kebiruan), sehingga dua app tetap berbeda saat gelap.
 
 **Aksen harus tetap jadi yang paling berwarna di layar.** Latar yang terlalu berwarna (chroma ≥ 0.015) membuat aksen tenggelam dan
-seluruh layar terasa "oranye semua" — terbukti di Laci: chroma 0.018–0.022 membuat aksennya tenggelam, 0.006–0.01 pas.
+seluruh layar terasa "oranye semua" — contoh aksen terakota: chroma latar 0.018–0.022 membuat aksennya tenggelam, 0.006–0.01 pas.
 
 ### Menurunkan palet dari aksen
 
@@ -42,7 +42,7 @@ Pakai OKLCH dengan **hue aksen**, chroma sangat rendah supaya latar "berona tipi
 
 ```css
 :root[data-theme="dark"] {
-  --accent-h: 42;                         /* hue aksen app (contoh: terakota Laci #B4532A) — satu sumber */
+  --accent-h: 42;                         /* hue aksen app (contoh: terakota #B4532A) — satu sumber */
   --bg:        #120f0d;                    /* fallback hex untuk browser lama */
   --bg:        oklch(0.17 0.006 var(--accent-h));   /* ≈ #120f0d */
   --surface:   oklch(0.215 0.008 var(--accent-h));  /* ≈ #1d1817 */
