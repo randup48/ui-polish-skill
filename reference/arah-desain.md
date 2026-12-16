@@ -7,6 +7,8 @@ gabungkan dan sesuaikan dengan app nyata, lalu tuangkan ke kartu arah desain.
 
 ```
 App        : <nama> — <satu kalimat tujuan>
+Prinsip    : <satu kalimat: apa yang harus terasa paling mudah, mis. "Menyimpan tanpa usaha, menemukan lagi terasa menyenangkan">
+Tugas utama: <3–5 tugas + target langkah (lihat alur.md)>
 Pengguna   : <siapa> · <situasi pakai: di meja kerja / di HP sambil jalan / malam hari / sekilas lihat>
 Rasa       : <2–3 kata, mis. "tenang, rapi, personal">
 Kepadatan  : padat | sedang | lega
@@ -46,10 +48,13 @@ Hindari    : <hal yang tidak cocok untuk app ini>
    lalu tunjukkan **2–3 arah palet di halaman perbandingan** (mock app asli: sidebar, tombol, kartu, item aktif, terang & gelap, kontras dicek)
    sebelum memasang — jangan memilih sendiri.
 5. Aturan tetap (aksesibilitas, kecepatan, tanpa overengineering, tata letak) tetap berlaku untuk semua jenis.
+6. Kartu yang sudah disetujui disimpan di repo app (`docs/design.md`), supaya sesi berikutnya langsung memakainya di Langkah 0.
 
 ## Contoh kartu: pengelola link (fiktif)
 ```
 App        : pengelola link — simpan & temukan lagi link sebagai galeri kartu preview
+Prinsip    : menyimpan tanpa usaha, menemukan lagi terasa menyenangkan
+Tugas utama: simpan link (1 langkah: tempel) · temukan link lama (2: buka cari lalu ketik) · rapikan ke folder (seret) · buka lagi (1 klik)
 Pengguna   : user sendiri · di laptop, sering, sekilas
 Rasa       : tenang, rapi, personal
 Kepadatan  : sedang

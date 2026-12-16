@@ -57,7 +57,9 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 
 | File | Isi | Baca saat |
 |---|---|---|
-| [arah-desain.md](reference/arah-desain.md) | kartu arah desain, titik awal per jenis app | Langkah 0, mode `direction` |
+| [arah-desain.md](reference/arah-desain.md) | kartu arah desain (termasuk prinsip & tugas utama), titik awal per jenis app | Langkah 0, mode `direction` |
+| [alur.md](reference/alur.md) | arsitektur informasi: peta app, nama & jumlah menu, kedalaman, tugas utama + jumlah langkah, lokasi & arah | struktur menu, alur tugas, mode `audit`/`critique` |
+| [bedah.md](reference/bedah.md) | sepuluh pertanyaan bedah, checklist sudut pandang pengguna, produk acuan (Linear, Notion, Raycast, Apple Music, Raindrop) | mode `critique`, menyarankan pola |
 | [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (simbol khusus, proporsi, penempatan) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
 | [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif (hover & tekan tiap jenis tombol, hue sama), skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
 | [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
@@ -65,7 +67,8 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
-**Minimum yang selalu dicek** (detail di file di atas): garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
+**Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
+sedikit langkah · nama menu = kata pengguna · garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
 hover & tekan tiap jenis tombol di hue yang sama (tanpa campur hitam) · merah bahaya ≠ aksen · logo = simbol khusus tanpa kotak di dalam app ·
 batas jumlah/kuota diberi tahu sebelum tercapai & aksi yang melanggar dinonaktifkan dengan alasan terlihat ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
@@ -132,6 +135,9 @@ Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gaga
 - Beban kognitif: maks ~4 pilihan terlihat per titik keputusan; satu aksi utama; hierarki jelas.
 - Tes 3 detik dari screenshot: apa yang dilihat pertama, apakah itu yang terpenting? Tarik garis kiri imajiner — apa yang melenceng?
 - Tes karakter: kalau logonya ditutup, apakah app ini masih bisa dikenali & terasa sesuai temanya?
+- Sepuluh pertanyaan bedah ([bedah.md](reference/bedah.md)) untuk tiap layar utama, plus bagian *Struktur* ([alur.md](reference/alur.md)):
+  peta app dan tabel tugas utama dengan jumlah langkah yang benar-benar diklik.
+- Saran perbaikan menyebut produk acuan yang bagus di aspek itu dan pola persis yang dipinjam (bukan tampilannya).
 - Laporan: kesan umum, 2–3 kekuatan, 3–5 masalah prioritas dengan perbaikan & mode yang disarankan. Tanya user mau perbaiki yang mana
   (AskUserQuestion), kecuali masalahnya < 3.
 

@@ -16,7 +16,9 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 ## Isi
 
 - `SKILL.md` — aturan inti, mode, alat, dan indeks ke file detail
-- `reference/arah-desain.md` — kartu arah desain + titik awal per jenis app
+- `reference/arah-desain.md` — kartu arah desain (prinsip, tugas utama, warna, tipografi, …) + titik awal per jenis app
+- `reference/alur.md` — arsitektur informasi & alur tugas: peta app, nama/jumlah/kedalaman menu, jumlah langkah tugas utama
+- `reference/bedah.md` — sepuluh pertanyaan bedah aplikasi, checklist, produk acuan untuk mode critique
 - `reference/tata-letak.md` — alignment, hierarki, lebar konten, spacing, keterbacaan, responsif
 - `reference/interaksi.md` — hover/fokus, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak, cari & filter
 - `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi, upload
@@ -32,5 +34,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/selftest.mjs` + `scripts/fixtures/` — uji mandiri: tiap cek harus menangkap kesalahan yang disengaja dan bersih di pola wajar
 - `scripts/overlap.js` — cek tumpang tindih, elemen keluar layar, teks terpotong, z-index acak
 - `scripts/tab-order.js` — cek urutan Tab, tombol submit, dan `enterkeyhint` di form
+
+Pasangan untuk tulisan: [copywriter-human](https://github.com/randup48/copywriter-human-skill).
 
 Ide perintah diadaptasi dari [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0), ditulis ulang.
