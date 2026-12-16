@@ -35,6 +35,6 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/overlap.js` — cek tumpang tindih, elemen keluar layar, teks terpotong, z-index acak
 - `scripts/tab-order.js` — cek urutan Tab, tombol submit, dan `enterkeyhint` di form
 
-Pasangan untuk tulisan: [copywriter-human](https://github.com/randup48/copywriter-human-skill).
+Dipakai bersama [product-design](https://github.com/randup48/product-design-skill) (fondasi & alasan desain) dan [copywriter-human](https://github.com/randup48/copywriter-human-skill) (tulisan).
 
 Ide perintah diadaptasi dari [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0), ditulis ulang.

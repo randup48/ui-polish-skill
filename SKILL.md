@@ -24,6 +24,8 @@ Skill ini punya dua lapis:
    Tulis ringkas dalam format *Kartu arah desain* (lihat [reference/arah-desain.md](reference/arah-desain.md)).
 3. Kalau tujuan app tidak jelas, atau app masih baru tanpa gaya → **tanya user** (AskUserQuestion): app ini untuk siapa, dipakai dalam situasi apa,
    ingin terasa seperti apa (2–3 kata), lalu usulkan 2–3 arah yang berbeda dan biarkan user memilih.
+   App/fitur baru tanpa fondasi (pengguna, prinsip, tugas utama, struktur) → jalankan dulu skill **product-design** mode `fondasi`;
+   catatan keputusan di `docs/keputusan/` juga sumber kebenaran (jangan membalik keputusan yang tercatat tanpa tanya).
 4. Semua penilaian & perbaikan sesudahnya diukur **terhadap kartu arah desain itu**, bukan terhadap selera umum atau app lain.
 5. Menyimpan kartu ke file di repo (mis. `docs/design.md`) → tawarkan dulu, tulis hanya kalau user setuju.
 
