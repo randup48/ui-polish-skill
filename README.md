@@ -25,6 +25,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/konten.md` — format `id-ID`, bahasa, ikon & emoji, tabel data, tes konten ekstrem
 - `reference/gerak.md` — tingkat gerak per app, easing & durasi, prinsip animasi, katalog transisi
 - `reference/ekspresif.md` — app santai: tingkat ekspresi, latar berlapis, font display & penempatan judul, tanpa merusak navigasi
+- `reference/font.md` — memilih font yang punya rasa: membaca bentuk huruf, katalog 9 rasa (gratis), pelajaran dari app nyata, tempat mencari
 - `reference/warna.md` — palet OKLCH, gradient, border & bayangan, mode gelap
 - `scripts/cek.mjs` — cek satu halaman atau beberapa layar (`--screens`: login, utama, kosong, error …) di semua ukuran × tema sekaligus (menjalankan script cek di bawah + screenshot)
 - `scripts/a11y.js` — cek kontras, target klik, ukuran font/input, dan fokus keyboard
@@ -32,6 +33,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/shot.mjs` — screenshot lewat Chrome headless (CDP), tanpa dependency
 - `scripts/icon-center.js` — cek ikon tepat di tengah tombol
 - `scripts/align.js` — cek garis kiri bersama, tepi kanan baris chip, garis dasar teks sebaris, tombol absolut sejajar tengah, dan isi yang menggantung
+- `scripts/font-spesimen.mjs` — halaman pembanding 2–3 arah font dengan teks asli app (terang & gelap)
 - `scripts/selftest.mjs` + `scripts/fixtures/` — uji mandiri: tiap cek harus menangkap kesalahan yang disengaja dan bersih di pola wajar
 - `scripts/overlap.js` — cek tumpang tindih, elemen keluar layar, teks terpotong, z-index acak
 - `scripts/tab-order.js` — cek urutan Tab, tombol submit, dan `enterkeyhint` di form

@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", pilih/ganti font atau font terasa kaku/template, cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -72,6 +72,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [ekspresif.md](reference/ekspresif.md) | app santai/tidak serius: tingkat ekspresi (tenang/santai/ekspresif), zona ekspresif vs zona kerja, latar berlapis (mesh OKLCH, grain, titik/grid, motif dari konsep app), font display & teknik penempatan judul, bahasa bentuk (lembut/stiker/kertas), tes kesan 3 detik | app hiburan/hobi/komunitas/iseng, layar terasa hampa/kaku, landing & state kosong |
+| [font.md](reference/font.md) | memilih font yang punya rasa: kenapa terasa kaku, pelajaran dari app nyata (Duolingo, Discord, Spotify, Headspace, Mailchimp, Gumroad), membaca rasa dari bentuk huruf, katalog 9 rasa (font gratis terverifikasi), menghidupkan font yang sama, spesimen teks asli (`scripts/font-spesimen.mjs`), memuat, tempat mencari sendiri | memilih/mengganti font, app santai terasa kaku/template, mode `direction` |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
@@ -233,6 +234,10 @@ node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 - `js-login` (opsional): JS sekali jalan di halaman pertama untuk login ke app **lokal** user memakai akun demo dari `.env` project
   (dirakit dari `process.env`; jangan tulis password di chat/file).
 - Selesai: matikan Chrome headless (proses dengan `remote-debugging-port=9333`) dan hapus folder profilnya.
+
+**Spesimen font** — `node scripts/font-spesimen.mjs <out.html> '<json>'` membuat halaman pembanding 2–3 arah font (display + UI) dengan teks
+asli app, terang & gelap. Font `gf:<Nama>:<400;700>` (Google Fonts) atau `fs:<slug>:<700>` (Fontshare, CSS ditanam supaya jalan di `file://`).
+Foto lewat `shot.mjs` (base `file:///…/out.html`, `"path": ""`) di 1440 & 390px. Detail & cara menilai di `reference/font.md`.
 
 **Uji mandiri script cek** — `node scripts/selftest.mjs`. Menyajikan `scripts/fixtures/` lewat server bawaan Node (tanpa npm/npx) dan
 memastikan tiap cek menangkap kesalahan yang disengaja (`align-salah.html`, `menggantung.html`) dan bersih di pola wajar (`ok.html`).

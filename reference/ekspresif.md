@@ -98,6 +98,7 @@ Glassmorphism (blur di belakang kartu) hanya kalau latar di belakangnya memang r
 - Font display tidak dipakai di bawah 20px, untuk teks lebih dari dua baris, atau untuk label tombol.
 - Muat lewat `next/font` / self-host + `font-display: swap`, hanya berat yang dipakai (mis. 700/800).
 - Hindari default AI: Inter/Roboto sebagai satu-satunya font, atau Syne/Space Grotesk "biar unik". Pilih dari konsep app dan sebut alasannya.
+- Memilih font-nya (membaca rasa dari bentuk huruf, katalog per rasa, spesimen dengan teks asli): `font.md`.
 
 **Teknik penempatan (pilih 1–2 per app):**
 - **Skala ekstrem di satu titik.** Judul landing `clamp(48px, 10vw, 120px)`, `line-height: .9`, `letter-spacing: -.04em`, berat 800, dipasang
