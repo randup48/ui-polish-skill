@@ -12,6 +12,7 @@ Gerak untuk **menjelaskan** perubahan (dari mana muncul, ke mana pergi, apa yang
 | **Ekspresif** | konsumen/hiburan/komunitas, landing | + pop/burst (like), gooey, text reveal, shimmer organik, spring lembut | gerak yang menghalangi atau berulang terus |
 
 Ragu → turunkan satu tingkat. Semua tingkat tunduk pada aturan dasar di bawah.
+Latar & tipografi untuk app santai ada di `ekspresif.md`; latar tidak boleh bergerak terus di tingkat mana pun.
 
 ## Aturan dasar (semua tingkat)
 - **Easing:** masuk = `ease-out`; berpindah tempat = `ease-in-out`; keluar = `ease-in` dan **~20% lebih singkat** dari masuknya. Satu set token

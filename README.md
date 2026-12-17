@@ -24,6 +24,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi, upload
 - `reference/konten.md` — format `id-ID`, bahasa, ikon & emoji, tabel data, tes konten ekstrem
 - `reference/gerak.md` — tingkat gerak per app, easing & durasi, prinsip animasi, katalog transisi
+- `reference/ekspresif.md` — app santai: tingkat ekspresi, latar berlapis, font display & penempatan judul, tanpa merusak navigasi
 - `reference/warna.md` — palet OKLCH, gradient, border & bayangan, mode gelap
 - `scripts/cek.mjs` — cek satu halaman atau beberapa layar (`--screens`: login, utama, kosong, error …) di semua ukuran × tema sekaligus (menjalankan script cek di bawah + screenshot)
 - `scripts/a11y.js` — cek kontras, target klik, ukuran font/input, dan fokus keyboard

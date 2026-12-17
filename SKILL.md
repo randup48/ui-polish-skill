@@ -36,8 +36,12 @@ Skill ini punya dua lapis:
 3. **Cepat itu fitur.** Setiap klik terasa instan; jangan korbankan kecepatan demi efek.
 4. **Punya karakter, tidak monoton** — karakter datang dari pilihan yang konsisten dengan tujuan app (palet, tipografi, bentuk, ritme,
    detail interaksi), bukan dari hiasan yang ditempel. Konten app (foto, data, warna kategori) adalah sumber variasi — beri ruang.
+   **Jangan hampa:** membuang slop harus diganti karakter, bukan dikosongkan. App santai (hiburan/hobi/komunitas/iseng) memakai
+   *tingkat ekspresi* santai/ekspresif dari kartu arah desain: latar berlapis, font display, penempatan judul berani di zona ekspresif,
+   navigasi tetap tenang. Detail & batasnya di `ekspresif.md`.
 5. **Pertahankan dunia visual yang sudah ada.** Polish = perbaikan, bukan redesign diam-diam. Ubah warna brand/font/arah → tanya dulu.
-6. **Default dilarang** (boleh hanya kalau kartu arah desain memang membutuhkannya DAN user setuju): animasi dekoratif,
+6. **Default dilarang** (boleh hanya kalau kartu arah desain memang membutuhkannya DAN user setuju; untuk app santai/ekspresif,
+   syarat "boleh"-nya ada di `ekspresif.md`): animasi dekoratif,
    ilustrasi tempelan, gradient text, glassmorphism hiasan, kartu di dalam kartu, label kecil di atas judul (eyebrow), hero-metric/statistik pajangan,
    command palette, badge shortcut, bar warna di satu sisi kotak.
 7. **Emoji boleh kalau sesuai tujuan app** (app santai/pribadi/hiburan/komunitas ya; finansial/trading/admin tidak) — diputuskan di kartu
@@ -67,6 +71,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
+| [ekspresif.md](reference/ekspresif.md) | app santai/tidak serius: tingkat ekspresi (tenang/santai/ekspresif), zona ekspresif vs zona kerja, latar berlapis (mesh OKLCH, grain, titik/grid, motif dari konsep app), font display & teknik penempatan judul, bahasa bentuk (lembut/stiker/kertas), tes kesan 3 detik | app hiburan/hobi/komunitas/iseng, layar terasa hampa/kaku, landing & state kosong |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
@@ -137,6 +142,7 @@ Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gaga
 - Beban kognitif: maks ~4 pilihan terlihat per titik keputusan; satu aksi utama; hierarki jelas.
 - Tes 3 detik dari screenshot: apa yang dilihat pertama, apakah itu yang terpenting? Tarik garis kiri imajiner — apa yang melenceng?
 - Tes karakter: kalau logonya ditutup, apakah app ini masih bisa dikenali & terasa sesuai temanya?
+- Tes hampa (app santai): dari screenshot layar pertama di 1440 & 390px, apa yang diingat? "Kotak input di latar polos" = gagal → `ekspresif.md`.
 - Sepuluh pertanyaan bedah ([bedah.md](reference/bedah.md)) untuk tiap layar utama, plus bagian *Struktur* ([alur.md](reference/alur.md)):
   peta app dan tabel tugas utama dengan jumlah langkah yang benar-benar diklik.
 - Saran perbaikan menyebut produk acuan yang bagus di aspek itu dan pola persis yang dipinjam (bukan tampilannya).

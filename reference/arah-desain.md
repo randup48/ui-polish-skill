@@ -15,6 +15,8 @@ Kepadatan  : padat | sedang | lega
 Warna      : netral <hangat/dingin/netral> + aksen <warna & dipakai untuk apa> + warna status bila perlu
 Tipografi  : <font> · skala <mis. 12/14/17/22> · berat dipakai <mis. 400/600>
 Bentuk     : radius <kecil 4–6 / sedang 8–12 / besar 14–20> · garis vs bayangan
+Ekspresi   : <tenang / santai / ekspresif> (lihat ekspresif.md) · satu detail khas: <mis. poster 9:16, sudut −4°, taplak kotak-kotak>
+Latar      : <rata / atmosfer + tekstur / + motif dari konsep app>
 Gerak      : <minimal / halus / ekspresif> (lihat gerak.md) · durasi <ms>
 Terang/gelap: <default apa dan kenapa (situasi pakai)> · latar gelap = shade gelap dari hue aksen (lihat warna.md)
 Emoji      : <tidak / ya untuk apa — kategori, reaksi, empty state> (sesuai tujuan app)
