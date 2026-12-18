@@ -63,6 +63,11 @@ Format: **display** (wordmark & judul ≥ 24px) · *UI pasangan* · cocok untuk 
 4. **Editorial santai (majalah, koleksi, film)** — Instrument Serif (bagus miring), Fraunces, DM Serif Display, Bodoni Moda, Libre Caslon Display,
    Zodiak FS, Gambetta FS, Boska FS · *Instrument Sans, Switzer FS, Satoshi FS* · daftar tontonan, bacaan, koleksi, jurnal, galeri
    · Serif kontras tinggi perlu ukuran besar (≥ 32px) dan menipis di layar gelap; satu kata miring di judul sudah cukup.
+   · **Menu cetak / bistro** (dipilih user untuk Walk & Eats): **Cormorant Garamond 700** (judul, nama item, nomor miring 600, "&" miring
+   berwarna aksen) + **Libre Caslon Text** (keterangan miring, pilihan filter) + font sistem untuk tombol. Jebakan yang ditolak user:
+   Fraunces raksasa di latar hijau tua + emas (terasa restoran mahal, "aneh"); Young Serif/Instrument Serif/DM Serif dipasang di kartu
+   UI generik (font benar, struktur salah → kesan menu hilang). Genre menu lain: kedai ketik = Special Elite + Courier Prime;
+   kopitiam/diner = Abril Fatface + Archivo Narrow.
 5. **Grotesk berkarakter (kreatif, komunitas, musik)** — Bricolage Grotesque (sumbu `opsz` & `wdth`), Familjen Grotesk, Cabinet Grotesk FS,
    Unbounded, Gabarito, Funnel Display, Parkinsans, Mona Sans / Hubot Sans (sumbu lebar 75–125), Melodrama FS
    · *Hanken Grotesk, Onest, Switzer FS* · tool kreatif, komunitas, playlist, portofolio, landing app iseng

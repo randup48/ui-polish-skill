@@ -83,6 +83,28 @@ satu jenis motif. Boleh CSS/SVG inline; gambar raster hanya kalau ringan (< 30 K
 **Permukaan konten.** Semua yang dibaca atau diklik duduk di permukaan solid atau semi-solid (alfa ≥ 0.85) dengan border tipis.
 Glassmorphism (blur di belakang kartu) hanya kalau latar di belakangnya memang ramai dan kontras teks tetap lulus.
 
+## Metafora benda nyata: objek di atas permukaan
+
+Cara paling kuat (dan paling disukai user) membuat app santai berkesan: app **adalah** benda nyata dari dunianya. Kasus Walk & Eats
+(2026-12-18): app pencari cafe = **lembar menu kertas krem di atas taplak resto kotak-kotak**. Yang bekerja:
+
+1. **Dua lapis fisik, bukan latar abstrak.** Latar = permukaan tempat benda itu biasa diletakkan (taplak, meja kayu, papan gabus, rak),
+   isi app = bendanya (menu, tiket, struk, kartu resep, piringan, buku tulis). Mesh/gradient abstrak tidak pernah sekuat ini.
+2. **Metafora dibawa oleh STRUKTUR, bukan font/warna.** "Terasa menu" datang dari: satu lembar berbingkai ganda (bukan kartu-kartu lepas),
+   kepala bertengah + ornamen (✦ di antara dua garis), judul bagian kapital berspasi lebar, nomor urut, **titik-titik dari nama ke angka**
+   seperti ke harga, keterangan miring, pilihan filter sebagai baris daftar bergaris titik. Ganti struktur ini jadi kartu bulat berbayangan
+   + chip → kesan menu hilang, walau font & warnanya bagus (user: "malah hilang kesan menu makanannya").
+3. **Saat user suka konsep tapi tidak suka font/warna:** pertahankan strukturnya utuh, tawarkan 2–3 **genre** dari benda yang sama
+   (menu: bistro klasik / kedai ketik / kopitiam-diner), bukan 2–3 gaya UI generik.
+4. **Tekstur permukaan harus terasa materialnya**: taplak = dua lapis garis selang-seling (gingham) + serat benang (feTurbulence memanjang
+   horizontal & vertikal, alfa ±0.2); kertas = serat memanjang + butir halus. Statis, ubin kecil, warnanya diturunkan dari palet app.
+5. **Terlihat di semua ukuran.** Di HP lembar tetap lembar: sisakan tepi permukaan 8–12px di sekeliling supaya metaforanya tidak hilang.
+   Layar satu isi (PIN, error) = lembar kecil di tengah permukaan.
+6. **Navigasi tetap tenang**: tombol aksi tetap font sistem, berbingkai, berlabel; satu aksi utama berwarna aksen.
+
+Contoh pasangan lain: app resep → kartu resep di papan kayu · tracker tontonan → tiket bioskop di karpet · catatan belanja → struk di
+meja kasir · playlist → sampul piringan di rak · app olahraga → kartu skor di papan klip. Satu benda, satu permukaan, per app.
+
 ## Tipografi & penempatan
 
 **Tiga peran, maksimal dua keluarga font:**

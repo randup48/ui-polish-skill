@@ -49,6 +49,12 @@ Hindari    : <hal yang tidak cocok untuk app ini>
    rounded generik + ikon stok di kotak warna sebagai logo. Turunkan aksen & font dari konsep app (mis. "tempat menyimpan" → kayu → terakota + sage),
    lalu tunjukkan **2–3 arah palet di halaman perbandingan** (mock app asli: sidebar, tombol, kartu, item aktif, terang & gelap, kontras dicek)
    sebelum memasang — jangan memilih sendiri.
+   Pilihan dikirim sebagai **screenshot mock layar asli** (desktop + HP, `SendUserFile` kalau user memantau dari perangkat lain), bukan cuma deskripsi.
+   **Merevisi arah yang sudah dipilih**: kalau user suka satu arah tapi tidak suka sebagiannya ("pakai yang 3 tapi font & warnanya aneh"),
+   pertahankan semua yang membawa konsep (struktur, tata letak, metafora) dan ganti **hanya** bagian yang ditolak. Jangan diam-diam
+   mengganti struktur ikut berubah — itu yang membuat kesan yang disukai hilang (lihat `ekspresif.md` → *Metafora benda nyata*).
+   Situasi pakai menentukan terang/gelap: app yang dibuka siang di jalan (cari tempat makan, peta) → terang; latar gelap + emas terasa
+   "restoran mahal", bukan app sehari-hari.
 5. Aturan tetap (aksesibilitas, kecepatan, tanpa overengineering, tata letak) tetap berlaku untuk semua jenis.
 6. Kartu yang sudah disetujui disimpan di repo app (`docs/design.md`), supaya sesi berikutnya langsung memakainya di Langkah 0.
 
