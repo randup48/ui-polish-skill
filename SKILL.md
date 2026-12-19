@@ -86,7 +86,8 @@ latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320�
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
 favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
 ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`) ·
-**ikon/favicon/logo SELALU dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik).
+**ikon/favicon/logo SELALU dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik) · sebelum dipasang: lisensi font dicek (otomatis di `ikon.py`)
+dan kemiripan merek dicek di WIPO Global Brand Database (unggah gambar) + PDKI (nama & logo), hasilnya dilaporkan.
 
 ## Cara kerja umum
 

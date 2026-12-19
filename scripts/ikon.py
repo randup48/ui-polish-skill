@@ -26,6 +26,50 @@ GAYA = {
 }
 UA = {'User-Agent': 'Mozilla/4.0'}  # Google Fonts mengirim .ttf (bukan woff2) untuk UA lama
 
+# Monogram ikon merek terkenal (huruf + warna latar). Tidak lengkap — hanya jaring pengaman untuk kemiripan paling jelas;
+# cek kemiripan sungguhan tetap lewat WIPO/PDKI/reverse image (tata-letak.md › Cek kemiripan).
+MONOGRAM_TERKENAL = [
+    ('f', '#1877f2', 'Facebook'), ('P', '#e60023', 'Pinterest'), ('p', '#e60023', 'Pinterest'), ('N', '#e50914', 'Netflix'),
+    ('N', '#000000', 'Netflix'), ('X', '#000000', 'X'), ('t', '#1da1f2', 'Twitter'), ('in', '#0a66c2', 'LinkedIn'),
+    ('V', '#1ab7ea', 'Vimeo'), ('v', '#1ab7ea', 'Vimeo'), ('B', '#ff5722', 'Blogger'), ('S', '#00aff0', 'Skype'),
+    ('W', '#21759b', 'WordPress'), ('M', '#da291c', "McDonald's"), ('K', '#46178f', 'Kahoot'), ('T', '#0088cc', 'Telegram'),
+    ('a', '#ff9900', 'Amazon'), ('G', '#4285f4', 'Google'), ('Y', '#ff0000', 'YouTube'), ('y', '#d32323', 'Yelp'),
+    ('Q', '#b92b27', 'Quora'), ('T', '#00ab6c', 'Tokopedia'), ('G', '#00aa13', 'Gojek'), ('G', '#00b14f', 'Grab'),
+    ('S', '#ee4d2d', 'Shopee'), ('D', '#5865f2', 'Discord'), ('d', '#118ab2', 'Dana'), ('O', '#4c3494', 'OVO'),
+]
+
+
+def hex_rgb(h):
+    h = h.lstrip('#')
+    h = ''.join(c * 2 for c in h) if len(h) == 3 else h[:6]
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def cek_monogram(teks, warna):
+    """Peringatan bila huruf + warna mirip monogram merek terkenal (huruf sama tanpa beda besar-kecil untuk Ff/Pp dll.)."""
+    out = []
+    for huruf, hx, merek in MONOGRAM_TERKENAL:
+        if teks.strip() != huruf:
+            continue
+        for w in warna:
+            d = sum((x - y) ** 2 for x, y in zip(hex_rgb(w), hex_rgb(hx))) ** .5
+            if d < 90:
+                out.append(f'"{teks}" di {w} mirip ikon {merek} ({hx}) — ganti glyph atau warna')
+    return out
+
+
+def lisensi(font_path):
+    """→ (ringkasan, boleh_untuk_logo: True/False/None) dari tabel name font (ID 13 deskripsi lisensi, ID 14 URL)."""
+    n = TTFont(font_path)['name']
+    teks, url = (n.getDebugName(13) or ''), (n.getDebugName(14) or '')
+    s = f'{teks} {url}'.lower()
+    if 'openfontlicense' in s or 'open font license' in s or 'scripts.sil.org/ofl' in s:
+        return 'SIL OFL 1.1 — boleh dipakai untuk logo/ikon, logo milik pembuatnya (openfontlicense.org/ofl-faq)', True
+    if 'fontshare' in s or 'indian type foundry' in s or 'itf' in s:
+        return ('ITF Free Font License (Fontshare) — logo & wordmark diizinkan dan boleh didaftarkan sebagai merek; file font '
+                'tidak boleh diubah/dibagikan (fontshare.com/licenses/itf-ffl)'), True
+    return f'lisensi tidak dikenali: "{teks[:120]}" {url} — baca lisensinya sebelum dipakai untuk logo', None
+
 
 def fetch(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
@@ -153,10 +197,21 @@ def main():
     ap.add_argument('--out', required=True); ap.add_argument('--gaya', default='polos,stempel,terbalik')
     ap.add_argument('--judul', default=''); ap.add_argument('--skala', type=float, default=1.0); ap.add_argument('--geser', default='0,0')
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8')  # konsol Windows (cp1252) merusak tanda pisah
     geser = tuple(float(v) for v in a.geser.split(','))
     col = {'latar': a.latar, 'tinta': a.tinta}
     font_path = load_font(a.font, os.path.join(a.out, '_font'))
     d, bounds = glyph_path(font_path, a.teks)
+    ringkas, boleh = lisensi(font_path)
+    mirip = cek_monogram(a.teks, [a.latar, a.tinta])
+    catatan = [f'Font: {a.font}', f'Lisensi: {ringkas}'] + [f'PERINGATAN: {m}' for m in mirip] + [
+        'Belum dicek: kemiripan dengan merek terdaftar. Unggah <gaya>/icon-512.png ke WIPO Global Brand Database',
+        '(branddb.wipo.int → Image, strategi Shape + Concept) dan cari nama + logo di PDKI (pdki-indonesia.dgip.go.id).']
+    os.makedirs(a.out, exist_ok=True)
+    open(os.path.join(a.out, 'lisensi-dan-kemiripan.txt'), 'w', encoding='utf8').write('\n'.join(catatan) + '\n')
+    print(('LISENSI OK: ' if boleh else 'LISENSI PERLU DICEK: ') + ringkas)
+    for m in mirip:
+        print('PERINGATAN:', m)
     gaya = [x.strip() for x in a.gaya.split(',') if x.strip()]
     for nama in gaya:
         if nama not in GAYA:

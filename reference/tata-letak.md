@@ -196,5 +196,18 @@ terasa satu keluarga dengan wordmark ("organik"), bukan tempelan.
 4. **Pasang** isi folder gaya terpilih: `favicon.svg` + `favicon-32.png` (`<link rel="icon">` SVG lalu PNG), `apple-touch-icon.png`,
    `icon-192/512.png` di manifest (bila PWA), `simbol.svg` (warna `currentColor`) untuk simbol polos di dalam app; `theme-color` = aksen.
    Lalu `cek.mjs` → `identitas` harus bersih.
+
+**Lisensi & kemiripan (wajib sebelum memasang; laporkan hasilnya ke user apa adanya):**
+- **Lisensi font** — `ikon.py` membaca tabel `name` font dan menulis `lisensi-dan-kemiripan.txt`. SIL OFL (semua Google Fonts) dan ITF FFL
+  (Fontshare) mengizinkan logo; logo yang dibuat milik pembuatnya. Lisensi lain/"tidak dikenali" → baca dulu, jangan dipasang diam-diam.
+- **Monogram terkenal** — `ikon.py` memperingatkan huruf + warna yang mirip ikon merek besar (f biru, P merah, N merah, G hijau, S oranye…).
+  Daftar itu hanya jaring pengaman; peringatan = ganti glyph atau warna.
+- **Merek terdaftar** — script tidak bisa memastikan ini. Lewat Claude in Chrome (atau minta user bila ekstensi tidak tersambung):
+  1. WIPO Global Brand Database https://branddb.wipo.int → cari dengan gambar, unggah `icon-512.png`, strategi *Shape* dan *Concept*;
+     perhatikan hasil di kelas Nice yang sama dengan app (9/42 software, plus kelas bidangnya, mis. 43 kafe/restoran).
+  2. PDKI https://pdki-indonesia.dgip.go.id → Merek: cari **nama app** dan logo serupa. Untuk merek, nama biasanya lebih berisiko daripada ikon.
+  3. Reverse image (Google Lens / TinEye) untuk logo yang dipakai tapi tidak terdaftar.
+  Mirip jelas di kelas yang sama → ganti glyph/gaya. Glyph tunggal dari font umum daya bedanya lemah, jadi jarang bermasalah tapi juga
+  sulit didaftarkan sendiri; untuk app komersial yang mau didaftarkan mereknya, sarankan konsultan KI (ini bukan nasihat hukum).
 Pengecualian: app yang meniru/melayani platform lain dan user memilih "rasa platform aslinya" → ikuti logika ikon platform itu, tetap
 bukan ikon set UI.

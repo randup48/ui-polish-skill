@@ -35,7 +35,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/align.js` — cek garis kiri bersama, tepi kanan baris chip, garis dasar teks sebaris, tombol absolut sejajar tengah, dan isi yang menggantung
 - `scripts/font-spesimen.mjs` — halaman pembanding 2–3 arah font dengan teks asli app (terang & gelap)
 - `scripts/selftest.mjs` + `scripts/fixtures/` — uji mandiri: tiap cek harus menangkap kesalahan yang disengaja dan bersih di pola wajar
-- `scripts/ikon.py` — ikon app organik dari glyph font identitas (favicon SVG/PNG, simbol polos, ikon Home Screen & PWA) + halaman banding 3 gaya (`pip install fonttools pillow`)
+- `scripts/ikon.py` — ikon app organik dari glyph font identitas (favicon SVG/PNG, simbol polos, ikon Home Screen & PWA) + halaman banding 3 gaya, cek lisensi font & monogram merek terkenal (`pip install fonttools pillow`)
 - `scripts/identitas.js` — cek favicon, apple-touch-icon, manifest, theme-color: ada, ikut palet sekarang, bukan ikon garis stok; panel foto pembanding
 - `scripts/overlap.js` — cek tumpang tindih, elemen keluar layar, teks terpotong, z-index acak
 - `scripts/tab-order.js` — cek urutan Tab, tombol submit, dan `enterkeyhint` di form
