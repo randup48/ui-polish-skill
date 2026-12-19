@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", pilih/ganti font atau font terasa kaku/template, cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", pilih/ganti font atau font terasa kaku/template, bikin/ganti favicon, ikon app, atau logo, cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -66,7 +66,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [arah-desain.md](reference/arah-desain.md) | kartu arah desain (termasuk prinsip & tugas utama), titik awal per jenis app | Langkah 0, mode `direction` |
 | [alur.md](reference/alur.md) | arsitektur informasi: peta app, nama & jumlah menu, kedalaman, tugas utama + jumlah langkah, lokasi & arah | struktur menu, alur tugas, mode `audit`/`critique` |
 | [bedah.md](reference/bedah.md) | sepuluh pertanyaan bedah, checklist sudut pandang pengguna, produk acuan (Linear, Notion, Raycast, Apple Music, Raindrop) | mode `critique`, menyarankan pola |
-| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (simbol khusus, proporsi, penempatan) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
+| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (simbol khusus, proporsi, penempatan), **ikon organik dari glyph font** (`ikon.py`) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
 | [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif (hover & tekan tiap jenis tombol, hue sama), skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
 | [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
@@ -85,7 +85,8 @@ latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320�
 (`scripts/cek.mjs`) · animasi hanya `opacity`/`transform` + hormati reduced-motion · filter aktif terlihat & tersimpan di URL ·
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
 favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
-ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`).
+ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`) ·
+**ikon/favicon/logo SELALU dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik).
 
 ## Cara kerja umum
 
@@ -239,6 +240,11 @@ node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 - `js-login` (opsional): JS sekali jalan di halaman pertama untuk login ke app **lokal** user memakai akun demo dari `.env` project
   (dirakit dari `process.env`; jangan tulis password di chat/file).
 - Selesai: matikan Chrome headless (proses dengan `remote-debugging-port=9333`) dan hapus folder profilnya.
+
+**Ikon dari font** — `python scripts/ikon.py --font "gf:<Font>:<berat>[i]" --teks "<glyph>" --latar <aksen> --tinta <permukaan> --judul "<Nama>" --out <dir>`
+(butuh `pip install fonttools pillow`). Glyph font identitas → per gaya (`polos,stempel,terbalik,bingkai`): `favicon.svg`, `favicon-32.png`,
+`simbol.svg`, `apple-touch-icon.png`, `icon-192/512.png`, plus `banding.html` untuk difoto (`shot.mjs`, base `file:///…/banding.html`,
+`"path": ""`). Font: `gf:` Google Fonts, `fs:` Fontshare, atau path `.ttf[:berat]`. Alur lengkap di `reference/tata-letak.md` › Ikon organik.
 
 **Spesimen font** — `node scripts/font-spesimen.mjs <out.html> '<json>'` membuat halaman pembanding 2–3 arah font (display + UI) dengan teks
 asli app, terang & gelap. Font `gf:<Nama>:<400;700>` (Google Fonts) atau `fs:<slug>:<700>` (Fontshare, CSS ditanam supaya jalan di `file://`).
