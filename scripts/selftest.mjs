@@ -16,6 +16,11 @@ const EXPECT = {
   'align-salah': { '*': ['[align] kiri', '[align] kananBergerigi', '[align] garisDasar', '[align] tengahVertikal', '[a11y] targetKecil', '[a11y] fontTipis', '[overlap] tombolDuaBaris'] },
   menggantung: { '390x844': ['[align] menggantung: isi layar'], '1366x768': ['[align] menggantung: isi layar', '[align] menggantung: main'] },
 };
+// identitas.js (sekali per layar): favicon, ikon Home Screen, theme-color
+const EXPECT_IDENTITAS = {
+  ok: [],
+  'align-salah': ['[identitas] tidakAda: apple-touch-icon', '[identitas] warnaAsing: theme-color', '[identitas] warnaAsing: data:… memakai #2f6b3a', '[identitas] ikonStok'],
+};
 
 // Fixture dibuka sebagai file:// (statis, tanpa server) — juga lolos di Chrome yang URL http lokalnya diblokir kebijakan organisasi.
 const screens = Object.keys(EXPECT).map((name) => ({ name, url: pathToFileURL(join(root, `${name}.html`)).href }));
@@ -34,6 +39,8 @@ let cur = null;
 for (const line of output.split(/\r?\n/)) {
   const m = line.match(/^([\w-]+)-(\d+x\d+)-light: /);
   if (m) { cur = `${m[1]}|${m[2]}`; found[cur] = []; continue; }
+  const mi = line.match(/^identitas ([\w-]+): /);
+  if (mi) { cur = `${mi[1]}|identitas`; found[cur] = []; continue; }
   if (cur && line.startsWith('  - ')) found[cur].push(line.slice(4));
   else if (!line.trim()) cur = null;
 }
@@ -53,6 +60,16 @@ for (const [name, exp] of Object.entries(EXPECT)) {
     if (missing.length) { fail++; console.log(`GAGAL ${name} ${size}: tidak menangkap ${missing.join(', ')}`); got.forEach((g) => console.log('    ada: ' + g)); }
     else console.log(`ok    ${name} ${size}: menangkap ${want.length} kesalahan yang disengaja`);
   }
+}
+for (const [name, want] of Object.entries(EXPECT_IDENTITAS)) {
+  const got = found[`${name}|identitas`];
+  if (!got) { console.log(`GAGAL ${name} identitas: tidak ada hasil`); fail++; continue; }
+  const missing = want.filter((w) => !got.some((g) => g.startsWith(w)));
+  if (missing.length || (!want.length && got.length)) {
+    fail++;
+    console.log(`GAGAL ${name} identitas: ${missing.length ? `tidak menangkap ${missing.join(', ')}` : 'seharusnya bersih (positif palsu)'}`);
+    got.forEach((g) => console.log('    ada: ' + g));
+  } else console.log(`ok    ${name} identitas: ${want.length ? `menangkap ${want.length} kesalahan yang disengaja` : 'bersih'}`);
 }
 if (!Object.keys(found).length) console.log(output);
 console.log(fail ? `\n${fail} uji gagal.` : '\nSemua uji lulus.');

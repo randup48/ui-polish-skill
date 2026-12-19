@@ -1,5 +1,6 @@
 // Cek otomatis halaman/layar di semua ukuran layar & tema, sekali jalan. Tanpa dependency (Node ≥ 18 + Chrome).
 // Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
+// identitas.js (favicon, apple-touch-icon, theme-color, manifest) sekali per layar + foto panel `<layar>-identitas.png`.
 //
 // node scripts/cek.mjs <url-lengkap-halaman> [opsi]          mis. http://localhost:3000/halaman
 // node scripts/cek.mjs <file.html> [opsi]                    file HTML statis (laporan, halaman tanpa server) → dibuka sebagai file://
@@ -56,6 +57,8 @@ if (screensArg) {
 }
 const here = dirname(fileURLToPath(import.meta.url));
 const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center', 'a11y', 'align'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
+const identitas = readFileSync(join(here, 'identitas.js'), 'utf8');
+const identitasFound = [];
 const PORT = Number(process.env.CDP_PORT ?? 9333);
 const THEME_KEY = process.env.THEME_KEY ?? 'theme';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -96,7 +99,7 @@ const issues = (name, v) => {
   if (typeof v === 'string') return /^ERROR/.test(v) ? [v] : /tidak ada|semua ikon/.test(v) ? [] : [v];
   if (Array.isArray(v)) return v;
   if (name === 'tab-order') return v.peringatan.filter((p) => !/tidak ada masalah/.test(p));
-  return Object.entries(v).filter(([k, x]) => Array.isArray(x) && x.length).flatMap(([k, x]) => x.map((i) => `${k}: ${i}`))
+  return Object.entries(v).filter(([k, x]) => k !== 'info' && Array.isArray(x) && x.length).flatMap(([k, x]) => x.map((i) => `${k}: ${i}`))
     .concat(/SCROLL HORIZONTAL/.test(v.layar ?? '') ? [`scroll horizontal (${v.layar})`] : []);
 };
 
@@ -111,6 +114,17 @@ for (const screen of screens) {
   await send('Page.navigate', { url: screen.url });
   await sleep(wait);
   if (screen.login) { console.log('login:', await run(screen.login)); await sleep(1500); }
+
+  // identitas (favicon, ikon Home Screen, theme-color, manifest) sekali per layar + foto panel pembandingnya
+  if (screen.before) await run(screen.before);
+  const idv = await run(`window.__uiPolishPanel = true; ${identitas}`);
+  const idFound = issues('identitas', idv).map((i) => `[identitas] ${i}`);
+  const idShot = (await send('Page.captureScreenshot', { format: 'png' })).result;
+  writeFileSync(join(out, `${screen.name ? `${screen.name}-` : ''}identitas.png`), Buffer.from(idShot.data, 'base64'));
+  identitasFound.push(...idFound);
+  console.log(`\nidentitas${screen.name ? ` ${screen.name}` : ''}: ${idFound.length ? `${idFound.length} temuan` : 'bersih'}`);
+  idFound.forEach((f) => console.log('  - ' + f));
+  (idv?.info ?? []).forEach((f) => console.log('  · ' + f));
 
   for (const theme of themes) {
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
@@ -149,7 +163,7 @@ ws.close();
 await fetch(`http://127.0.0.1:${PORT}/json/close/${target.id}`).catch(() => {});
 // Windows: chrome.kill() hanya mematikan proses induk, proses anak Chrome tertinggal → matikan seluruh pohon prosesnya
 if (chrome) { if (process.platform === 'win32') spawn('taskkill', ['/pid', String(chrome.pid), '/T', '/F'], { stdio: 'ignore' }); else chrome.kill(); await sleep(800); try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch {} }
-const total = summary.reduce((n, s) => n + s.found.length, 0);
+const total = summary.reduce((n, s) => n + s.found.length, 0) + identitasFound.length;
 console.log('');
 if (screens.length > 1)
   for (const sc of screens) {

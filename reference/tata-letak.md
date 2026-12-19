@@ -174,5 +174,6 @@ Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di
 - **Penempatan di sidebar:** pita kepala **setinggi topbar** dengan garis bawah di y yang sama (menyambung jadi satu kepala), simbol di
   **garis kiri kolom ikon menu**, pusat simbol segaris dengan pusat kotak cari/tombol topbar. Login/auth: lockup yang sama, diperbesar
   proporsional, di atas judul.
-- Wordmark-saja (tanpa simbol) sah untuk app yang sangat minimal; simbol tetap dibuat untuk favicon.
+- Wordmark-saja (tanpa simbol) sah untuk app yang sangat minimal; simbol tetap dibuat untuk favicon — paling mudah dari satu glyph
+  wordmark yang khas (mis. "&" miring), di-ekspor jadi `<path>` (fontTools `SVGPathPen`) supaya tidak bergantung font web.
 - Sebelum memasang: buat **halaman perbandingan 2–3 opsi** (sidebar terang & gelap, favicon 16/32/64, login) dan biarkan user memilih.

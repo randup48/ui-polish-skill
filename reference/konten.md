@@ -35,6 +35,11 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
   `apple-touch-icon.png`, ikon PWA di `manifest` (`theme_color`, `background_color`, `icons`), `<meta name="theme-color">`, `og:image`,
   dan logo/ilustrasi SVG berwarna. Cari nilai lama di seluruh repo (`rg -i '<hex lama>'`, termasuk `public/`) sampai kosong; aset PNG
   dibuat ulang dari SVG-nya. (Pola yang sering terjadi: aksen sudah pindah, favicon/ikon Home Screen masih warna lama berminggu-minggu tanpa ketahuan.)
+- **Arah desain diganti → bentuk ikon ikut diganti, bukan hanya warnanya.** Favicon yang cuma diwarnai ulang tetap membawa arah lama
+  (kasus nyata: arah "bistro klasik" serif + taplak, tapi favicon masih ikon garis cangkir dari arah sebelumnya, hanya diganti merah).
+  Simbol diturunkan dari identitas baru: glyph wordmark (diubah jadi path — font web tidak dimuat di favicon), motif, atau benda dari konsep.
+  Tawarkan 2–3 opsi di tab browser 16px terang/gelap + ikon Home Screen sebelum memasang (`tata-letak.md` › Logo).
+  `apple-touch-icon` 180px tanpa sudut membulat (iOS memotong sendiri) dan tanpa transparansi.
 
 ## Ikon & emoji
 

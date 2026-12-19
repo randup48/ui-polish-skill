@@ -84,7 +84,8 @@ state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat 
 latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
 (`scripts/cek.mjs`) · animasi hanya `opacity`/`transform` + hormati reduced-motion · filter aktif terlihat & tersimpan di URL ·
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
-favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen sekarang (ganti aksen → `rg` hex lama sampai kosong).
+favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
+ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`).
 
 ## Cara kerja umum
 
@@ -190,6 +191,10 @@ atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [-
   storage origin itu; `login` dijalankan sekali dan sesinya dipakai layar berikutnya (urutkan: layar logout dulu); `before` dijalankan di tiap ukuran.
   Screenshot diberi awalan nama layar; ringkasan akhir per layar. Rakit JSON berisi PIN/password dari `process.env` lalu kirim inline — jangan tulis ke file.
 - Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js`, `align.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- Sekali per layar menjalankan `identitas.js`: favicon SVG / apple-touch-icon / theme-color tidak ada, warna berona di favicon/ikon/manifest/theme-color
+  yang tidak ada di palet token `:root` (sisa arah lama), dan favicon berupa ikon garis ala set ikon UI. Panel pembanding (tab terang/gelap,
+  16/32/64px, ikon Home Screen, theme-color, palet, wordmark) disimpan sebagai `<layar>-identitas.png` — **lihat** untuk menilai apakah
+  bentuk & font ikon masih sejalan dengan arah desain; script tidak bisa menilai itu.
 - Sebelum cek, menekan Tab sekali (mode keyboard) supaya cek fokus melihat `:focus-visible` seperti pengguna keyboard.
 - Menyalakan Chrome headless sendiri (profil sementara) bila port 9333 belum terbuka, dan mematikannya lagi. Tema lewat `localStorage[THEME_KEY]`
   + `prefers-color-scheme`; ukuran ≤ 820px memakai emulasi sentuh.

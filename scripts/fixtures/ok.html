@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uji: pola wajar</title>
+<!-- identitas: favicon, ikon Home Screen, dan theme-color ikut aksen --accent -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 23 16 8l7 15h-4l-3-7-3 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 23 16 8l7 15h-4l-3-7-3 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1d4ed8">
 <!-- Halaman berisi pola yang BENAR. Semua script cek harus bersih di sini (tanpa temuan). -->
 <style>
+  :root { --accent: #1d4ed8; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f1f1f; background: #fff; }
   :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
