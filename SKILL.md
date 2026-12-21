@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", pilih/ganti font atau font terasa kaku/template, bikin/ganti favicon, ikon app, atau logo, cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", pilih/ganti font atau font terasa kaku/template, bikin/ganti favicon, ikon app, atau logo, bikin palet warna, tanya filosofi/arti logo atau warna, cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -73,6 +73,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [ekspresif.md](reference/ekspresif.md) | app santai/tidak serius: tingkat ekspresi (tenang/santai/ekspresif), zona ekspresif vs zona kerja, latar berlapis (mesh OKLCH, grain, titik/grid, motif dari konsep app), font display & teknik penempatan judul, bahasa bentuk (lembut/stiker/kertas), **metafora benda nyata** (app = benda di atas permukaan, mis. lembar menu di atas taplak; metafora dibawa struktur), tes kesan 3 detik | app hiburan/hobi/komunitas/iseng, layar terasa hampa/kaku, landing & state kosong |
 | [font.md](reference/font.md) | memilih font yang punya rasa: kenapa terasa kaku, pelajaran dari app nyata (Duolingo, Discord, Spotify, Headspace, Mailchimp, Gumroad), membaca rasa dari bentuk huruf, katalog 9 rasa (font gratis terverifikasi), menghidupkan font yang sama, spesimen teks asli (`scripts/font-spesimen.mjs`), memuat, tempat mencari sendiri | memilih/mengganti font, app santai terasa kaku/template, mode `direction` |
+| [identitas.md](reference/identitas.md) | logo & palet yang punya filosofi: arti tiap bagian, 3 arah logo, 3 arah palet dari acuan nyata (Sanzo Wada, benda konsep, app sejenis), papan Logo/Filosofi/Palet, cek bentuk tidak bersentuhan | membuat/mengganti logo, simbol, atau palet; ditanya arti logo/warna |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
@@ -86,7 +87,8 @@ latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320�
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
 favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
 ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`) ·
-**ikon/favicon/logo SELALU dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik) · sebelum dipasang: lisensi font dicek (otomatis di `ikon.py`)
+**ikon/favicon/logo default-nya dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik); user minta simbol → digambar dari konsep (`identitas.md`) ·
+**logo & palet selalu ditawarkan bersama filosofinya**: arti tiap bentuk dan asal tiap warna, dari tawaran pertama (`identitas.md`) · sebelum dipasang: lisensi font dicek (otomatis di `ikon.py`)
 dan kemiripan merek dicek di WIPO Global Brand Database (unggah gambar) + PDKI (nama & logo), hasilnya dilaporkan.
 
 ## Cara kerja umum
@@ -113,7 +115,7 @@ dan kemiripan merek dicek di WIPO Global Brand Database (unggah gambar) + PDKI (
 ### direction — tentukan atau cek arah desain
 - App baru / belum punya gaya: jalankan Langkah 0 penuh, usulkan 2–3 arah berbeda (masing-masing: kartu arah desain + contoh token
   warna/font/radius/kepadatan, termasuk palet gelap yang diturunkan dari aksen dan keputusan emoji), user memilih, lalu terapkan sebagai token
-  (tanpa menambah komponen).
+  (tanpa menambah komponen). Ikut mengganti logo atau palet → ikuti `identitas.md` (filosofi, papan Logo/Filosofi/Palet).
 - App lama: cek apakah UI sekarang **cocok dengan tujuannya** (lihat tabel di reference). Laporkan ketidakcocokan (mis. app finansial
   terasa main-main, app baca terlalu padat, app hiburan terasa seperti form kantor) dan usulkan penyesuaian token — tanya sebelum mengubah.
 
