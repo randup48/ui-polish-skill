@@ -1,5 +1,7 @@
 # Warna: palet OKLCH, gradient, border, bayangan & mode gelap
 
+Belum punya warna atau mau ganti? Pilih dulu lewat [palet.md](palet.md); file ini soal memakainya.
+
 ## Palet
 - **Semua warna di OKLCH** (`oklch(L C H)`): L = terang, C = kepekatan, H = hue → skala rata & mudah diturunkan. Hex hanya sebagai fallback.
 - **Satu hue per keluarga warna:** semua shade satu keluarga (50…950, permukaan, border, teks) memakai **H yang sama** — hanya L & C yang berubah.

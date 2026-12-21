@@ -27,6 +27,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/ekspresif.md` — app santai: tingkat ekspresi, latar berlapis, font display & penempatan judul, tanpa merusak navigasi
 - `reference/font.md` — memilih font yang punya rasa: membaca bentuk huruf, katalog 9 rasa (gratis), pelajaran dari app nyata, tempat mencari
 - `reference/filosofi-logo.md` — simbol logo dari cerita app: menggali cerita, tiga opsi beda ide, satu bentuk utuh (bukan dua objek disatukan), menulis filosofi tiap bagian, uji salah baca
+- `reference/palet.md` — memilih palet: cari & ukur referensi, tiga arah beda alasan, riset, klise yang dihindari (+ `palet-catatan.md`, catatan keputusan)
 - `reference/warna.md` — palet OKLCH, gradient, border & bayangan, mode gelap
 - `scripts/cek.mjs` — cek satu halaman atau beberapa layar (`--screens`: login, utama, kosong, error …) di semua ukuran × tema sekaligus (menjalankan script cek di bawah + screenshot)
 - `scripts/a11y.js` — cek kontras, target klik, ukuran font/input, dan fokus keyboard
@@ -37,6 +38,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/font-spesimen.mjs` — halaman pembanding 2–3 arah font dengan teks asli app (terang & gelap)
 - `scripts/selftest.mjs` + `scripts/fixtures/` — uji mandiri: tiap cek harus menangkap kesalahan yang disengaja dan bersih di pola wajar
 - `scripts/ikon.py` — ikon app organik dari glyph font identitas (favicon SVG/PNG, simbol polos, ikon Home Screen & PWA) + halaman banding 3 gaya, cek lisensi font & monogram merek terkenal (`pip install fonttools pillow`)
+- `scripts/palet.py` — ukur warna dari gambar, buat token terang/gelap dari aksen, cek kontras/klise/pesaing/buta warna, halaman banding (`ekstrak` butuh `pillow`)
 - `scripts/identitas.js` — cek favicon, apple-touch-icon, manifest, theme-color: ada, ikut palet sekarang, bukan ikon garis stok; panel foto pembanding
 - `scripts/overlap.js` — cek tumpang tindih, elemen keluar layar, teks terpotong, z-index acak
 - `scripts/tab-order.js` — cek urutan Tab, tombol submit, dan `enterkeyhint` di form
