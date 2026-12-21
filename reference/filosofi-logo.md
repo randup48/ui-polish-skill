@@ -31,7 +31,7 @@ Buat 3 opsi yang **ceritanya berbeda**, bukan satu bentuk dengan tiga warna:
 - **Benda khas:** satu benda dari cerita, tanpa huruf. Paling berkarakter, paling berisiko generik.
 
 Aturan bentuk:
-- **Satu bentuk utuh, bukan dua objek yang disatukan** (aturan user, wajib; rinciannya di bawah).
+- **Harmonis, bukan tempelan** (aturan user, wajib): satu bentuk utuh, atau dua bagian yang satu adegan tanpa tumpang tindih. Rinciannya di bawah.
 - **Satu ide per logo.** Dua cerita dalam satu simbol → pilih satu.
 - **Satu ciri pembeda** yang membuat bendanya tidak tertukar dengan ikon stok (mis. bercak di satu kelopak, bukan bunga simetris biasa).
 - **Organik datang dari lengkung dan asimetri kecil**, bukan dari gradasi atau tekstur. Panjang/lebar elemen berulang dibedakan sedikit.
@@ -39,34 +39,45 @@ Aturan bentuk:
 - Grid boleh membantu; keputusan akhir dari mata (bagian lengkung/lancip sering perlu sedikit melewati garis).
 - Gambar dengan path bersih (sedikit titik), bukan hasil trace.
 
-### Satu bentuk utuh (seamless)
+### Harmonis, bukan tempelan
 
-User menolak logo yang terlihat seperti dua benda digabung: pin + garis, pin + gagang cangkir, garpu + jalan. Terasa janggal walau idenya
-masuk akal. Makna kedua harus **muncul dari bentuk yang sama**, bukan dari benda kedua yang ditempel.
+Logo boleh satu bentuk utuh atau **dua bagian yang harmonis**. Yang ditolak user: bagian yang tumpang tindih, atau terlihat seperti dua benda
+ditempel jadi satu (pin + garis, pin + gagang cangkir, garpu + jalan). Aturan ini dilonggarkan user pada 2026-12-21: "klo harmonis ga papa,
+klo tumpang tindih itu seolah kaya di tempel doang ya jangan".
 
-- **Satu garis atau satu siluet.** Paling aman: satu garis yang bisa ditarik tanpa mengangkat pena.
-- **Satu bahasa bentuk.** Tebal garis, ujung, dan kelengkungan sama di semua bagian. Jangan campur bidang padat dengan garis.
-- **Tanpa sambungan yang terlihat.** Arah garis mengalir terus; tidak ada celah pemisah, tumpukan, atau patahan di titik temu.
-- **Menghaluskan sambungan tidak menolong** kalau idenya memang dua benda. Ganti idenya, bukan sudutnya.
-- **Satu warna untuk satu bentuk.** Jangan membedakan bagian dengan warna supaya "ceritanya kebaca".
+**Pilihan pertama: satu garis atau satu siluet.** Makna kedua muncul dari bentuk yang sama. Paling aman, paling mudah diingat.
+
+**Dua bagian boleh, kalau semua ini terpenuhi:**
+- **Satu adegan.** Di dunia nyata keduanya memang bersama (kartu di laci, surat di amplop), dan hubungannya itulah idenya.
+- **Tidak bertumpuk.** Tidak ada bagian yang menutupi, memotong, atau menyentuh bagian lain tanpa sengaja. Kalau terpisah, celahnya satu
+  ukuran, jelas disengaja, dan ≥ 6% lebar simbol.
+- **Satu bahasa bentuk.** Radius, tebal, ujung, dan jenis lubang sama. Jangan campur bidang padat dengan garis.
+- **Satu susunan.** Sumbu tengah atau tepinya sejajar, dan proporsinya membuat satu siluet, bukan dua ikon berdampingan.
+- **Paling banyak dua bagian dan dua warna.** Warna kedua hanya bila punya arti di filosofinya. Versi satu warna tetap terbaca.
 
 | Ditolak | Diterima |
 |---|---|
 | Pin padat ditaruh di atas garis supaya jadi "&" | "&" satu garis yang lengkung atasnya menyempit seperti pin |
 | Garpu yang gagangnya diganti jalan berkelok | Huruf w satu garis yang kedua lengkungnya terbaca mangkuk |
-| Pin peta ditambah gagang cangkir | Huruf e satu garis yang datang, berputar, lalu lanjut |
+| Huruf di dalam wadah yang kakinya menabrak tepi atau garis hias | Kartu yang muncul dari laci: sumbu sama, lubang sama, celah satu ukuran |
 
 Tes sebelum ditunjukkan; gagal satu saja → gambar ulang:
-1. **Tes gunting:** bisakah dipotong jadi dua ikon yang masing-masing sudah punya nama sendiri? Bisa → itu tempelan.
-2. **Tes satu nama:** orang menyebutnya dengan satu kata ("huruf w"), bukan "pin sama cangkir".
-3. **Tes siluet:** diisi satu warna di 32px, tidak ada titik yang terlihat sebagai sambungan.
-4. **Tes jujur:** makna halus boleh dijelaskan sebagai "seperti", tapi jangan mengklaim semua orang langsung melihatnya.
+1. **Tes tabrak:** foto simbol ≥ 200px. Tidak ada tepi yang bersentuhan atau tertutup tanpa sengaja, termasuk di dalam wadah ikon app.
+2. **Tes gunting:** kalau dipotong jadi dua, apakah idenya hilang? Hilang → harmonis. Dua-duanya tetap ikon biasa dan tidak ada yang hilang → tempelan.
+3. **Tes satu nama:** disebut dengan satu frasa ("huruf w", "kartu di laci"), bukan daftar benda ("pin sama cangkir").
+4. **Tes siluet:** diisi satu warna di 32px, masih terbaca sebagai satu simbol.
+5. **Tes salah lihat:** tutup namanya, mirip apa? Mobil, mahkota, burger → gambar ulang.
+6. **Tes jujur:** makna halus boleh dijelaskan sebagai "seperti", tapi jangan mengklaim semua orang langsung melihatnya.
 
-Pengecualian: pola berulang dari satu bentuk yang sama (mis. kelopak bunga) boleh terpisah, asal terbaca sebagai satu benda.
+Menghaluskan sambungan tidak menolong kalau idenya memang dua benda yang tidak berhubungan. Ganti idenya, bukan sudutnya.
+Logo dua bagian yang ditawarkan → sebutkan bahwa ini dua bagian dan kenapa tetap harmonis, supaya user memilih dengan sadar.
+
+**Wordmark:** hurufnya juga tidak saling menempel (serif tebal sering perlu `letter-spacing` positif), dan simbol huruf tidak dipasang di
+sebelah nama yang diawali huruf yang sama ("K" + "Kliping" = dobel).
 
 ## 3. Tulis filosofinya
 
-Satu kalimat inti, lalu 3–4 bagian (bagian = ruas dari satu bentuk yang sama, bukan benda terpisah). Tiap bagian menyebut **asal** dan **kerjanya**:
+Satu kalimat inti, lalu 3–4 bagian (bagian = ruas dari satu bentuk, atau dua bagian yang harmonis beserta hubungannya). Tiap bagian menyebut **asal** dan **kerjanya**:
 
 ```
 Inti    : <satu kalimat: apa yang terlihat dan apa artinya>
