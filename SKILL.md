@@ -73,6 +73,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [ekspresif.md](reference/ekspresif.md) | app santai/tidak serius: tingkat ekspresi (tenang/santai/ekspresif), zona ekspresif vs zona kerja, latar berlapis (mesh OKLCH, grain, titik/grid, motif dari konsep app), font display & teknik penempatan judul, bahasa bentuk (lembut/stiker/kertas), **metafora benda nyata** (app = benda di atas permukaan, mis. lembar menu di atas taplak; metafora dibawa struktur), tes kesan 3 detik | app hiburan/hobi/komunitas/iseng, layar terasa hampa/kaku, landing & state kosong |
 | [font.md](reference/font.md) | memilih font yang punya rasa: kenapa terasa kaku, pelajaran dari app nyata (Duolingo, Discord, Spotify, Headspace, Mailchimp, Gumroad), membaca rasa dari bentuk huruf, katalog 9 rasa (font gratis terverifikasi), menghidupkan font yang sama, spesimen teks asli (`scripts/font-spesimen.mjs`), memuat, tempat mencari sendiri | memilih/mengganti font, app santai terasa kaku/template, mode `direction` |
+| [filosofi-logo.md](reference/filosofi-logo.md) | memilih jalur glyph font vs **simbol dari cerita app**, menggali cerita (nama, asal, fungsi, logo lama), 3 opsi yang berbeda ide, **menulis filosofi tiap bagian** + tes tukar, menguji salah baca | membuat/mengganti logo, "kenapa logonya begini?" |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
@@ -86,7 +87,7 @@ latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320�
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
 favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
 ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`) ·
-**ikon/favicon/logo SELALU dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik) · sebelum dipasang: lisensi font dicek (otomatis di `ikon.py`)
+**ikon/favicon/logo dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik), **atau simbol dari cerita app bila font-nya netral** (`filosofi-logo.md`) · tiap opsi logo disertai filosofinya · sebelum dipasang: lisensi font dicek (otomatis di `ikon.py`)
 dan kemiripan merek dicek di WIPO Global Brand Database (unggah gambar) + PDKI (nama & logo), hasilnya dilaporkan.
 
 ## Cara kerja umum

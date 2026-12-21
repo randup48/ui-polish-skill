@@ -177,7 +177,10 @@ Tidak boleh ada elemen yang menutupi, memotong, atau menabrak elemen lain — di
 - Wordmark-saja (tanpa simbol) sah untuk app yang sangat minimal; simbol tetap dibuat untuk favicon.
 - Sebelum memasang: buat **halaman perbandingan 2–3 opsi** (sidebar terang & gelap, favicon 16/32/64, login) dan biarkan user memilih.
 
-### Ikon organik dari font identitas (default, selalu)
+### Ikon organik dari font identitas (default)
+Font identitas netral (Inter, Roboto, font sistem) atau nama/asal app punya cerita kuat → pakai jalur **simbol dari cerita** di
+[filosofi-logo.md](filosofi-logo.md). Di jalur mana pun, tiap opsi disertai filosofinya. Selain itu:
+
 Setiap kali membuat app baru, mengganti arah desain, atau menyentuh favicon/ikon app/logo: **ikon dibuat dari glyph font identitas app**
 lewat `scripts/ikon.py`, bukan ikon set UI dan bukan digambar ulang dengan path asal-asalan. User memilih cara ini (2026-12-19): hasilnya
 terasa satu keluarga dengan wordmark ("organik"), bukan tempelan.

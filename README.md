@@ -26,6 +26,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/gerak.md` — tingkat gerak per app, easing & durasi, prinsip animasi, katalog transisi
 - `reference/ekspresif.md` — app santai: tingkat ekspresi, latar berlapis, font display & penempatan judul, tanpa merusak navigasi
 - `reference/font.md` — memilih font yang punya rasa: membaca bentuk huruf, katalog 9 rasa (gratis), pelajaran dari app nyata, tempat mencari
+- `reference/filosofi-logo.md` — simbol logo dari cerita app: menggali cerita, tiga opsi beda ide, menulis filosofi tiap bagian, uji salah baca
 - `reference/warna.md` — palet OKLCH, gradient, border & bayangan, mode gelap
 - `scripts/cek.mjs` — cek satu halaman atau beberapa layar (`--screens`: login, utama, kosong, error …) di semua ukuran × tema sekaligus (menjalankan script cek di bawah + screenshot)
 - `scripts/a11y.js` — cek kontras, target klik, ukuran font/input, dan fokus keyboard
