@@ -29,6 +29,9 @@ Kumpulkan **minimal 3 referensi dari minimal 2 jenis** untuk app ini, lalu ukur.
 - Ukur gambar: `python scripts/palet.py ekstrak foto.jpg` → warna dominan, warna paling berona, dan porsinya.
 - Tiap referensi dicatat satu baris: *sumber · yang dipinjam · yang tidak*. **Pinjam hubungannya** (gelap-terang, porsi, jarak hue), bukan
   menyalin palet satu merek utuh.
+- **Cek arti warna di negara penggunanya** bila alasannya dari rambu, seragam, atau simbol. Contoh nyata: kuning dipilih karena papan arah
+  bandara, padahal di jalan Indonesia kuning berarti peringatan dan petunjuk arah berwarna hijau (Permenhub PM 13/2014).
+- Warna merek pesaing diambil dari sumber yang bisa dicek (paket npm `simple-icons`, panduan merek), bukan ingatan.
 - Klaim soal alasan sebuah merek memilih warna harus dari sumber yang dibaca saat itu. Tidak ketemu → jangan ditulis.
 - Baca [palet-catatan.md](palet-catatan.md) dulu: pelajaran dari app sebelumnya dan selera user.
 
