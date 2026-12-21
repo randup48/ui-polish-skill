@@ -15,9 +15,10 @@ Ragu → buat satu contoh dari tiap jalur dan bandingkan di 16px.
 ## 1. Gali cerita sebelum menggambar
 
 Isi yang ada saja, dari README, landing page, dan jawaban user. Jangan mengarang asal-usul.
+- **Fungsi (selalu yang pertama):** app ini membantu melakukan apa? Orang yang melihat logonya harus bisa mengaitkannya dengan produk,
+  bukan cuma dengan pembuat atau kotanya.
 - **Nama:** arti katanya, bahasa asalnya, bunyi atau huruf pertamanya.
-- **Tempat/asal:** alam, tumbuhan, bangunan, atau benda khas di sana.
-- **Fungsi:** app ini membantu melakukan apa? Benda apa yang mengerjakan hal serupa?
+- **Tempat/asal:** alam, tumbuhan, bangunan, atau benda khas di sana. Bumbu saja; jangan jadi satu-satunya cerita.
 - **Warisan:** apa dari logo lama yang sudah dikenali pengguna (bentuk, titik, warna)?
 
 Arti kata dan fakta tempat/tumbuhan dicek lewat sumber, bukan ingatan. Yang belum pasti ditandai belum pasti.
@@ -30,22 +31,47 @@ Buat 3 opsi yang **ceritanya berbeda**, bukan satu bentuk dengan tiga warna:
 - **Benda khas:** satu benda dari cerita, tanpa huruf. Paling berkarakter, paling berisiko generik.
 
 Aturan bentuk:
+- **Satu bentuk utuh, bukan dua objek yang disatukan** (aturan user, wajib; rinciannya di bawah).
 - **Satu ide per logo.** Dua cerita dalam satu simbol → pilih satu.
 - **Satu ciri pembeda** yang membuat bendanya tidak tertukar dengan ikon stok (mis. bercak di satu kelopak, bukan bunga simetris biasa).
 - **Organik datang dari lengkung dan asimetri kecil**, bukan dari gradasi atau tekstur. Panjang/lebar elemen berulang dibedakan sedikit.
-- **Mulai dari satu warna.** Celah antarbagian harus cukup untuk memisahkan bentuk tanpa bantuan warna.
+- **Mulai dari satu warna.** Bentuknya harus sudah selesai sebelum warna masuk.
 - Grid boleh membantu; keputusan akhir dari mata (bagian lengkung/lancip sering perlu sedikit melewati garis).
 - Gambar dengan path bersih (sedikit titik), bukan hasil trace.
 
+### Satu bentuk utuh (seamless)
+
+User menolak logo yang terlihat seperti dua benda digabung: pin + garis, pin + gagang cangkir, garpu + jalan. Terasa janggal walau idenya
+masuk akal. Makna kedua harus **muncul dari bentuk yang sama**, bukan dari benda kedua yang ditempel.
+
+- **Satu garis atau satu siluet.** Paling aman: satu garis yang bisa ditarik tanpa mengangkat pena.
+- **Satu bahasa bentuk.** Tebal garis, ujung, dan kelengkungan sama di semua bagian. Jangan campur bidang padat dengan garis.
+- **Tanpa sambungan yang terlihat.** Arah garis mengalir terus; tidak ada celah pemisah, tumpukan, atau patahan di titik temu.
+- **Menghaluskan sambungan tidak menolong** kalau idenya memang dua benda. Ganti idenya, bukan sudutnya.
+- **Satu warna untuk satu bentuk.** Jangan membedakan bagian dengan warna supaya "ceritanya kebaca".
+
+| Ditolak | Diterima |
+|---|---|
+| Pin padat ditaruh di atas garis supaya jadi "&" | "&" satu garis yang lengkung atasnya menyempit seperti pin |
+| Garpu yang gagangnya diganti jalan berkelok | Huruf w satu garis yang kedua lengkungnya terbaca mangkuk |
+| Pin peta ditambah gagang cangkir | Huruf e satu garis yang datang, berputar, lalu lanjut |
+
+Tes sebelum ditunjukkan; gagal satu saja → gambar ulang:
+1. **Tes gunting:** bisakah dipotong jadi dua ikon yang masing-masing sudah punya nama sendiri? Bisa → itu tempelan.
+2. **Tes satu nama:** orang menyebutnya dengan satu kata ("huruf w"), bukan "pin sama cangkir".
+3. **Tes siluet:** diisi satu warna di 32px, tidak ada titik yang terlihat sebagai sambungan.
+4. **Tes jujur:** makna halus boleh dijelaskan sebagai "seperti", tapi jangan mengklaim semua orang langsung melihatnya.
+
+Pengecualian: pola berulang dari satu bentuk yang sama (mis. kelopak bunga) boleh terpisah, asal terbaca sebagai satu benda.
+
 ## 3. Tulis filosofinya
 
-Satu kalimat inti, lalu 3–4 bagian. Tiap bagian menyebut **asal** dan **kerjanya**:
+Satu kalimat inti, lalu 3–4 bagian (bagian = ruas dari satu bentuk yang sama, bukan benda terpisah). Tiap bagian menyebut **asal** dan **kerjanya**:
 
 ```
 Inti    : <satu kalimat: apa yang terlihat dan apa artinya>
 Bentuk  : <dari mana> → <apa yang dikerjakannya, mis. membentuk huruf A>
 Detail  : <dari mana> → <apa yang dikerjakannya, mis. ciri pembeda>
-Celah   : <kenapa ada jarak di sini>
 Warna   : <asal warna> → <kenapa jumlahnya segini>
 Risiko  : <kelemahan yang jujur, mis. detail hilang di 16px>
 ```
@@ -57,10 +83,10 @@ Risiko  : <kelemahan yang jujur, mis. detail hilang di 16px>
 - **Tes tukar:** ganti nama app di kalimat itu dengan app lain. Masih masuk akal? Berarti terlalu umum, tulis ulang.
 - **Tes tutup:** tutup teksnya. Orang tidak harus menebak ceritanya, tapi bentuknya harus tetap jelas dan enak dilihat.
 
-Contoh (browser dari kota di tepi rawa):
-> **Inti:** satu huruf a, dengan rawa di dalamnya. **Riak air:** dasar lubang huruf bergelombang seperti muka air, jadi pembeda dari "a" biasa.
-> **Mangkuk lebar:** nama kotanya mengandung kata "luas". **Warna:** hijau air rawa dan krem; simbolnya satu warna saja supaya bisa dipakai
-> di mana pun. **Risiko:** daya beda bertumpu pada riak, jadi jangan diperhalus.
+Contoh (app pencari tempat makan yang bisa dicapai jalan kaki):
+> **Inti:** jalan yang mampir dan jadi huruf e. **Datang:** garisnya masuk dari kiri, seperti orang yang berjalan mencari tempat.
+> **Mampir:** lalu berputar mengelilingi satu tempat, dan putaran itu membentuk e. **Lanjut:** ujungnya terbuka ke tempat berikutnya.
+> **Warna:** satu, dari aksen app. **Risiko:** tanpa penjelasan, yang terbaca cuma huruf e.
 
 Bukan begini:
 > "Huruf a yang modern melambangkan inovasi dan semangat tanpa batas."
