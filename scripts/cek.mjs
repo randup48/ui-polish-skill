@@ -1,5 +1,5 @@
 // Cek otomatis halaman/layar di semua ukuran layar & tema, sekali jalan. Tanpa dependency (Node ≥ 18 + Chrome).
-// Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
+// Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js, aksen.js (porsi latar pekat) di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
 // identitas.js (favicon, apple-touch-icon, theme-color, manifest) sekali per layar + foto panel `<layar>-identitas.png`.
 //
 // node scripts/cek.mjs <url-lengkap-halaman> [opsi]          mis. http://localhost:3000/halaman
@@ -56,7 +56,7 @@ if (screensArg) {
   process.exit(1);
 }
 const here = dirname(fileURLToPath(import.meta.url));
-const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center', 'a11y', 'align'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
+const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center', 'a11y', 'align', 'aksen'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
 const identitas = readFileSync(join(here, 'identitas.js'), 'utf8');
 const identitasFound = [];
 const PORT = Number(process.env.CDP_PORT ?? 9333);
@@ -146,7 +146,12 @@ for (const screen of screens) {
       for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       const name = `${screen.name ? `${screen.name}-` : ''}${w}x${h}-${theme}`;
       const found = [];
-      for (const [n, js] of Object.entries(checks)) found.push(...issues(n, await run(js)).map((i) => `[${n}] ${i}`));
+      const notes = [];
+      for (const [n, js] of Object.entries(checks)) {
+        const v = await run(js);
+        found.push(...issues(n, v).map((i) => `[${n}] ${i}`));
+        if (n === 'aksen') notes.push(...(v?.info ?? []).map((i) => `[${n}] ${i}`));
+      }
       const { result } = await send('Page.captureScreenshot', { format: 'png' });
       writeFileSync(join(out, `${name}.png`), Buffer.from(result.data, 'base64'));
       const prev = summary.find((s) => s.screen === screen.name && s.size === `${w}x${h}` && s.theme !== theme);
@@ -155,6 +160,7 @@ for (const screen of screens) {
       summary.push({ name, found, screen: screen.name, size: `${w}x${h}`, theme, shot: result.data });
       console.log(`\n${name}: ${found.length ? `${found.length} temuan` : 'bersih'}`);
       found.forEach((f) => console.log('  - ' + f));
+      notes.forEach((f) => console.log('  · ' + f));
     }
   }
 }

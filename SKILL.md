@@ -83,7 +83,7 @@ hover & tekan tiap jenis tombol di hue yang sama (tanpa campur hitam) · merah b
 batas jumlah/kuota diberi tahu sebelum tercapai & aksi yang melanggar dinonaktifkan dengan alasan terlihat ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
 state kosong/gagal ada · Tab/Enter field → field → submit · validasi saat blur dengan pesan spesifik · angka/tanggal lewat satu helper locale ·
-latar gelap berona aksen · kontras ≥ 4.5:1 · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
+latar gelap berona aksen · kontras ≥ 4.5:1 · **warna merek untuk menandai, bukan latar bidang luas** (sidebar/header/banner netral berona; `aksen.js` lewat `cek.mjs`: latar pekat ≤ 15% layar, satu bidang < 8%) · tanpa scroll horizontal di 320–2560px · tidak ada yang tertutup/terpotong/menabrak
 (`scripts/cek.mjs`) · animasi hanya `opacity`/`transform` + hormati reduced-motion · filter aktif terlihat & tersimpan di URL ·
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
 favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
@@ -194,7 +194,10 @@ atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [-
   {"name":"kosong","url":"…?tampil=saved"}, {"name":"error","url":"…","before":"<js memaksa fetch gagal>"}]`. `logout` menghapus cookie +
   storage origin itu; `login` dijalankan sekali dan sesinya dipakai layar berikutnya (urutkan: layar logout dulu); `before` dijalankan di tiap ukuran.
   Screenshot diberi awalan nama layar; ringkasan akhir per layar. Rakit JSON berisi PIN/password dari `process.env` lalu kirim inline — jangan tulis ke file.
-- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js`, `align.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js`, `align.js`, `aksen.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- `aksen.js` mengukur latar pekat (chroma OKLCH ≥ 0,06; gambar/foto tidak dihitung): **bidangPekat** bila total > 15% layar, **bidangLuas** bila satu elemen ≥ 8%.
+  Persentasenya selalu dicetak (`· [aksen] latar pekat …`). Kontras lolos tidak berarti porsi warna benar: ini yang menangkapnya. Halaman hero/landing yang
+  memang berwarna: naikkan batas lewat `--before 'window.__aksenMax=0.25;window.__aksenBidang=0.2'` dan tulis alasannya di laporan.
 - Sekali per layar menjalankan `identitas.js`: favicon SVG / apple-touch-icon / theme-color tidak ada, warna berona di favicon/ikon/manifest/theme-color
   yang tidak ada di palet token `:root` (sisa arah lama), dan favicon berupa ikon garis ala set ikon UI. Panel pembanding (tab terang/gelap,
   16/32/64px, ikon Home Screen, theme-color, palet, wordmark) disimpan sebagai `<layar>-identitas.png` — **lihat** untuk menilai apakah

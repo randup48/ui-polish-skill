@@ -14,6 +14,7 @@ const SIZES = ['390x844', '1366x768'];
 const EXPECT = {
   ok: { bersih: true },
   'align-salah': { '*': ['[align] kiri', '[align] kananBergerigi', '[align] garisDasar', '[align] tengahVertikal', '[a11y] targetKecil', '[a11y] fontTipis', '[overlap] tombolDuaBaris'] },
+  'aksen-pekat': { '*': ['[aksen] bidangLuas: aside'], '390x844': ['[aksen] bidangLuas: aside', '[aksen] bidangPekat'] },
   menggantung: { '390x844': ['[align] menggantung: isi layar'], '1366x768': ['[align] menggantung: isi layar', '[align] menggantung: main'] },
 };
 // identitas.js (sekali per layar): favicon, ikon Home Screen, theme-color

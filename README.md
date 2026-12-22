@@ -34,6 +34,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `scripts/contrast.mjs` — hitung kontras WCAG
 - `scripts/shot.mjs` — screenshot lewat Chrome headless (CDP), tanpa dependency
 - `scripts/icon-center.js` — cek ikon tepat di tengah tombol
+- `scripts/aksen.js` — cek porsi warna: latar berwarna pekat tidak boleh menutup bidang luas (sidebar/header hijau penuh dsb.), gambar konten tidak dihitung
 - `scripts/align.js` — cek garis kiri bersama, tepi kanan baris chip, garis dasar teks sebaris, tombol absolut sejajar tengah, dan isi yang menggantung
 - `scripts/font-spesimen.mjs` — halaman pembanding 2–3 arah font dengan teks asli app (terang & gelap)
 - `scripts/selftest.mjs` + `scripts/fixtures/` — uji mandiri: tiap cek harus menangkap kesalahan yang disengaja dan bersih di pola wajar

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji aksen: sidebar berwarna merek</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #15201c; background: #f3f5f2; display: flex; min-height: 100vh; }
+  aside { width: 260px; flex: none; background: #004f46; color: #fff; padding: 24px 16px; box-sizing: border-box; }
+  aside a { display: block; color: #fff; padding: 12px; text-decoration: none; }
+  main { flex: 1; padding: 24px; }
+  @media (max-width: 600px) { body { flex-direction: column; } aside { width: auto; min-height: 30vh; } }
+</style>
+</head>
+<body>
+<!-- Sengaja salah: warna merek jadi latar sidebar penuh. aksen.js harus menandai bidangLuas (dan bidangPekat di layar kecil). -->
+<aside><nav aria-label="Menu"><a href="#a">Semua link</a><a href="#b">Favorit</a><a href="#c">Folder</a></nav></aside>
+<main><h1>Semua link</h1><p>Isi halaman yang tenang. Warna merek seharusnya cukup di tombol dan menu aktif.</p></main>
+</body>
+</html>

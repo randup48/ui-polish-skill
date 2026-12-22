@@ -54,7 +54,9 @@ status tertukar bagi buta warna, aksen terlalu terang untuk ikon. Lalu lihat `ba
 2. **Tes logo ditutup:** masih terasa app ini, atau bisa jadi app siapa saja?
 3. **Tes tukar:** alasannya masih cocok kalau nama app diganti pesaing? Berarti terlalu umum.
 4. **Tes layar asli:** dengan konten asli (foto, tabel, daftar panjang), aksen tetap hal yang paling dulu terlihat.
-5. **Tes lama:** untuk app yang dipakai berjam-jam, bidang luas tidak boleh pekat.
+5. **Tes lama:** untuk app yang dipakai berjam-jam, bidang luas tidak boleh pekat. Setelah palet dipasang, `aksen.js` (otomatis di `cek.mjs`)
+   mengukurnya: latar pekat ≤ 15% layar, satu bidang < 8%. Kontras tidak mengukur luas: sidebar hijau tua penuh lolos kontras 9,5:1
+   tapi membuat app penuh gambar terasa mentereng. Warna merek = penanda (logo, tombol utama, menu aktif, link, fokus), bukan latar.
 
 ### 5. Tunjukkan, lalu catat
 Tunjukkan ketiganya berdampingan beserta alasan, kelemahan, dan pilihanmu. User yang memutuskan. Setelah itu tambahkan satu baris ke
