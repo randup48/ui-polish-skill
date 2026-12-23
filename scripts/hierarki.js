@@ -8,13 +8,14 @@
 //  fokusKalah    — ada teks yang sama kuat atau lebih kuat dari fokus layar. Fokus = window.__fokus (selector CSS), dari opsi "fokus" cek.mjs.
 //                  Judul halaman (h1) boleh sampai 1,3× fokus; teks lain harus ≤ 0,85×.
 //  itemRamai     — satu kartu/baris daftar punya > 4 hal yang minta perhatian (teks ≥ 600, teks berwarna, tombol berbingkai/berisi).
+//  tombolNgambang — tombol ikon tanpa tulisan di kartu/baris yang tidak punya bingkai atau latar: tidak kelihatan bisa ditekan.
 //  tebalBerlebih — > 45% potongan teks di layar pertama memakai berat ≥ 600: kalau semua tebal, tidak ada yang tebal.
 //  tintaRata     — > 75% huruf di layar memakai tinta paling pekat: tidak ada yang mundur. Paragraf bacaan (≥ 80 huruf) tidak dihitung.
 //  abuKembar     — dua warna teks netral yang bedanya nyaris tak terlihat (selisih L 0,015–0,07): gabung, atau jauhkan.
 // Hasilnya kandidat: cocokkan dengan foto `<layar>-picing.png` (layar yang diburamkan).
 (() => {
   const vw = innerWidth, vh = innerHeight;
-  const out = { fokusKalah: [], itemRamai: [], tebalBerlebih: [], tintaRata: [], abuKembar: [], info: [] };
+  const out = { fokusKalah: [], itemRamai: [], tombolNgambang: [], tebalBerlebih: [], tintaRata: [], abuKembar: [], info: [] };
   const cs = (el) => getComputedStyle(el);
   const ctx = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
   const memo = new Map();
@@ -55,8 +56,10 @@
   const framed = (el) => {
     const s = cs(el), b = rgba(s.backgroundColor), t = rgba(s.borderTopColor);
     const box = ['Top', 'Right', 'Bottom', 'Left'].every((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none') && t[3] > 0.1;
+    const base = bgOf(el.parentElement ?? el), garis = box ? Math.abs(lab(over(t, base)).L - lab(base).L) : 0; // tipis (< 0,12) = penanda, bukan rebutan perhatian
+    const isi = Math.abs(lab(over(b, base)).L - lab(base).L);
     const fill = b[3] > 0.5 && Math.abs(lab(b).L - lab(bgOf(el.parentElement ?? el)).L) > 0.15;
-    return { box, fill };
+    return { box: garis >= 0.12, fill, tanda: garis > 0.03 || isi > 0.02 || s.boxShadow !== 'none' };
   };
   const name = (e) => `"${e.t.slice(0, 26)}"`;
   const style = (e) => `${Math.round(e.size)}px/${e.w} ${e.hex}`;
@@ -109,7 +112,7 @@
     }
     for (const [k, els] of kids) if (els.length >= 2) groups.set(`${k}|${groups.size}`, els);
   }
-  const seen = new Set();
+  const seen = new Set(), polos = new Set();
   for (const [key, els] of groups) {
     const k = key.split('|')[0];
     if (seen.has(k)) continue;
@@ -130,12 +133,17 @@
       for (const c of it.querySelectorAll(ctrl)) if (shown(c) && !sig.has(c)) { const f = framed(c); if (f.box || f.fill) sig.set(c, c.getAttribute('aria-label') || c.textContent.trim().replace(/\s+/g, ' ')); }
       if (!worst || sig.size > worst.size) worst = sig;
     }
+    for (const it of els) for (const c of it.querySelectorAll('button, [role="button"]')) {
+      const tulisan = /[\p{L}\p{N}]/u.test(c.innerText ?? '');
+      if (!tulisan && shown(c) && c.querySelector('svg, img, i') && !framed(c).tanda) polos.add(c.getAttribute('aria-label') || c.title || 'tanpa nama');
+    }
     if (worst && worst.size > 4) {
       seen.add(k);
-      out.itemRamai.push(`${k}: ${worst.size} hal minta perhatian per item (maks 4) — ${[...worst.values()].map((t) => `"${t.slice(0, 18)}"`).slice(0, 12).join(', ')}. Pilih yang dipakai untuk memutuskan; sisanya berat 400–500, warna redup, tanpa bingkai`);
+      out.itemRamai.push(`${k}: ${worst.size} hal minta perhatian per item (maks 4) — ${[...worst.values()].map((t) => `"${t.slice(0, 18)}"`).slice(0, 12).join(', ')}. Pilih yang dipakai untuk memutuskan; sisanya berat 400–500, warna redup, bingkai paling tipis`);
     }
   }
   out.itemRamai = out.itemRamai.slice(0, 3);
+  if (polos.size) out.tombolNgambang.push(`tombol ikon tanpa tulisan, bingkai, atau latar: ${[...polos].slice(0, 6).map((t) => `"${t}"`).join(', ')} — beri bingkai/latar tipis atau tampilkan tulisannya (hierarki.md › Tombol yang diredupkan)`);
 
   if (items.length >= 12) {
     // --- tebal di mana-mana

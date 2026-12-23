@@ -52,6 +52,17 @@ Skill pasangan: **product-design** (kenapa & struktur) · [identitas-brand](http
 8. **Mode gelap memakai latar shade gelap dari hue aksen app dengan chroma sangat rendah** (hampir netral, rona tipis) — bukan hitam/abu
    mati, tapi juga bukan latar berwarna yang membuat aksen tenggelam. Detail di `warna.md`.
 
+### Putuskan bareng user (semua mode)
+Perubahan yang terlihat user dan **tidak ia minta dengan jelas** = keputusan, bukan detail teknis. Jangan dieksekusi diam-diam.
+1. **Kenali.** Termasuk keputusan: menghilangkan bingkai/latar/label/warna tombol, menyembunyikan atau memindah elemen, mengganti bentuk komponen, mengecilkan
+   wordmark, mengubah status warna. Persetujuan umum ("rapikan", "gas") tidak mencakup efek samping yang belum disebut.
+2. **Cari referensi dulu**, minimal dua yang tidak saling mengutip: panduan resmi (WCAG, Material, Apple HIG), riset (mis. NN/g), atau produk acuan di `bedah.md`.
+   Buka sumbernya, jangan mengandalkan ingatan. Cari juga yang **membantah** pilihanmu, dan cek apakah konteksnya sama (HP/desktop, ada hover/tidak,
+   ada label/tidak). Tidak ketemu → katakan itu pendapat, bukan aturan.
+3. **Tunjukkan & tanya:** apa yang berubah, alasan + referensi, **apa ruginya**, dan 2–3 opsi sebagai foto di layar asli (HP dan desktop) dengan satu rekomendasi. Tunggu jawaban.
+4. **Boleh langsung:** yang diminta jelas, dan bug yang hanya punya satu jawaban benar (kontras gagal, meleset, tertutup, terpotong).
+5. **Tidak bisa bertanya** (sesi tanpa user): pilih yang paling mudah dibatalkan, jangan hilangkan penanda, tulis di bagian atas laporan sebagai "Keputusan yang gua ambil".
+
 ### Jangan overengineer UI (semua mode)
 Perbaikan paling sering justru **mengurangi**. Sebelum mengubah, tanya: "apakah ini menyelesaikan masalah nyata yang dilihat user?"
 - Kecil soal **jumlah kode**, bukan soal hasil: perubahan hierarki harus langsung terlihat di foto sebelum/sesudah (`hierarki.md`).
@@ -162,7 +173,7 @@ Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gaga
 
 ### hierarki — arahkan mata ke isi yang dicari
 Jalankan langkah kerja di [hierarki.md](reference/hierarki.md): tulis urutan baca → ukur (`cek.mjs --fokus`) → beri peran → **redupkan sekitar dulu**,
-baru kuatkan fokus → bukti foto sebelum/sesudah + picing. Hanya ukuran, berat, tinta, bingkai, dan jarak; tanpa ganti font, hue, struktur, atau fungsi.
+baru kuatkan fokus → bukti foto sebelum/sesudah + picing. Meredupkan tombol = keputusan: ikuti *Putuskan bareng user*. Hanya ukuran, berat, tinta, bingkai, dan jarak; tanpa ganti font, hue, struktur, atau fungsi.
 Wordmark/logo perlu dikecilkan → tunjukkan fotonya dan tanya dulu.
 
 ### polish — perbaiki detail
@@ -209,7 +220,7 @@ atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [-
   Persentasenya selalu dicetak (`· [aksen] latar pekat …`). Kontras lolos tidak berarti porsi warna benar: ini yang menangkapnya. Halaman hero/landing yang
   memang berwarna: naikkan batas lewat `--before 'window.__aksenMax=0.25;window.__aksenBidang=0.2'` dan tulis alasannya di laporan.
 - `hierarki.js` memperkirakan urutan mata (ukuran × berat × jarak terang-gelap): **fokusKalah**, **itemRamai** (> 4 hal minta perhatian per item),
-  **tebalBerlebih**, **tintaRata**, **abuKembar**. **Selalu isi `fokus`** (`--fokus '.item h3'` atau `"fokus"` per layar di `--screens`); tanpa itu
+  **tombolNgambang** (tombol ikon tanpa tulisan, bingkai, atau latar), **tebalBerlebih**, **tintaRata**, **abuKembar**. **Selalu isi `fokus`** (`--fokus '.item h3'` atau `"fokus"` per layar di `--screens`); tanpa itu
   cek terpentingnya tidak jalan. `cek.mjs` juga menyimpan `<layar>-picing.png` (diburamkan) — **lihat**.
 - Sekali per layar menjalankan `identitas.js`: favicon SVG / apple-touch-icon / theme-color tidak ada, warna berona di favicon/ikon/manifest/theme-color
   yang tidak ada di palet token `:root` (sisa arah lama), dan favicon berupa ikon garis ala set ikon UI. Panel pembanding (tab terang/gelap,

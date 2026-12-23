@@ -15,7 +15,7 @@ const EXPECT = {
   ok: { bersih: true },
   'align-salah': { '*': ['[align] kiri', '[align] kananBergerigi', '[align] garisDasar', '[align] tengahVertikal', '[a11y] targetKecil', '[a11y] fontTipis', '[overlap] tombolDuaBaris'] },
   'aksen-pekat': { '*': ['[aksen] bidangLuas: aside'], '390x844': ['[aksen] bidangLuas: aside', '[aksen] bidangPekat'] },
-  'hierarki-salah': { '*': ['[hierarki] fokusKalah', '[hierarki] itemRamai: li.item', '[hierarki] tebalBerlebih', '[hierarki] tintaRata', '[hierarki] abuKembar'] },
+  'hierarki-salah': { '*': ['[hierarki] fokusKalah', '[hierarki] itemRamai: li.item', '[hierarki] tombolNgambang', '[hierarki] tebalBerlebih', '[hierarki] tintaRata', '[hierarki] abuKembar'] },
   'hierarki-ok': { tanpa: '[hierarki]' }, // isi sama dengan hierarki-salah; hanya cek hierarki yang harus bersih
   menggantung: { '390x844': ['[align] menggantung: isi layar'], '1366x768': ['[align] menggantung: isi layar', '[align] menggantung: main'] },
 };
