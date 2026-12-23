@@ -15,8 +15,11 @@ const EXPECT = {
   ok: { bersih: true },
   'align-salah': { '*': ['[align] kiri', '[align] kananBergerigi', '[align] garisDasar', '[align] tengahVertikal', '[a11y] targetKecil', '[a11y] fontTipis', '[overlap] tombolDuaBaris'] },
   'aksen-pekat': { '*': ['[aksen] bidangLuas: aside'], '390x844': ['[aksen] bidangLuas: aside', '[aksen] bidangPekat'] },
+  'hierarki-salah': { '*': ['[hierarki] fokusKalah', '[hierarki] itemRamai: li.item', '[hierarki] tebalBerlebih', '[hierarki] tintaRata', '[hierarki] abuKembar'] },
+  'hierarki-ok': { tanpa: '[hierarki]' }, // isi sama dengan hierarki-salah; hanya cek hierarki yang harus bersih
   menggantung: { '390x844': ['[align] menggantung: isi layar'], '1366x768': ['[align] menggantung: isi layar', '[align] menggantung: main'] },
 };
+const FOKUS = { 'hierarki-salah': '.item h2', 'hierarki-ok': '.item h2' };
 // identitas.js (sekali per layar): favicon, ikon Home Screen, theme-color
 const EXPECT_IDENTITAS = {
   ok: [],
@@ -24,7 +27,7 @@ const EXPECT_IDENTITAS = {
 };
 
 // Fixture dibuka sebagai file:// (statis, tanpa server) — juga lolos di Chrome yang URL http lokalnya diblokir kebijakan organisasi.
-const screens = Object.keys(EXPECT).map((name) => ({ name, url: pathToFileURL(join(root, `${name}.html`)).href }));
+const screens = Object.keys(EXPECT).map((name) => ({ name, fokus: FOKUS[name], url: pathToFileURL(join(root, `${name}.html`)).href }));
 const output = await new Promise((resolve) => {
   let buf = '';
   const p = spawn(process.execPath, [join(here, 'cek.mjs'), '--screens', JSON.stringify(screens), '--theme', 'light',
@@ -54,6 +57,12 @@ for (const [name, exp] of Object.entries(EXPECT)) {
     if (exp.bersih) {
       if (got.length) { fail++; console.log(`GAGAL ${name} ${size}: seharusnya bersih, tapi ada ${got.length} temuan (positif palsu):`); got.forEach((g) => console.log('    ' + g)); }
       else console.log(`ok    ${name} ${size}: bersih`);
+      continue;
+    }
+    if (exp.tanpa) {
+      const bad = got.filter((g) => g.startsWith(exp.tanpa));
+      if (bad.length) { fail++; console.log(`GAGAL ${name} ${size}: seharusnya tanpa ${exp.tanpa} (positif palsu):`); bad.forEach((g) => console.log('    ' + g)); }
+      else console.log(`ok    ${name} ${size}: tanpa ${exp.tanpa}`);
       continue;
     }
     const want = exp[size] ?? exp['*'] ?? [];

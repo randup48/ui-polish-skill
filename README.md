@@ -19,6 +19,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/arah-desain.md` — kartu arah desain (prinsip, tugas utama, warna, tipografi, …) + titik awal per jenis app
 - `reference/alur.md` — arsitektur informasi & alur tugas: peta app, nama/jumlah/kedalaman menu, jumlah langkah tugas utama
 - `reference/bedah.md` — sepuluh pertanyaan bedah aplikasi, checklist, produk acuan untuk mode critique
+- `reference/hierarki.md` — hierarki teks: lima peran, tangga tinta terang/gelap, resep per layar, tes picing
 - `reference/tata-letak.md` — alignment, hierarki, lebar konten, spacing, keterbacaan, responsif
 - `reference/interaksi.md` — hover/fokus, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak, cari & filter
 - `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi, upload
@@ -27,6 +28,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/ekspresif.md` — app santai: tingkat ekspresi, latar berlapis, font display & penempatan judul, tanpa merusak navigasi
 - `reference/warna.md` — palet OKLCH, gradient, border & bayangan, mode gelap
 - `scripts/cek.mjs` — cek satu halaman atau beberapa layar (`--screens`: login, utama, kosong, error …) di semua ukuran × tema sekaligus (menjalankan script cek di bawah + screenshot)
+- `scripts/hierarki.js` — urutan mata: fokus kalah, item terlalu ramai, terlalu banyak tebal, tinta rata, abu kembar
 - `scripts/a11y.js` — cek kontras, target klik, ukuran font/input, dan fokus keyboard
 - `scripts/contrast.mjs` — hitung kontras WCAG
 - `scripts/shot.mjs` — screenshot lewat Chrome headless (CDP), tanpa dependency

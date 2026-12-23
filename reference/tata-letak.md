@@ -48,8 +48,8 @@ Angka di sini hanya contoh default bila app belum punya sistem.
   Cek juga dalam keadaan hover, karena tombol yang muncul saat hover sering melenceng.
 
 ## Hierarki
+- **Hierarki teks (peran, tangga tinta, resep per layar, tes picing) ada di [hierarki.md](hierarki.md)** — baca itu sebelum mengubah ukuran, berat, atau warna teks.
 - Tiap layar: **1** hal paling penting, 2–3 sekunder, sisanya redup.
-- Bedakan level lewat ukuran, berat, warna, jarak — cukup 2 dari 4.
 - Skala tipografi konsisten (contoh default 12 / 14 / 17 / 22 px; app baca bisa 16 / 18 / 24 / 32; dashboard padat bisa 11 / 13 / 15 / 20).
 - Satu aksi utama per layar/dialog; aksi lain sekunder; aksi berbahaya terpisah.
 - Urutan baca = urutan kerja: konteks → kontrol → konten → aksi lanjutan.

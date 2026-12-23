@@ -1,5 +1,5 @@
 // Cek otomatis halaman/layar di semua ukuran layar & tema, sekali jalan. Tanpa dependency (Node ≥ 18 + Chrome).
-// Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js, aksen.js (porsi latar pekat) di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
+// Menjalankan overlap.js, tab-order.js, icon-center.js, a11y.js, align.js, aksen.js (porsi latar pekat), hierarki.js (urutan mata) di tiap ukuran, menyimpan screenshot, dan mencetak ringkasan.
 // identitas.js (favicon, apple-touch-icon, theme-color, manifest) sekali per layar + foto panel `<layar>-identitas.png`.
 //
 // node scripts/cek.mjs <url-lengkap-halaman> [opsi]          mis. http://localhost:3000/halaman
@@ -13,6 +13,8 @@
 //                         login  = JS sekali jalan sebelum layar ini; sesi dibiarkan untuk layar berikutnya
 //                         before = JS sebelum cek di tiap ukuran (buka dialog, paksa fetch gagal, kosongkan daftar …)
 //                         Layar dijalankan berurutan: taruh layar yang butuh logout lebih dulu.
+//                         fokus  = selector CSS isi yang paling dicari pengguna di layar ini, mis. ".item h3" (dipakai hierarki.js)
+//   --fokus '<selector>'  (mode satu URL) sama seperti "fokus" di atas
 //   --out <folder>        folder screenshot (default: <tmp>/ui-polish-cek)
 //   --theme light,dark    tema yang dicek (default: light,dark). Diset lewat localStorage[THEME_KEY] + prefers-color-scheme.
 //   --sizes 390x844,...   ukuran (default: 320x568,390x844,820x1180,1440x900,2560x1440)
@@ -33,6 +35,7 @@ const themes = opt('theme', 'light,dark').split(',').filter(Boolean);
 const sizes = opt('sizes', '320x568,390x844,820x1180,1440x900,2560x1440').split(',').map((s) => s.split('x').map(Number));
 const loginJs = opt('login');
 const beforeJs = opt('before');
+const fokusSel = opt('fokus');
 const screensArg = opt('screens');
 const wait = Number(opt('wait', 2500));
 // URL http(s)/file, atau path file HTML yang ada → file://
@@ -49,14 +52,14 @@ if (screensArg) {
   }
   screens = screens.map((x) => ({ ...x, url: asUrl(x.url) }));
 } else if (url) {
-  screens = [{ name: '', url, login: loginJs, before: beforeJs }];
+  screens = [{ name: '', url, login: loginJs, before: beforeJs, fokus: fokusSel }];
 } else {
   console.error('Pakai: node scripts/cek.mjs <url-lengkap, mis. http://localhost:3000/halaman | file.html> [--theme light,dark] [--sizes 390x844,...] [--login js] [--before js] [--out dir]\n' +
     '  atau: node scripts/cek.mjs --screens layar.json [--theme ...] [--sizes ...] [--out dir]');
   process.exit(1);
 }
 const here = dirname(fileURLToPath(import.meta.url));
-const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center', 'a11y', 'align', 'aksen'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
+const checks = Object.fromEntries(['overlap', 'tab-order', 'icon-center', 'a11y', 'align', 'aksen', 'hierarki'].map((n) => [n, readFileSync(join(here, `${n}.js`), 'utf8')]));
 const identitas = readFileSync(join(here, 'identitas.js'), 'utf8');
 const identitasFound = [];
 const PORT = Number(process.env.CDP_PORT ?? 9333);
@@ -146,14 +149,20 @@ for (const screen of screens) {
       for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       const name = `${screen.name ? `${screen.name}-` : ''}${w}x${h}-${theme}`;
       const found = [];
+      await run(`window.__fokus = ${JSON.stringify(screen.fokus ?? null)}`);
       const notes = [];
       for (const [n, js] of Object.entries(checks)) {
         const v = await run(js);
         found.push(...issues(n, v).map((i) => `[${n}] ${i}`));
-        if (n === 'aksen') notes.push(...(v?.info ?? []).map((i) => `[${n}] ${i}`));
+        if (n === 'aksen' || n === 'hierarki') notes.push(...(v?.info ?? []).map((i) => `[${n}] ${i}`));
       }
       const { result } = await send('Page.captureScreenshot', { format: 'png' });
       writeFileSync(join(out, `${name}.png`), Buffer.from(result.data, 'base64'));
+      // foto "picing mata": diburamkan sampai huruf tak terbaca; yang masih menonjol = yang dilihat duluan
+      await run(`document.documentElement.style.filter = 'blur(${w < 600 ? 4 : 6}px)'`);
+      const squint = (await send('Page.captureScreenshot', { format: 'png' })).result;
+      await run(`document.documentElement.style.filter = ''`);
+      writeFileSync(join(out, `${name}-picing.png`), Buffer.from(squint.data, 'base64'));
       const prev = summary.find((s) => s.screen === screen.name && s.size === `${w}x${h}` && s.theme !== theme);
       if (prev && prev.shot === result.data)
         found.push(`[tema] screenshot ${theme} sama persis dengan ${prev.theme} — tema tidak berganti: set env THEME_KEY ke key localStorage tema app, atau pakai --theme light bila app memang hanya terang`);

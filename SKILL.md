@@ -1,7 +1,7 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru. Untuk memilih logo, palet, atau font pakai identitas-brand.
-argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, hierarki, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", hierarki teks/teks rata/mata bingung ke mana, "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru. Untuk memilih logo, palet, atau font pakai identitas-brand.
+argument-hint: "[direction|audit|critique|hierarki|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
 # UI Polish
@@ -54,6 +54,7 @@ Skill pasangan: **product-design** (kenapa & struktur) · [identitas-brand](http
 
 ### Jangan overengineer UI (semua mode)
 Perbaikan paling sering justru **mengurangi**. Sebelum mengubah, tanya: "apakah ini menyelesaikan masalah nyata yang dilihat user?"
+- Kecil soal **jumlah kode**, bukan soal hasil: perubahan hierarki harus langsung terlihat di foto sebelum/sesudah (`hierarki.md`).
 - Perubahan **terkecil** yang tepat: token/nilai CSS dulu, baru komponen, baru struktur. Tanpa komponen/wrapper/varian baru untuk satu kasus.
 - Jangan isi ruang kosong dengan elemen — ruang kosong bagian dari desain.
 - Jangan tambah toggle/setting untuk masalah tampilan; pilih satu default yang benar.
@@ -70,6 +71,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [alur.md](reference/alur.md) | arsitektur informasi: peta app, nama & jumlah menu, kedalaman, tugas utama + jumlah langkah, lokasi & arah | struktur menu, alur tugas, mode `audit`/`critique` |
 | [bedah.md](reference/bedah.md) | sepuluh pertanyaan bedah, checklist sudut pandang pengguna, produk acuan (Linear, Notion, Raycast, Apple Music, Raindrop) | mode `critique`, menyarankan pola |
 | [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (proporsi, penempatan) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
+| [hierarki.md](reference/hierarki.md) | **mata langsung ke isi yang dicari**: urutan baca, lima peran teks (ukuran/berat/tinta), tangga tinta terang & gelap, kuota perhatian per item, resep per jenis layar, tes picing | **setiap** `audit`, `critique`, `hierarki`, `polish`, dan layar baru |
 | [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif (hover & tekan tiap jenis tombol, hue sama), skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
 | [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
@@ -78,7 +80,7 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
-sedikit langkah · nama menu = kata pengguna · garis kiri & kolom kanan lurus · satu fokus per layar · hover terlihat di terang & gelap ·
+sedikit langkah · nama menu = kata pengguna · garis kiri & kolom kanan lurus · satu fokus per layar, dan fokus itu **isi yang dicari pengguna** (`hierarki.js` bersih dengan `fokus` terisi + foto picing dilihat) · label kalah dari nilainya · status normal diam · maks 4 hal minta perhatian per item · hover terlihat di terang & gelap ·
 hover & tekan tiap jenis tombol di hue yang sama (tanpa campur hitam) · merah bahaya ≠ aksen · logo = simbol khusus tanpa kotak di dalam app ·
 batas jumlah/kuota diberi tahu sebelum tercapai & aksi yang melanggar dinonaktifkan dengan alasan terlihat ·
 skeleton seukuran konten · toast untuk aksi yang mengubah data · modal hanya untuk aksi berbahaya (sisanya "Urungkan") ·
@@ -120,12 +122,14 @@ ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarn
   terasa main-main, app baca terlalu padat, app hiburan terasa seperti form kantor) dan usulkan penyesuaian token — tanya sebelum mengubah.
 
 ### audit — cek teknis (tidak memperbaiki)
-Skor 0–4 per dimensi, total /24 (21–24 Sangat baik · 17–20 Baik · 12–16 Cukup · <12 Perlu rombak):
+Skor 0–4 per dimensi, total /28 (25–28 Sangat baik · 20–24 Baik · 14–19 Cukup · <14 Perlu rombak):
 - **Kesesuaian dengan arah desain:** token, font, kepadatan, bentuk, gerak konsisten dengan kartu arah desain; tidak ada gaya nyasar dari app lain.
 - **Tata letak & keterbacaan:** garis kiri bersama, kolom ikon/label/angka sejajar di semua daftar, panah select berjarak dari tepi,
   satu fokus per layar, skala spasi & hukum kedekatan, ukuran/line-height/lebar baris, **hover jelas terlihat** di terang & gelap.
   `align.js` (lewat `cek.mjs`) harus bersih + foto diperbesar sudah dilihat; tanpa itu skor dimensi ini maksimal 2.
   Ukur dari CSS/computed style dan screenshot yang di-zoom.
+- **Hierarki teks:** urutan mata = urutan baca yang ditulis di awal; peran teks berjarak jelas, tiga tingkat tinta. `hierarki.js` bersih dengan `fokus`
+  terisi + foto picing sudah dilihat; tanpa itu skor dimensi ini maksimal 1.
 - **Aksesibilitas & form:** kontras, target klik, ukuran font/input, fokus terlihat (otomatis lewat `scripts/a11y.js`), urutan Tab/Enter di form (field → field → submit, `enterkeyhint` di HP — jalankan
   `scripts/tab-order.js`), validasi saat blur dengan pesan spesifik di field, submit tidak di-disable diam-diam, fokus keyboard terlihat
   (awas outline terpotong `overflow:hidden`), tombol hover juga muncul saat `:focus-within`, ikon-only ber-`aria-label`, label form terlihat,
@@ -146,6 +150,7 @@ Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gaga
 - Vonis pertama: **apakah UI ini cocok dengan tujuan & penggunanya, dan terasa milik app ini — atau generik/menyerupai app lain?**
 - Skor 10 heuristik Nielsen (0–4, jujur — kebanyakan app nyata 20–32/40).
 - Beban kognitif: maks ~4 pilihan terlihat per titik keputusan; satu aksi utama; hierarki jelas.
+- Tes picing (`<layar>-picing.png`): sebutkan 3 hal paling menonjol, bandingkan dengan 3 hal yang dicari pengguna. Beda → masalah prioritas.
 - Tes 3 detik dari screenshot: apa yang dilihat pertama, apakah itu yang terpenting? Tarik garis kiri imajiner — apa yang melenceng?
 - Tes karakter: kalau logonya ditutup, apakah app ini masih bisa dikenali & terasa sesuai temanya?
 - Tes hampa (app santai): dari screenshot layar pertama di 1440 & 390px, apa yang diingat? "Kotak input di latar polos" = gagal → `ekspresif.md`.
@@ -155,10 +160,15 @@ Laporan: tabel skor → temuan **P0** (memblokir) / **P1** (berat, termasuk gaga
 - Laporan: kesan umum, 2–3 kekuatan, 3–5 masalah prioritas dengan perbaikan & mode yang disarankan. Tanya user mau perbaiki yang mana
   (AskUserQuestion), kecuali masalahnya < 3.
 
+### hierarki — arahkan mata ke isi yang dicari
+Jalankan langkah kerja di [hierarki.md](reference/hierarki.md): tulis urutan baca → ukur (`cek.mjs --fokus`) → beri peran → **redupkan sekitar dulu**,
+baru kuatkan fokus → bukti foto sebelum/sesudah + picing. Hanya ukuran, berat, tinta, bingkai, dan jarak; tanpa ganti font, hue, struktur, atau fungsi.
+Wordmark/logo perlu dikecilkan → tunjukkan fotonya dan tanya dulu.
+
 ### polish — perbaiki detail
 Urutan: (1) tugas rusak / state menyesatkan / jalur tak bisa diakses → (2) state hilang: loading (skeleton), kosong, error, offline, sukses (toast), disabled, konfirmasi aksi berbahaya (modal), perubahan belum disimpan,
 validasi form — lihat `interaksi.md` & `form.md` → (2b) tes konten ekstrem (`konten.md`) →
-(3) alur, hierarki, responsif, drift dari arah desain → (4) konsistensi visual & gerak → (5) bersih-bersih kode.
+(3) **hierarki teks lewat mode `hierarki`** (selalu, bukan bila sempat), alur, responsif, drift dari arah desain → (4) konsistensi visual & gerak → (5) bersih-bersih kode.
 Rapikan alignment, spasi, keterbacaan memakai nilai dari arah desain app. Level yang tepat: token > komponen bersama > lokal. Tanpa fitur baru.
 
 ### distill — buang yang tidak perlu
@@ -180,7 +190,7 @@ Tanpa menambah elemen UI:
 - Gambar lazy + `decoding="async"`; prefetch hanya bila murah dan hampir pasti dibuka.
 
 ### all
-Langkah 0 → `audit` → `critique` → tanya prioritas user → `distill`/`quieter` bila perlu → `polish` → `speed` → foto ulang + laporan akhir.
+Langkah 0 → `audit` → `critique` → tanya prioritas user → `distill`/`quieter` bila perlu → `hierarki` → `polish` → `speed` → foto ulang + laporan akhir.
 
 ## Alat
 
@@ -188,16 +198,19 @@ Semua di `~/.claude/skills/ui-polish/scripts/` (Node ≥ 18, tanpa npm install).
 
 **Kontras** — `node scripts/contrast.mjs "#6e6861" "#f7f6f3" ["#fg" "#bg" ...]` → rasio + lulus/gagal AA tiap pasangan.
 
-**Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap | file.html> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--out <dir>]`
+**Cek semua sekaligus** — `node scripts/cek.mjs <url-lengkap | file.html> [--theme light,dark] [--sizes 390x844,...] [--login '<js>'] [--before '<js>'] [--fokus '<selector>'] [--out <dir>]`
 atau untuk beberapa layar: `node scripts/cek.mjs --screens <file.json | json> [--theme …] [--sizes …] [--out <dir>]`
 - `--screens`: `[{"name":"pin","url":"http://localhost:5173/","logout":true}, {"name":"utama","url":"…","login":"<js>"},
   {"name":"kosong","url":"…?tampil=saved"}, {"name":"error","url":"…","before":"<js memaksa fetch gagal>"}]`. `logout` menghapus cookie +
   storage origin itu; `login` dijalankan sekali dan sesinya dipakai layar berikutnya (urutkan: layar logout dulu); `before` dijalankan di tiap ukuran.
   Screenshot diberi awalan nama layar; ringkasan akhir per layar. Rakit JSON berisi PIN/password dari `process.env` lalu kirim inline — jangan tulis ke file.
-- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js`, `align.js`, `aksen.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
+- Menjalankan `overlap.js`, `tab-order.js`, `icon-center.js`, `a11y.js`, `align.js`, `aksen.js`, `hierarki.js` di tiap ukuran × tema, menyimpan screenshot, mencetak ringkasan temuan.
 - `aksen.js` mengukur latar pekat (chroma OKLCH ≥ 0,06; gambar/foto tidak dihitung): **bidangPekat** bila total > 15% layar, **bidangLuas** bila satu elemen ≥ 8%.
   Persentasenya selalu dicetak (`· [aksen] latar pekat …`). Kontras lolos tidak berarti porsi warna benar: ini yang menangkapnya. Halaman hero/landing yang
   memang berwarna: naikkan batas lewat `--before 'window.__aksenMax=0.25;window.__aksenBidang=0.2'` dan tulis alasannya di laporan.
+- `hierarki.js` memperkirakan urutan mata (ukuran × berat × jarak terang-gelap): **fokusKalah**, **itemRamai** (> 4 hal minta perhatian per item),
+  **tebalBerlebih**, **tintaRata**, **abuKembar**. **Selalu isi `fokus`** (`--fokus '.item h3'` atau `"fokus"` per layar di `--screens`); tanpa itu
+  cek terpentingnya tidak jalan. `cek.mjs` juga menyimpan `<layar>-picing.png` (diburamkan) — **lihat**.
 - Sekali per layar menjalankan `identitas.js`: favicon SVG / apple-touch-icon / theme-color tidak ada, warna berona di favicon/ikon/manifest/theme-color
   yang tidak ada di palet token `:root` (sisa arah lama), dan favicon berupa ikon garis ala set ikon UI. Panel pembanding (tab terang/gelap,
   16/32/64px, ikon Home Screen, theme-color, palet, wordmark) disimpan sebagai `<layar>-identitas.png` — **lihat** untuk menilai apakah

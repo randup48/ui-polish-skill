@@ -19,6 +19,9 @@ Belum punya warna atau mau ganti? Pilih dulu lewat skill [identitas-brand](https
 - **Gradient ber-easing:** scrim di atas gambar & tepi yang memudar memakai beberapa stop mengikuti kurva ease
   (mis. alpha 1 · 0.8 · 0.6 · 0.35 · 0.13 · 0 di 0/20/40/60/80/100%), bukan 2 stop linear yang meninggalkan garis tegas.
 
+- **Tangga tinta mode terang:** `--ink` L 0.20–0.25 · `--ink-2` L 0.43–0.46 (± 7:1) · `--ink-3` L 0.53–0.55 (4.7–5.3:1). Tiga tingkat, tidak lebih;
+  kapan memakai yang mana ada di [hierarki.md](hierarki.md).
+
 ## Mode gelap
 
 Mode gelap bukan sekadar membalik warna. **Latarnya diturunkan dari warna aksen app**: shade sangat gelap dari hue aksen dengan
