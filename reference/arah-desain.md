@@ -13,7 +13,7 @@ Pengguna   : <siapa> · <situasi pakai: di meja kerja / di HP sambil jalan / mal
 Rasa       : <2–3 kata, mis. "tenang, rapi, personal">
 Kepadatan  : padat | sedang | lega
 Warna      : netral <hangat/dingin/netral> + aksen <warna & dipakai untuk apa> + warna status bila perlu
-Tipografi  : <display + UI> · skala <mis. 12/14/17/22> · berat dipakai <mis. 400/600> · alasan dari konsep app (lihat font.md)
+Tipografi  : <display + UI> · skala <mis. 12/14/17/22> · berat dipakai <mis. 400/600> · alasan dari konsep app (skill identitas-brand, mode font)
 Bentuk     : radius <kecil 4–6 / sedang 8–12 / besar 14–20> · garis vs bayangan
 Ekspresi   : <tenang / santai / ekspresif> (lihat ekspresif.md) · satu detail khas: <mis. poster 9:16, sudut −4°, taplak kotak-kotak>
 Latar      : <rata / atmosfer + tekstur / + motif dari konsep app>

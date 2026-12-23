@@ -1,6 +1,6 @@
 // Cek porsi warna pekat: berapa persen layar yang LATARNYA berwarna pekat (aksen/merek), bukan netral.
 // Lahir dari kasus nyata: warna merek dipakai jadi latar sidebar penuh → app penuh gambar jadi "hijau mentereng". Kontras lolos (9,5:1),
-// tapi kontras tidak mengukur luas. Ini menjalankan "tes lama" dari palet.md secara otomatis. Dipakai otomatis oleh cek.mjs.
+// tapi kontras tidak mengukur luas. Ini menjalankan "tes lama" dari identitas-brand palet.md secara otomatis. Dipakai otomatis oleh cek.mjs.
 //
 // Cara ukur: titik tiap 10px di viewport → elemen paling atas yang punya latar (alfa ≥ 0,5). Gambar, video, canvas, SVG besar, dan
 // latar url(...) dihitung KONTEN dan tidak ikut dinilai (warna foto bukan warna UI). Warna disebut pekat bila chroma OKLCH ≥ 0,06.
@@ -88,12 +88,12 @@
     const top = [...byColor.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 3)
       .map(([k, e]) => `${k} ${pct(e.n)} (${[...e.els.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([d]) => d).join(', ')})`);
     out.bidangPekat.push(`latar berwarna pekat menutup ${pct(pekat)} layar, batas ${Math.round(MAX * 100)}% — ${top.join('; ')}. ` +
-      'Warna merek untuk menandai (logo, tombol utama, menu aktif, link, fokus), bukan latar bidang luas: jadikan netral berona (palet.md › tes lama)');
+      'Warna merek untuk menandai (logo, tombol utama, menu aktif, link, fokus), bukan latar bidang luas: jadikan netral berona (identitas-brand palet.md › tes lama)');
   }
   for (const b of [...byEl.values()].sort((a, b) => b.n - a.n))
     if (b.n / total >= BIDANG)
       out.bidangLuas.push(`${b.d} berlatar ${b.k} menutup ${pct(b.n)} layar (batas satu bidang ${Math.round(BIDANG * 100)}%) — ` +
-        'bidang luas sebaiknya netral berona; warna merek cukup di logo, tombol, menu aktif, link (palet.md › tes lama)');
+        'bidang luas sebaiknya netral berona; warna merek cukup di logo, tombol, menu aktif, link (identitas-brand palet.md › tes lama)');
   out.bidangLuas = out.bidangLuas.slice(0, 4);
   return out;
 })()

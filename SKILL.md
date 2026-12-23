@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", pilih/ganti font atau font terasa kaku/template, pilih/ganti palet warna atau warna terasa generik, bikin/ganti favicon, ikon app, atau logo, cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru.
+description: Cek & rapikan UI web app user sesuai tujuan & tema tiap app (bukan satu gaya untuk semua) - navigasi cepat, tata letak rapi, responsif, tanpa tumpang tindih, punya karakter, tanpa overengineering. Mode - direction, audit, critique, polish, distill, quieter, speed, all. Pakai saat user minta audit/critique/polish/rapikan UI, "lebih enak dilihat", "jangan monoton", "sesuai tema", cek responsive/HP/tablet, UI numpuk/tumpang tindih/kepotong/scroll horizontal, skeleton/loading, toast/notifikasi, modal konfirmasi, urutan Tab/Enter, validasi form, empty/error state, format angka/tanggal/Rupiah, tabel, ikon/emoji, mode gelap, animasi, filter/pencarian, upload, saat mulai membangun UI app baru, atau selesai membangun layar baru. Untuk memilih logo, palet, atau font pakai identitas-brand.
 argument-hint: "[direction|audit|critique|polish|distill|quieter|speed|all] [path/halaman]"
 ---
 
@@ -14,6 +14,9 @@ Skill ini punya dua lapis:
 - **Aturan tetap** — berlaku untuk SEMUA app: fungsi dulu, tanpa overengineering, cepat, rapi, terbaca, aksesibel.
 - **Arah desain per app** — warna, font, kepadatan, bentuk, gerak, dan "rasa" ditentukan oleh **tujuan app itu**.
   Jangan pernah menyeragamkan semua app user ke satu gaya (mis. gaya app yang terakhir dikerjakan). Dua app dengan tujuan berbeda harus terasa berbeda.
+
+Skill pasangan: **product-design** (kenapa & struktur) · [identitas-brand](https://github.com/randup48/identitas-brand-skill) (memilih logo, warna, font) · **copywriter-human** (kata) ·
+**uji-alur** (alurnya bekerja) · **siap-rilis** (deploy). Pasangan yang disebut tapi belum terpasang → kerjakan seperlunya dan beri tahu user.
 
 ## Langkah 0 — Kenali app & arah desainnya (wajib sebelum mode apa pun)
 
@@ -66,15 +69,12 @@ Mode `audit`, `polish`, dan `all` → baca semua file yang relevan dengan layar 
 | [arah-desain.md](reference/arah-desain.md) | kartu arah desain (termasuk prinsip & tugas utama), titik awal per jenis app | Langkah 0, mode `direction` |
 | [alur.md](reference/alur.md) | arsitektur informasi: peta app, nama & jumlah menu, kedalaman, tugas utama + jumlah langkah, lokasi & arah | struktur menu, alur tugas, mode `audit`/`critique` |
 | [bedah.md](reference/bedah.md) | sepuluh pertanyaan bedah, checklist sudut pandang pengguna, produk acuan (Linear, Notion, Raycast, Apple Music, Raindrop) | mode `critique`, menyarankan pola |
-| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (simbol khusus, proporsi, penempatan), **ikon organik dari glyph font** (`ikon.py`) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
+| [tata-letak.md](reference/tata-letak.md) | alignment (garis kiri, kolom ikon, kolom kanan, ikon di tengah tombol, select), hierarki, lebar konten, spacing, keterbacaan, responsif & Safari, **lapisan & tumpang tindih** (skala z-index, sticky/fixed, dropdown, modal di HP), **logo & lockup** (proporsi, penempatan) | layout, daftar/menu, ukuran layar, menu/dialog, logo |
 | [interaksi.md](reference/interaksi.md) | hukum UX (Fitts, Hick, Miller, Doherty, Postel, Jakob), hover/fokus/aktif (hover & tekan tiap jenis tombol, hue sama), skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, pencarian & filter | loading, aksi, dialog, pindah halaman, cari/filter |
 | [gerak.md](reference/gerak.md) | tingkat gerak per jenis app (minimal/halus/ekspresif), easing & durasi, 12 prinsip animasi untuk UI, katalog transisi | animasi & transisi apa pun |
 | [form.md](reference/form.md) | urutan Tab/Enter (username → password → submit), keyboard HP (`enterkeyhint`, `inputmode`, `autocomplete`), validasi, upload & drag-drop | layar apa pun yang punya input / unggah file |
 | [konten.md](reference/konten.md) | format angka/uang/tanggal sesuai locale app (default `id-ID`), meta tag & gambar pratinjau, bahasa & istilah, ikon & emoji, tabel data, tes konten ekstrem, grafik (→ skill `dataviz`) | data, tabel, grafik, teks, sebelum menyatakan selesai |
 | [ekspresif.md](reference/ekspresif.md) | app santai/tidak serius: tingkat ekspresi (tenang/santai/ekspresif), zona ekspresif vs zona kerja, latar berlapis (mesh OKLCH, grain, titik/grid, motif dari konsep app), font display & teknik penempatan judul, bahasa bentuk (lembut/stiker/kertas), **metafora benda nyata** (app = benda di atas permukaan, mis. lembar menu di atas taplak; metafora dibawa struktur), tes kesan 3 detik | app hiburan/hobi/komunitas/iseng, layar terasa hampa/kaku, landing & state kosong |
-| [font.md](reference/font.md) | memilih font yang punya rasa: kenapa terasa kaku, pelajaran dari app nyata (Duolingo, Discord, Spotify, Headspace, Mailchimp, Gumroad), membaca rasa dari bentuk huruf, katalog 9 rasa (font gratis terverifikasi), menghidupkan font yang sama, spesimen teks asli (`scripts/font-spesimen.mjs`), memuat, tempat mencari sendiri | memilih/mengganti font, app santai terasa kaku/template, mode `direction` |
-| [filosofi-logo.md](reference/filosofi-logo.md) | memilih jalur glyph font vs **simbol dari cerita app**, menggali cerita (nama, asal, fungsi, logo lama), 3 opsi yang berbeda ide, **harmonis, bukan tempelan** (satu bentuk, atau dua bagian satu adegan) + tes tabrak & gunting, **menulis filosofi tiap bagian** + tes tukar, menguji salah baca | membuat/mengganti logo, "kenapa logonya begini?" |
-| [palet.md](reference/palet.md) | **memilih palet**: tugas warna, mencari & mengukur referensi sendiri, 3 arah beda alasan, riset & produk nyata, klise yang dihindari, tes; hasil keputusan dicatat di [palet-catatan.md](reference/palet-catatan.md) | memilih/mengganti warna aksen atau palet, mode `direction` |
 | [warna.md](reference/warna.md) | palet OKLCH satu hue per keluarga, status ≠ aksen, border alfa, bayangan berona, gradient OKLCH ber-easing, mode gelap (latar dari hue aksen, kedalaman) | warna, gradient, bayangan, mode gelap |
 
 **Minimum yang selalu dicek** (detail di file di atas): tiap layar menjawab "saya di mana, bisa apa, kembali ke mana" · tugas tersering paling
@@ -88,8 +88,7 @@ latar gelap berona aksen · kontras ≥ 4.5:1 · **warna merek untuk menandai, b
 konten ekstrem tidak merusak layout · ring fokus tidak dihapus · teks tombol satu baris · warna OKLCH satu hue per keluarga · meta + `og:image` ·
 favicon/apple-touch-icon/manifest/`theme-color` ikut warna aksen **dan bentuk/font arah desain** sekarang (ganti aksen → `rg` hex lama sampai kosong;
 ganti arah → simbol digambar ulang dari wordmark/motif baru, bukan cuma diwarnai ulang — `identitas.js` lewat `cek.mjs` + lihat `<layar>-identitas.png`) ·
-**ikon/favicon/logo dibuat dari glyph font identitas app lewat `scripts/ikon.py`** (3 gaya → foto banding → user pilih; `tata-letak.md` › Ikon organik), **atau simbol dari cerita app bila font-nya netral** (`filosofi-logo.md`) · **logo harmonis: satu bentuk utuh atau dua bagian satu adegan; tidak tumpang tindih, tidak seperti ditempel** (tes tabrak & gunting) · tiap opsi logo disertai filosofinya · sebelum dipasang: lisensi font dicek (otomatis di `ikon.py`)
-dan kemiripan merek dicek di WIPO Global Brand Database (unggah gambar) + PDKI (nama & logo), hasilnya dilaporkan.
+**membuat atau mengganti logo, ikon, palet, atau font → skill **identitas-brand****; di sini hanya memasang dan mengecek hasilnya.
 
 ## Cara kerja umum
 
@@ -113,6 +112,7 @@ dan kemiripan merek dicek di WIPO Global Brand Database (unggah gambar) + PDKI (
 ## Mode
 
 ### direction — tentukan atau cek arah desain
+- Pilihan logo, palet, dan font dikerjakan lewat **identitas-brand**; mode ini menyatukannya dengan kepadatan, bentuk, dan gerak.
 - App baru / belum punya gaya: jalankan Langkah 0 penuh, usulkan 2–3 arah berbeda (masing-masing: kartu arah desain + contoh token
   warna/font/radius/kepadatan, termasuk palet gelap yang diturunkan dari aksen dan keputusan emoji), user memilih, lalu terapkan sebagai token
   (tanpa menambah komponen).
@@ -246,18 +246,6 @@ node scripts/shot.mjs <base-url> <folder-output> '<json-shots>' ['<js-login>']
 - `js-login` (opsional): JS sekali jalan di halaman pertama untuk login ke app **lokal** user memakai akun demo dari `.env` project
   (dirakit dari `process.env`; jangan tulis password di chat/file).
 - Selesai: matikan Chrome headless (proses dengan `remote-debugging-port=9333`) dan hapus folder profilnya.
-
-**Ikon dari font** — `python scripts/ikon.py --font "gf:<Font>:<berat>[i]" --teks "<glyph>" --latar <aksen> --tinta <permukaan> --judul "<Nama>" --out <dir>`
-(butuh `pip install fonttools pillow`). Glyph font identitas → per gaya (`polos,stempel,terbalik,bingkai`): `favicon.svg`, `favicon-32.png`,
-`simbol.svg`, `apple-touch-icon.png`, `icon-192/512.png`, plus `banding.html` untuk difoto (`shot.mjs`, base `file:///…/banding.html`,
-`"path": ""`). Font: `gf:` Google Fonts, `fs:` Fontshare, atau path `.ttf[:berat]`. Alur lengkap di `reference/tata-letak.md` › Ikon organik.
-
-**Palet** — `python scripts/palet.py ekstrak <gambar>` (ukur warna referensi) · `buat '<json>' --out <dir>` (token terang & gelap per arah, cek kontras/klise/
-pesaing/buta warna, `banding.html`) · `uji` (uji mandiri; wajib lulus setelah script diubah). Alur di `reference/palet.md`.
-
-**Spesimen font** — `node scripts/font-spesimen.mjs <out.html> '<json>'` membuat halaman pembanding 2–3 arah font (display + UI) dengan teks
-asli app, terang & gelap. Font `gf:<Nama>:<400;700>` (Google Fonts) atau `fs:<slug>:<700>` (Fontshare, CSS ditanam supaya jalan di `file://`).
-Foto lewat `shot.mjs` (base `file:///…/out.html`, `"path": ""`) di 1440 & 390px. Detail & cara menilai di `reference/font.md`.
 
 **Uji mandiri script cek** — `node scripts/selftest.mjs`. Menyajikan `scripts/fixtures/` lewat server bawaan Node (tanpa npm/npx) dan
 memastikan tiap cek menangkap kesalahan yang disengaja (`align-salah.html`, `menggantung.html`) dan bersih di pola wajar (`ok.html`).

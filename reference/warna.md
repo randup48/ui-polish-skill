@@ -1,6 +1,6 @@
 # Warna: palet OKLCH, gradient, border, bayangan & mode gelap
 
-Belum punya warna atau mau ganti? Pilih dulu lewat [palet.md](palet.md); file ini soal memakainya.
+Belum punya warna atau mau ganti? Pilih dulu lewat skill [identitas-brand](https://github.com/randup48/identitas-brand-skill) mode `palet`; file ini soal memakainya.
 
 ## Palet
 - **Semua warna di OKLCH** (`oklch(L C H)`): L = terang, C = kepekatan, H = hue → skala rata & mudah diturunkan. Hex hanya sebagai fallback.
