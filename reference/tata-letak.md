@@ -73,7 +73,7 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 
 ## Keterbacaan
 - Ukuran isi & `line-height` sesuai jenis konten (UI 14–15px/1.45–1.5; bacaan panjang 16–18px/1.6–1.7; data padat 13px/1.4).
-- Lebar baris teks panjang 60–75 karakter; form & dialog jangan selebar layar.
+- Lebar baris teks panjang 50–75 karakter, jangan lewat 80; form & dialog jangan selebar layar.
 - Kontras teks ≥4.5:1 (teks besar ≥3:1) — dipindai otomatis oleh `scripts/a11y.js` (lewat `cek.mjs`); pasangan warna tertentu dihitung pakai `scripts/contrast.mjs`. Di latar berwarna pakai warna gelap dari hue itu, bukan abu-abu.
 - **Teks di tombol berisi** (primary, bahaya, avatar, badge berisi): **satu warna teks yang sama** di semua tombol & kedua mode
   (biasanya putih). Kontras kurang → gelapkan **isian**-nya lewat token terpisah (`--accent-fill`, `--danger-fill`), jangan ganti warna
@@ -81,7 +81,8 @@ Angka di sini hanya contoh default bila app belum punya sistem.
   brand → **tanya user dulu** dengan opsi + angka kontrasnya.
 - **Tanpa font tipis di teks kecil:** < 16px minimal weight 400 (100–300 hanya untuk judul besar).
 - **Teks tombol satu baris** (`white-space: nowrap`); label kepanjangan → pendekkan copy, jangan dibungkus dua baris.
-- Teks terpotong: satu baris + ellipsis + teks lengkap di `title`; potong info paling tidak penting dulu.
+- Teks terpotong: satu baris + ellipsis; potong info paling tidak penting dulu. Teks lengkapnya harus bisa dibuka **tanpa hover** (halaman detail, baris bisa dibuka, atau
+  dibungkus 2 baris). `title` hanya tambahan: tidak muncul di layar sentuh dan keyboard.
 - Copy singkat & aktif, sesuai nada app (formal untuk finansial/kerja, santai untuk app pribadi/hiburan); error menyebut masalah + cara memperbaiki.
 
 ## Responsif & lintas browser (Chrome, Safari, Firefox, Edge; desktop, tablet, HP)

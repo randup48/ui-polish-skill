@@ -5,12 +5,13 @@ Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password �
 - **Urutan Tab = urutan visual = urutan kerja**: field pertama → field berikutnya → tombol submit → baru aksi sekunder. Urutan DOM mengikuti
   tampilan; jangan `tabindex` positif, jangan membalik urutan lewat CSS (`order`, `flex-direction: *-reverse`, posisi grid) tanpa membalik DOM-nya.
 - **Elemen sekunder tidak menyela field → submit.** Link "Lupa password?" dan "Daftar" diletakkan setelah submit di DOM (boleh
-  tetap tampil di dekat field). Checkbox yang merupakan isian ("Ingat saya") boleh sebelum submit. Tombol lihat-password boleh `tabindex="-1"` (tetap bisa diklik/ditap) supaya Tab dari password langsung ke submit.
+  tetap tampil di dekat field). Checkbox yang merupakan isian ("Ingat saya") boleh sebelum submit. Tombol lihat-password **tetap bisa dicapai Tab** (`<button type="button">`, tanpa `tabindex="-1"`): semua fungsi harus
+  bisa lewat keyboard (WCAG 2.1.1). Enter di password tetap langsung mengirim, jadi jalur cepatnya tidak hilang.
 - **Fokus awal:** layar/dialog yang tugas utamanya mengisi form (login, tambah item) → `autofocus` di field pertama yang kosong. Jangan di halaman
   yang isinya banyak (di HP itu memunculkan keyboard tiba-tiba).
 - **Enter:** pakai `<form>` + `<button type="submit">` (bukan `div` dengan onclick) supaya Enter berfungsi; tombol lain di dalam form `type="button"`.
   Enter di field yang **bukan terakhir** → pindah ke field berikutnya bila field itu masih kosong; kalau semua sudah terisi (mis. autofill) →
-  submit. Enter di field terakhir → submit. Abaikan Enter saat `event.isComposing` (IME). Satu helper untuk semua form, bukan per halaman.
+  submit. Enter di field terakhir → submit. (Ini **pilihan**, bukan standar: bawaan browser langsung mengirim form dari field mana pun. Pakai kalau user memang mau.) Abaikan Enter saat `event.isComposing` (IME). Satu helper untuk semua form, bukan per halaman.
 - **Keyboard HP:** `enterkeyhint="next"` di field selain terakhir, `enterkeyhint="go"` / `"done"` / `"send"` / `"search"` di field terakhir
   sesuai aksinya (atribut ini hanya mengubah label tombol — perilakunya tetap dari helper Enter di atas).
   Tipe yang tepat supaya keyboard-nya benar: `type="email" | "tel" | "url" | "search"`, `inputmode="numeric" | "decimal"`.
@@ -35,7 +36,7 @@ Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password �
   disalin ke satu konstanta frontend (`LIMITS`, dengan komentar sumbernya) lalu:
   - **Mendekati batas** (≥ ~90%): tampilkan penghitung di dekat kontrolnya ("18/20 tag", "95/100 link", "950/1000").
   - **Batas tercapai:** nonaktifkan **aksi yang akan melanggar** — kotak pilih kartu lain, tombol "Subfolder", input tag, "Tambah link",
-    tombol submit — dan tulis **alasannya terlihat** (teks di bar/menu/di bawah field, `title` + `aria-label` di tombol ikon). Jangan sembunyikan
+    tombol submit — dan tulis **alasannya terlihat** (teks di bar/menu/di bawah field; jangan hanya di `title`, karena tidak muncul di HP dan keyboard). Jangan sembunyikan
     aksinya; aksi lain tetap jalan.
   - **Sudah lewat batas** (mis. tempel 103 URL padahal maks 100): pesan langsung saat itu juga ("103 link terdeteksi — maks 100. Hapus 3 baris
     dulu.") + submit dinonaktifkan sampai beres. Ini pengecualian dari aturan "submit tidak di-disable" di atas, karena alasannya terlihat.
@@ -44,8 +45,9 @@ Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password �
     tampilkan "3 link akan melebihi 20 tag" dan nonaktifkan tombolnya.
   - Pilihan di dropdown yang akan melanggar batas (lokasi folder yang terlalu dalam) → `disabled` + keterangan "(terlalu dalam)".
   - Backend tetap memvalidasi (frontend bisa dilewati); pesan error backend jadi cadangan, bukan cara utama memberi tahu.
-- **Wajib vs opsional:** tandai yang **lebih sedikit**. Hampir semua wajib → tulis "(opsional)" di yang opsional; kalau pakai `*`, jelaskan sekali
-  di atas form. Atribut `required` tetap dipasang.
+- **Wajib vs opsional:** sumbernya berbeda pendapat, jadi pilih **satu cara per app** dan catat: (a) tandai yang wajib dengan `*` + penjelasan di atas form (NN/g), atau
+  (b) tulis "(opsional)" di yang opsional + kalimat "Semua wajib diisi kecuali yang bertanda opsional" (gaya layanan publik Inggris). Kurangi field opsional dulu.
+  Form 1–2 field seperti login tidak perlu tanda. Atribut `required` tetap dipasang.
 - **Batasan ditunjukkan sebelum dilanggar:** hint di bawah label ("Min. 8 karakter"), penghitung karakter saat mendekati `maxlength`.
 - **Label selalu terlihat** — placeholder bukan pengganti label (placeholder untuk contoh format). Label di atas field (HP/form sempit) atau
   di kiri (form lebar desktop) — satu pola per app.
@@ -61,6 +63,6 @@ Contoh patokan — login: username → (Tab / Enter "Next" di HP) → password �
   ("PNG/JPG, maks 5 MB"). Saat file diseret di atasnya: bingkai aksen + latar tinta tipis; di luar area tidak berubah.
 - `accept` di `<input type="file">` sesuai tipe; validasi tipe & ukuran **sebelum** mengunggah, pesan per file ("foto.heic: format belum didukung").
 - Progres per file (bar + persen / ukuran), bisa dibatalkan; banyak file → daftar dengan status masing-masing (menunggu / mengunggah / selesai / gagal + "Coba lagi").
-- Pratinjau untuk gambar (thumbnail rasio tetap), nama file panjang di-ellipsis + `title`.
+- Pratinjau untuk gambar (thumbnail rasio tetap), nama file panjang di-ellipsis (ekstensinya tetap terlihat).
 - Selesai → toast ("3 file diunggah"); gagal sebagian → yang berhasil tetap tersimpan, yang gagal tetap di daftar dengan alasannya.
 - Jangan biarkan file yang di-drop di luar area membuka file itu di tab (cegah `dragover`/`drop` default di `window` selama halaman punya area unggah).

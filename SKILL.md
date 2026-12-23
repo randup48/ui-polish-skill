@@ -193,7 +193,7 @@ berlebih, garis, efek (glow, blur, bayangan ganda), animasi panjang/memantul; sa
 
 ### speed — rasa cepat navigasi
 Tanpa menambah elemen UI:
-- Klik → konten berubah < 100 ms terasa instan; > 300 ms wajib umpan balik (skeleton seukuran konten, bukan spinner layar penuh).
+- Klik → konten berubah < 100 ms terasa instan; tombolnya sendiri menanggapi seketika (keadaan tekan); isi yang dimuat > ~1 detik memakai skeleton seukuran konten, bukan spinner layar penuh.
 - Optimistic update untuk aksi kecil (+ undo lewat toast), rollback kalau gagal; perbarui satu item di tempat, bukan reload daftar.
 - Backend: index sesuai filter + urutan, COUNT hanya saat perlu, `size+1` untuk `hasMore`, relasi dimuat per halaman sekaligus.
 - Pencarian debounce ~250 ms, state di URL, tombol Back berfungsi; shortcut tak terlihat boleh (tanpa badge).
@@ -202,6 +202,12 @@ Tanpa menambah elemen UI:
 
 ### all
 Langkah 0 → `audit` → `critique` → tanya prioritas user → `distill`/`quieter` bila perlu → `hierarki` → `polish` → `speed` → foto ulang + laporan akhir.
+
+## Dasar keputusan
+[dasar.md](reference/dasar.md) mencatat sumber tiap aturan, kekuatan buktinya (**A** standar · **B** riset · **C** panduan ahli · **D** pendapat), dan batasnya.
+- Mengusulkan sesuatu yang mengubah hasil → sebut dasarnya dan tingkatnya. Tingkat D ditawarkan sebagai pilihan, tidak disebut aturan.
+- Keputusan baru yang belum ada di sana → cari sumbernya dulu, termasuk yang membantah. Tidak ketemu → bilang terus terang bahwa itu pendapat.
+- Jangan pernah mengarang sumber, angka, atau kutipan.
 
 ## Alat
 

@@ -21,8 +21,9 @@ Cek dari peta itu:
 - **Tiap menu punya satu tugas yang jelas.** Dua menu dengan tugas sama → gabung. Satu menu dengan dua tugas berbeda → pecah atau jadikan tab.
 - **Nama menu = kata yang dipakai pengguna**, bukan istilah internal atau nama tabel database ("Kotak masuk", bukan "Uncategorized items").
   Nama pendek (1–2 kata), kata benda atau tugas, konsisten dengan judul halaman yang dibuka.
-- **Kedalaman:** tujuan yang sering dipakai maksimal 2 klik dari mana pun. Hierarki > 3 level → pertimbangkan pencarian atau filter, bukan menu lagi.
-- **Jumlah di satu tingkat:** menu utama 3–7 item. Lebih dari itu → kelompokkan (dengan judul grup) atau pindahkan yang jarang ke Pengaturan/menu ⋯.
+- **Kedalaman:** yang dijaga adalah **kejelasan tiap langkah**, bukan jumlah kliknya. "Maksimal 3 klik" tidak didukung data ([dasar](dasar.md)). Tujuan tersering tetap diberi
+  jalan pintas; hierarki dalam → tambah pencarian/filter. Tanda masalah: orang ragu memilih, salah masuk, atau mundur, bukan "kliknya empat".
+- **Jumlah di satu tingkat:** tidak ada angka ajaib; menu yang terlihat tidak perlu diingat, jadi hukum Miller tidak berlaku di sini. Sulit dipindai → kelompokkan (dengan judul grup) atau pindahkan yang jarang ke Pengaturan/menu ⋯.
 - **Urutan menu** mengikuti frekuensi dan alur kerja (yang paling sering di atas), bukan urutan fitur dibuat.
 - **Tidak ada halaman buntu:** tiap halaman punya jalan ke langkah berikutnya atau kembali.
 

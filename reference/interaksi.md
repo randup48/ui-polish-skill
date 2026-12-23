@@ -7,7 +7,8 @@ Angka di sini hanya contoh default bila app belum punya sistem.
 - **Fitts:** target yang sering/penting besar dan dekat (aksi utama dekat jempol/kursor, tepi & sudut layar mudah dicapai). **Area klik lebih
   besar dari visualnya** (padding atau pseudo-elemen) — minimal 24px, ideal 44px di HP.
 - **Hick:** makin banyak pilihan makin lama memutuskan → kelompokkan, sembunyikan yang jarang (progressive disclosure), beri default yang disarankan.
-- **Miller:** pecah info jadi potongan kecil (5–9): nomor `0812-3456-7890`, menu berkelompok; jangan minta user mengingat sesuatu antar layar.
+- **Miller:** ingatan kerja terbatas (perkiraan baru ± 4 potongan), jadi jangan minta user **mengingat** sesuatu antar layar dan pecah deretan panjang (`0812-3456-7890`).
+  Bukan alasan membatasi jumlah menu atau pilihan yang terlihat di layar.
 - **Doherty:** respons < 400 ms agar user tetap mengalir — umpan balik instan, optimistic update, skeleton (lihat mode `speed`).
 - **Postel:** terima input dengan longgar (format nomor, spasi, huruf besar), keluarkan dengan rapi & konsisten.
 - **Jakob:** ikuti pola yang sudah dikenal dari app lain (logo → beranda, cari di atas, profil kanan atas, swipe/back standar) kecuali ada alasan kuat.
@@ -42,9 +43,10 @@ Tiga pola wajib di semua app — bagian dari state yang lengkap, bukan "fitur ta
 bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 
 ### Skeleton (loading)
-- Data yang dimuat > ~300 ms → skeleton **seukuran & sebentuk konten asli** (baris, kartu, thumbnail dengan rasio sama, avatar bulat),
+- Data yang dimuat **> ~1 detik** → skeleton **seukuran & sebentuk konten asli** (baris, kartu, thumbnail dengan rasio sama, avatar bulat),
   supaya tidak ada layout shift saat data masuk. Bukan spinner layar penuh, bukan teks "Loading…" di tengah layar kosong.
-- Tampilkan setelah jeda ~200 ms (koneksi cepat tidak berkedip). Jumlah blok ≈ isi satu layar, bukan 1 atau 50.
+- Biasanya selesai < 1 detik → jangan tampilkan skeleton/spinner (kedipannya mengganggu); jaga ruangnya saja dan munculkan hanya kalau ternyata lewat ~1 detik.
+  > 10 detik → progres persen + batal. Skeleton belum terbukti selalu terasa lebih cepat dari spinner; keunggulannya di ruang yang tidak melompat. Jumlah blok ≈ isi satu layar, bukan 1 atau 50.
 - Hanya area yang dimuat yang jadi skeleton — header, navigasi, filter, tombol tetap tampil & bisa dipakai.
 - Muat ulang / ganti filter / halaman berikut: **pertahankan data lama** (boleh diredupkan) + indikator kecil, jangan kembali ke skeleton.
   Infinite scroll: 2–3 baris skeleton di bawah daftar.
@@ -58,9 +60,10 @@ bukan versi beda-beda per halaman. Gaya mengikuti token & arah desain app.
 - Setiap aksi yang mengubah data atau berjalan di latar memberi umpan balik: submit form, simpan, hapus, salin, impor/ekspor, kirim.
   Pengecualian: perubahan kecil yang hasilnya sudah terlihat langsung di tempat (centang, toggle, bintang) — tidak perlu toast.
 - Teks satu kalimat, spesifik, kata kerja + objek: "Link disimpan", "3 file dihapus", "Disalin ke clipboard". Bukan "Berhasil!" / "Sukses".
-- Jenis & durasi: **sukses/info** hilang sendiri 3–4 s; **error** bertahan sampai ditutup (atau ≥ 6 s), sebut masalah + cara memperbaiki,
+- Jenis & durasi: **sukses/info** boleh hilang sendiri (≥ 5 s) **hanya kalau hasilnya juga terlihat di layar**; **error** bertahan sampai ditutup, sebut masalah + cara memperbaiki,
   sediakan "Coba lagi" bila relevan. Error validasi tetap ditampilkan **di field-nya**, bukan di toast.
-- Aksi yang bisa dipulihkan (hapus ke sampah, arsip, pindah) → tombol **"Urungkan"** di toast (5–8 s) sebagai ganti modal konfirmasi.
+- Aksi yang bisa dipulihkan (hapus ke sampah, arsip, pindah) → tombol **"Urungkan"** di toast (≥ 8 s, berhenti menghitung saat hover/fokus) sebagai ganti modal konfirmasi.
+  Aksi di toast yang hilang = batas waktu (WCAG 2.2.1), jadi **wajib ada jalan lain** tanpa batas waktu: Sampah, Arsip, atau riwayat. Tidak ada → toast-nya tidak boleh hilang sendiri.
 - Satu posisi konsisten di seluruh app (desktop: bawah-kanan atau bawah-tengah; HP: bawah-tengah, di atas bottom nav + `env(safe-area-inset-bottom)`).
   Maks 3 menumpuk; jangan menutupi aksi utama. Hover/fokus menjeda timer.
 - Ikon status kecil (centang / tanda seru, SVG, bukan emoji) + warna dari token success/danger; teks tetap lulus kontras.

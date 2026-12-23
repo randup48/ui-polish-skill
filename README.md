@@ -43,3 +43,5 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 Logo, palet, dan font pindah ke [identitas-brand](https://github.com/randup48/identitas-brand-skill). Dipakai bersama [product-design](https://github.com/randup48/product-design-skill) (fondasi & alasan desain) dan [copywriter-human](https://github.com/randup48/copywriter-human-skill) (tulisan).
 
 Ide perintah diadaptasi dari [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0), ditulis ulang.
+
+Sumber tiap aturan dan kekuatan buktinya ada di [reference/dasar.md](reference/dasar.md).

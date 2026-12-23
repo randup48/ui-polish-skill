@@ -15,7 +15,7 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
 | Relatif | `Intl.RelativeTimeFormat('id-ID', { numeric: 'auto' })` untuk < 7 hari, lewat itu tanggal | 3 menit yang lalu · kemarin |
 | Ukuran file | satu desimal, satuan konsisten se-app | 1,5 GB |
 
-- Angka ringkas & waktu relatif selalu punya nilai lengkap di `title` / `<time datetime="…">`.
+- Angka ringkas & waktu relatif selalu punya nilai lengkap yang bisa dibuka tanpa hover (mis. di halaman detail), plus `<time datetime="…">`; `title` hanya tambahan.
 - Zona waktu: tampilkan waktu lokal user; data yang terikat zona tertentu (jam bursa, jadwal) sebut zonanya ("09.00 WIB").
 - Di tabel/kolom angka: `tabular-nums`, rata kanan, jumlah desimal sama dalam satu kolom. Kode/ID/token: `font-variant-numeric: slashed-zero`.
 - **Bahasa:** satu bahasa UI per app. Istilah teknis yang lazim (login, link, upload) boleh asal konsisten — **satu istilah untuk satu konsep**
@@ -69,7 +69,7 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
 
 Sebelum menyatakan layar selesai, simulasikan (lewat `js` di `shot.mjs` atau data dev — **jangan mengubah data asli user**):
 - **Teks panjang:** judul 200 karakter, kata tanpa spasi (URL, `aaaaaaaa…`), email panjang → `overflow-wrap: anywhere`, `min-width: 0` pada
-  anak flex/grid, ellipsis + `title`.
+  anak flex/grid, ellipsis + jalan untuk melihat teks lengkapnya.
 - **Kosong / pendek:** nama 1 huruf, field opsional kosong → tidak ada "undefined", "null", "NaN", "Invalid Date", atau label tanpa nilai.
 - **Jumlah:** 0 item (empty state), 1 item, tepat di batas halaman, 1.000+ item (paging/virtualisasi, tidak lag), angka sangat besar
   (Rp 1.000.000.000.000), negatif, desimal panjang.
