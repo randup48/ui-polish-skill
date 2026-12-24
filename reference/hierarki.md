@@ -79,7 +79,7 @@ Hierarki tidak boleh menghapus tanda "ini bisa ditekan". Tiap tombol menyimpan m
 |---|---|---|
 | Ikon + tulisan | bingkai tipis; tanpa bingkai hanya kalau user setuju | bingkai tipis atau latar tipis |
 | Ikon saja, di kartu/daftar | bingkai atau latar tipis | **wajib** bingkai atau latar tipis; lebih baik tampilkan tulisannya |
-| Ikon saja, di toolbar/kepala layar yang sudah lazim (kembali, tutup, cari) | boleh polos | boleh polos |
+| Ikon saja, di toolbar/kepala layar (kembali, tutup, cari) | tulisan tetap disarankan; tanpa tulisan = pendapat (tingkat D), tanya user | sama; bingkai boleh tidak ada, `aria-label` dan area tekan wajib |
 
 Dasarnya:
 - [NN/g, eyetracking](https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/): halaman dengan penanda klik lemah (termasuk ghost button) dilihat 22% lebih lama untuk menemukan sasaran.

@@ -44,4 +44,20 @@ Logo, palet, dan font pindah ke [identitas-brand](https://github.com/randup48/id
 
 Ide perintah diadaptasi dari [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0), ditulis ulang.
 
-Sumber tiap aturan dan kekuatan buktinya ada di [reference/dasar.md](reference/dasar.md).
+## Referensi & kredit
+
+Skill ini berdiri di atas karya orang lain. Terima kasih untuk:
+
+- **W3C (WCAG & WAI)**: [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [2.5.5](https://w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) · [2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) · [2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) · [1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation)
+- **GOV.UK**: [Show Password](https://technology.blog.gov.uk/2021/04/19/simple-things-are-complicated-making-a-show-password-option/)
+- **MDN Web Docs**: [title](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title)
+- **Nielsen Norman Group**: [Flat UI](https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/) · [Icon Usability](https://www.nngroup.com/articles/icon-usability/) · [Skeleton Screens](https://nngroup.com/articles/skeleton-screens/) · [Response Times](https://www.nngroup.com/articles/response-times-3-important-limits/) · [Animation Duration](https://nngroup.com/articles/animation-duration) · [Required Fields](https://nngroup.com/articles/required-fields) · [Confirmation Dialogs](https://www.nngroup.com/articles/confirmation-dialog/) · [The 3-Click Rule](https://www.nngroup.com/articles/3-click-rule/) · [Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)
+- **Workday Canvas**: [Loading](https://canvas.workday.com/v9/patterns/loading)
+- **Baymard Institute**: [Inline Form Validation](https://baymard.com/blog/inline-form-validation) · [Line Length](https://baymard.com/blog/line-length-readability)
+- **UK Parliament Design System**: [Designing Forms](https://designsystem.parliament.uk/how-tos/designing-forms/)
+- **Microsoft Learn**: [Confirmations](https://learn.microsoft.com/en-ie/Windows/Win32/uxguide/mess-confirm)
+
+Bacaan, contoh, dan alat lain yang ikut membentuk isinya: [Impeccable (Apache-2.0), asal ide perintahnya](https://github.com/pbakaus/impeccable) · [Refero Skill](https://github.com/referodesign/refero_skill) · [Laws of UX](https://lawsofux.com/) · [Material Design](https://m3.material.io/) · [Google Design](https://design.google/library/expressive-material-design-google-research) · [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) · [web.dev](https://web.dev/learn/accessibility/) · [Figma Resource Library](https://www.figma.com/resource-library/) · [Josh W. Comeau: gradient](https://www.joshwcomeau.com/css/make-beautiful-gradients/) · [Grainy Gradients](https://blog.master.dev/grainy-gradients/) · [Learn UI Design](https://learnui.design/blog/guide-pairing-fonts.html) · [NN/g: Neobrutalism](https://www.nngroup.com/articles/neobrutalism/) · [daisyUI](https://trends.daisyui.com/how-to-make-ai-ui-less-generic/) · [Smashing: Personality](https://www.smashingmagazine.com/2018/06/bringing-personality-back-to-the-web) · [Smashing: Herb Lubalin](https://www.smashingmagazine.com/2020/04/inspired-design-decisions-herb-lubalin/).
+
+Aturannya ditulis ulang dengan kata sendiri; kesalahan tafsir tanggung jawab skill ini. Hak cipta dan merek milik pemiliknya masing-masing, dan pencantuman
+di sini bukan berarti mereka mendukung atau terkait dengan skill ini. Kekuatan bukti dan batas tiap aturan ada di [reference/dasar.md](reference/dasar.md).
