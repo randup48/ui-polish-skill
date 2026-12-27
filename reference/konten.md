@@ -63,7 +63,7 @@ Satu helper format untuk seluruh app (mis. `lib/format`), locale default **`id-I
 - Aksi per baris di kolom kanan (lihat aturan kolom kanan); aksi massal muncul di bar saat ada baris dipilih.
 - **HP:** ≤ 4 kolom penting tetap tabel; lebih dari itu → kartu per baris (label + nilai), atau scroll horizontal **di dalam kontainer tabel**
   (bukan halaman) dengan kolom pertama lengket + bayangan tepi sebagai tanda bisa digeser.
-- > ~500 baris → paging, atau infinite scroll + virtualisasi.
+- Jumlah baris per halaman, paging, "Muat lagi", dan data yang berubah sendiri → [daftar-data.md](daftar-data.md).
 
 ## Tes konten ekstrem
 

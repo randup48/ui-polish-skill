@@ -24,6 +24,7 @@ Lalu di Claude Code: `/ui-polish audit`, `/ui-polish direction`, dst.
 - `reference/interaksi.md` — hover/fokus, skeleton, toast, modal konfirmasi, state kosong/gagal/offline, perubahan belum disimpan, navigasi, gerak, cari & filter
 - `reference/form.md` — urutan Tab/Enter, keyboard HP, validasi, upload
 - `reference/konten.md` — format `id-ID`, bahasa, ikon & emoji, tabel data, tes konten ekstrem
+- `reference/daftar-data.md` — jumlah data per layar, paging, data yang berubah sendiri, kirim yang hasilnya belum pasti
 - `reference/gerak.md` — tingkat gerak per app, easing & durasi, prinsip animasi, katalog transisi
 - `reference/ekspresif.md` — app santai: tingkat ekspresi, latar berlapis, font display & penempatan judul, tanpa merusak navigasi
 - `reference/warna.md` — palet OKLCH, gradient, border & bayangan, mode gelap

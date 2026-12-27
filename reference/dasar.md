@@ -33,8 +33,23 @@ Sumber bertanda ✓ dicek 2026-12-23 lewat hasil pencarian (kutipan atau ringkas
 | Baris bacaan 50–75 karakter, maks 80 | [Baymard](https://baymard.com/blog/line-length-readability) ✓ · [WCAG 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation) ✓ | B | 80 = AAA; di HP wajar lebih pendek |
 | Jumlah klik bukan ukuran navigasi | [NN/g: 3-click rule](https://www.nngroup.com/articles/3-click-rule/) ✓ | B |  |
 | Hierarki lewat ukuran, kontras, pengelompokan; tes sipit | [NN/g: visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | C | menyebut alatnya, bukan angka ambang kami |
+| Tabel kerja: 25 baris, pilihan 10/25/50/100 | [Elastic](https://eui.elastic.co/docs/patterns/tables/table-pagination/) ✓✓ · [Penn Libraries](https://designsystem.library.upenn.edu/patterns/results-per-page/) ✓ | C | [Visa](https://design.visa.com/components/pagination/usage/) ✓ menyarankan 10–20 |
+| Daftar jelajah: 50–150 di desktop, 15–30 di HP | [Baymard](https://baymard.com/blog/number-of-items-loaded-by-default) ✓✓ | B | diuji di toko online, jangan dipakai untuk tabel kerja |
+| Gulir otomatis dihindari untuk mencari dan data kerja | [MoJ](https://design-patterns.service.justice.gov.uk/components/pagination) ✓✓ · [NHS](https://service-manual.nhs.uk/design-system/components/pagination) ✓ · [Komisi Eropa](https://ec.europa.eu/component-library/ec/components/navigation/pagination/usage/) ✓ | C | [ICDS](https://design.sis.gov.uk/components/pagination) ✓ membolehkan untuk menjelajah; Visa tidak menyarankan nomor halaman di HP |
+| Satu halaman → tanpa kontrol halaman | [GOV.UK](https://design-system.service.gov.uk/components/pagination) ✓ | C |  |
+| Back mengembalikan posisi di daftar | [Baymard](https://baymard.com/blog/return-same-place) ✓ | B | toko online |
+| Urutan harus unik, `OFFSET` besar tidak efisien | [PostgreSQL](https://www.postgresql.org/docs/current/queries-limit.html) ✓ | A |  |
+| Keyset untuk tabel besar, tanpa nomor halaman | [GitLab](https://docs.gitlab.com/development/database/pagination_guidelines/) ✓ | C | offset tetap wajar untuk data kecil |
+| Item baru ditawarkan, tidak menggeser daftar | [Chromatic](https://www.chromatic.com/blog/design-for-realtime/) ✓✓ | C |  |
+| Data lama tetap tampil + waktu pembaruan terakhir | [Cloudscape](https://cloudscape.design/patterns/general/loading-and-refreshing/) ✓✓ | C |  |
+| Isi yang terus berubah sendiri bisa dijeda | [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) ✓✓ | A | kecuali memang bagian penting dari kegiatannya |
+| Coba lagi memakai kunci idempotensi yang sama | [Stripe](https://docs.stripe.com/error-low-level) ✓ | C | kunci baru bisa menjalankan operasi kedua |
+
+Baris tentang daftar dan data dicek 2026-12-27: ✓ lewat hasil pencarian, ✓✓ lewat ringkasan halamannya.
 
 ## Tingkat D: belum punya sumber
+
+- Cuplikan 5 item, jeda pembaruan 2 detik dan 10–30 detik di `daftar-data.md`.
 
 - Semua ambang `hierarki.js` (1,3×, 0,85×, 45%, 75%, maks 4 hal per item) dan rasio di tabel lima peran: disetel dari satu app nyata dan halaman uji.
 - Angka palet: L/C mode gelap, porsi aksen, chroma latar 0.005–0.008. Yang punya dasar hanya hasil kontrasnya.
@@ -57,6 +72,7 @@ Sumber bertanda ✓ dicek 2026-12-23 lewat hasil pencarian (kutipan atau ringkas
 | 2026-12-23 | "Tandai yang lebih sedikit" sebagai aturan | dua cara, pilih satu | sumbernya bertentangan |
 | 2026-12-23 | Bingkai aksi sekunder dihapus | ditipiskan | NN/g flat UI + temuan user |
 | 2026-12-24 | Ikon umum (cari, tutup) "lebih aman tanpa tulisan"; ikon toolbar boleh polos | tulisan tetap disarankan; tanpa tulisan = keputusan yang ditanyakan | salah kutip: NN/g mengatakan sebaliknya |
+| 2026-12-27 | "> ~500 baris → paging" | jumlah menurut tujuan daftar | angkanya tidak punya sumber, dan jauh di atas panduan yang ada |
 
 ## Menambah atau mengubah aturan
 1. Cari sumbernya dulu, termasuk yang **membantah**. Buka halamannya, jangan mengandalkan ingatan atau ringkasan orang.
